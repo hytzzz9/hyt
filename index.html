@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新闻排行榜</title>
+  <style>
+    /* 姓名：侯雨彤；页面基础样式 */
+    body {
+      margin: 0;
+      background: #ffffff;
+    }
+
+    /* 姓名：侯雨彤；排行榜整体尺寸与位置 */
+    .hyt_ranking {
+      width: 300px;
+      margin: 17px 0 0 20px;
+      font-family: "SimSun", "宋体", serif;
+    }
+
+    .hyt_tabs {
+      display: flex;
+      gap: 4px;
+      width: 300px;
+      height: 31px;
+    }
+
+    .hyt_tab {
+      flex: 0 0 148px;
+      height: 30px;
+      margin: 1px 0 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid #b9d8e8;
+      border-radius: 0;
+      background: #e2f1fc;
+      color: #4b6470;
+      font-family: "SimSun", "宋体", serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .hyt_tab.hyt_active {
+      height: 31px;
+      margin-top: 0;
+      border: 1px solid #b9dcea;
+      border-bottom-color: #ffffff;
+      background: #ffffff;
+      color: #111111;
+      font-weight: 700;
+    }
+
+    /* 姓名：侯雨彤；新闻列表与虚线分隔 */
+    .hyt_list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hyt_item {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      width: 300px;
+      height: 36px;
+      border-bottom: 1px dotted #c6c6c6;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 12px;
+      white-space: nowrap;
+    }
+
+    .hyt_item:last-child {
+      border-bottom: 0;
+    }
+
+    .hyt_number {
+      flex: 0 0 26px;
+      color: #555555;
+      font-family: Arial, sans-serif;
+      text-align: left;
+    }
+
+    .hyt_top {
+      color: #8fb2c4;
+    }
+
+    .hyt_title {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      color: #000000;
+    }
+
+    .hyt_count {
+      flex: 0 0 43px;
+      box-sizing: border-box;
+      padding-left: 6px;
+      color: #9a354c;
+      font-family: Arial, sans-serif;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <!-- 姓名：侯雨彤；点击排行与评论排行 -->
+  <main id="hyt_ranking" class="hyt_ranking">
+    <div id="hyt_tabs" class="hyt_tabs" role="tablist" aria-label="新闻排行榜">
+      <button
+        id="hyt_click_tab"
+        class="hyt_tab hyt_active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="hyt_rank_list"
+        data-hyt-type="click"
+      >点击排行</button>
+      <button
+        id="hyt_comment_tab"
+        class="hyt_tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="hyt_rank_list"
+        data-hyt-type="comment"
+      >评论排行</button>
+    </div>
+    <ol id="hyt_rank_list" class="hyt_list" role="tabpanel" aria-live="polite"></ol>
+  </main>
+
+  <script>
+    // 姓名：侯雨彤；点击排行数据
+    const hyt_clickItems = [
+      { hyt_title: "中国各城市房子还要卖多少年 (详细数据)", hyt_value: "187706" },
+      { hyt_title: "任志强：60多年来 我不知道国企给了我们", hyt_value: "171180" },
+      { hyt_title: "三精制药跳楼老总被查因华润商贿案 省食", hyt_value: "127631" },
+      { hyt_title: "内地17省铺开不动产统一登记职责整合工作", hyt_value: "113865" },
+      { hyt_title: "山西煤老板抛售整栋99套二手房 8年投资翻", hyt_value: "72770" },
+      { hyt_title: "北京城南楼市“沦陷” 变相降价措施加码", hyt_value: "62971" },
+      { hyt_title: "中国3D打印技术取得重大突破 近1200人连", hyt_value: "27456" },
+      { hyt_title: "重磅利空突至致全球暴跌 A股或黑周五无悬", hyt_value: "25322" },
+      { hyt_title: "七匹狼早盘上演奇葩一幕：单笔4手卖单刷", hyt_value: "20912" },
+      { hyt_title: "长油小股东主导股东大会 当场爆料董事长", hyt_value: "11667" }
+    ];
+
+    // 姓名：侯雨彤；评论排行数据
+    const hyt_commentItems = [
+      { hyt_title: "任志强：60多年来 我不知道国企给了我们", hyt_value: "3268" },
+      { hyt_title: "中国各城市房子还要卖多少年 (详细数据)", hyt_value: "2816" },
+      { hyt_title: "中国3D打印技术取得重大突破 近1200人连", hyt_value: "2359" },
+      { hyt_title: "内地17省铺开不动产统一登记职责整合工作", hyt_value: "1986" },
+      { hyt_title: "北京城南楼市“沦陷” 变相降价措施加码", hyt_value: "1657" },
+      { hyt_title: "三精制药跳楼老总被查因华润商贿案 省食", hyt_value: "1288" },
+      { hyt_title: "重磅利空突至致全球暴跌 A股或黑周五无悬", hyt_value: "986" },
+      { hyt_title: "山西煤老板抛售整栋99套二手房 8年投资翻", hyt_value: "752" },
+      { hyt_title: "长油小股东主导股东大会 当场爆料董事长", hyt_value: "538" },
+      { hyt_title: "七匹狼早盘上演奇葩一幕：单笔4手卖单刷", hyt_value: "316" }
+    ];
+
+    const hyt_list = document.getElementById("hyt_rank_list");
+    const hyt_tabs = document.querySelectorAll(".hyt_tab");
+
+    // 姓名：侯雨彤；根据当前标签渲染排行榜
+    function hyt_render(hyt_items) {
+      hyt_list.innerHTML = hyt_items.map((hyt_item, hyt_index) => `
+        <li class="hyt_item">
+          <span class="hyt_number${hyt_index < 3 ? " hyt_top" : ""}">${hyt_index + 1}</span>
+          <span class="hyt_title" title="${hyt_item.hyt_title}">${hyt_item.hyt_title}</span>
+          <span class="hyt_count">${hyt_item.hyt_value}</span>
+        </li>
+      `).join("");
+    }
+
+    // 姓名：侯雨彤；标签切换交互
+    hyt_tabs.forEach((hyt_tab) => {
+      hyt_tab.addEventListener("click", () => {
+        hyt_tabs.forEach((hyt_button) => {
+          const hyt_selected = hyt_button === hyt_tab;
+          hyt_button.classList.toggle("hyt_active", hyt_selected);
+          hyt_button.setAttribute("aria-selected", String(hyt_selected));
+        });
+        hyt_render(hyt_tab.dataset.hytType === "click" ? hyt_clickItems : hyt_commentItems);
+      });
+    });
+
+    hyt_render(hyt_clickItems);
+  </script>
+</body>
+</html>
