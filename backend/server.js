@@ -1,0 +1,108 @@
+/**
+ * 文件名：server.js
+ * 姓名：侯雨彤
+ * 学号：24002120119
+ * 时间：2026-12-04
+ * 说明：后端主入口。启动时初始化 DB（sql.js 内存模式 + hyt.db 持久化），
+ *       修正演示账号密码为 bcrypt hash；同端口同时服务前端静态目录（.. 即项目根）。
+ *       访问 http://localhost:3000/ 打开首页，/api/* 是接口。
+ */
+
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+const express = require('express');
+const cors = require('cors');
+const bcrypt = require('bcryptjs');
+const { init: initDb, queryOne, run, close } = require('./db');
+
+const PORT = Number(process.env.PORT) || 3000;
+const FRONTEND_DIR = path.join(__dirname, '..');
+const STATIC_CHECK = path.join(FRONTEND_DIR, 'index.html');
+
+if (!fs.existsSync(STATIC_CHECK)) {
+  console.error('[server] 找不到前端目录 index.html，当前工作目录:', process.cwd());
+  process.exit(1);
+}
+
+async function bootstrap() {
+  // 1) 初始化数据库（首次启动建表 + 种子数据）
+  await initDb();
+
+  // 2) 修正两个演示账号的密码为真实 bcrypt hash
+  const SEED = [
+    { username: 'hyt',    name: '侯雨彤', phone: '13800006619', password: '123456', role: 'user',  avatar: '侯' },
+    { username: 'admin', name: '管理员', phone: '13900008888',  password: '123456', role: 'admin', avatar: '管' }
+  ];
+  SEED.forEach(function (u) {
+    const row = queryOne('SELECT id FROM hyt_user WHERE username = ?', [u.username]);
+    const hash = bcrypt.hashSync(u.password, 10);
+    if (!row) {
+      run('INSERT INTO hyt_user (username, name, phone, password, role, avatar) VALUES (?,?,?,?,?,?)',
+        [u.username, u.name, u.phone, hash, u.role, u.avatar]);
+    } else {
+      run('UPDATE hyt_user SET password = ? WHERE id = ?', [hash, row.id]);
+    }
+  });
+
+  // 3) Express
+  const app = express();
+  app.use(cors());
+  app.use(express.json({ limit: '1mb' }));
+
+  app.get('/api/banner/list', function (req, res) {
+    const p = path.join(FRONTEND_DIR, 'data', 'banners.json');
+    if (fs.existsSync(p)) {
+      const data = JSON.parse(fs.readFileSync(p, 'utf-8'));
+      return res.json({ code: 0, message: 'ok', data: data.list });
+    }
+    res.json({ code: 0, message: 'ok', data: [] });
+  });
+  app.get('/api/notice/list', function (req, res) {
+    const p = path.join(FRONTEND_DIR, 'data', 'notices.json');
+    if (fs.existsSync(p)) {
+      const data = JSON.parse(fs.readFileSync(p, 'utf-8'));
+      return res.json({ code: 0, message: 'ok', data: data.list });
+    }
+    res.json({ code: 0, message: 'ok', data: [] });
+  });
+
+  app.use('/api/user',  require('./routes/user'));
+  app.use('/api/train', require('./routes/train'));
+  app.use('/api/order', require('./routes/order'));
+  app.use('/api/admin', require('./routes/admin'));
+
+  app.use(express.static(FRONTEND_DIR));
+  app.get('*', function (req, res, next) {
+    const pathname = req.path === '/' ? '/index.html' : req.path;
+    const candidate = path.join(FRONTEND_DIR, pathname);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return res.sendFile(candidate);
+    }
+    next();
+  });
+
+  app.use(function (err, req, res, next) {
+    console.error('[err]', err);
+    res.status(500).json({ code: 500, message: err.message || '服务器异常', data: null });
+  });
+
+  app.listen(PORT, function () {
+    console.log('========================================');
+    console.log(' 铁路 12306 后端已启动');
+    console.log(' 前端目录 :', FRONTEND_DIR);
+    console.log(' 访问地址 : http://localhost:' + PORT);
+    console.log(' 后端 API : http://localhost:' + PORT + '/api/...');
+    console.log(' 演示账号 : hyt / 123456 (用户)');
+    console.log(' 管理员   : admin / 123456');
+    console.log('========================================');
+  });
+
+  process.on('SIGINT', function () { close(); process.exit(0); });
+}
+
+bootstrap().catch(function (err) {
+  console.error('[bootstrap]', err);
+  process.exit(1);
+});

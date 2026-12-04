@@ -1,0 +1,22 @@
+{
+  "name": "hyt-railway12306",
+  "version": "1.0.0",
+  "description": "铁路 12306 移动端 · 后端路径 A（Express + SQLite）",
+  "main": "server.js",
+  "scripts": {
+    "init": "node init-db.js",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "echarts": "^6.1.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "sql.js": "^1.11.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
