@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：register.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page">
+  <header class="hyt-header">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title">注册账号</h1>
+    <div class="hyt-header__spacer"></div>
+  </header>
+
+  <main>
+    <section class="hyt-auth-hero" style="padding-bottom:0.24rem">
+      <div class="hyt-auth-hero__logo">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      </div>
+      <h2 class="hyt-auth-hero__title">创建账号</h2>
+      <p class="hyt-auth-hero__sub">注册后可在线购票、管理订单</p>
+    </section>
+
+    <div class="hyt-main" style="padding-top:0">
+      <form class="hyt-form" id="hyt-register-form" novalidate>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-user"></use></svg>
+          <input type="text" id="hyt-reg-username" placeholder="用户名（字母开头，3-20 位）" maxlength="20">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-edit"></use></svg>
+          <input type="text" id="hyt-reg-name" placeholder="真实姓名（用于购票）" maxlength="10">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-phone"></use></svg>
+          <input type="tel" id="hyt-reg-phone" placeholder="手机号" maxlength="11">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-lock"></use></svg>
+          <input type="password" id="hyt-reg-password" placeholder="密码（6-16 位字母与数字）">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-lock"></use></svg>
+          <input type="password" id="hyt-reg-confirm" placeholder="再次输入密码">
+        </label>
+      </form>
+
+      <p class="hyt-form__tip" id="hyt-reg-tip" style="margin-top:0.2rem"></p>
+
+      <label class="hyt-check" style="margin:0.2rem 0.04rem 0">
+        <input type="checkbox" id="hyt-reg-agree">
+        我已阅读并同意《用户注册协议》与《隐私政策》
+      </label>
+
+      <button class="hyt-btn" id="hyt-reg-submit" type="button" style="margin-top:0.32rem">注 册</button>
+
+      <p class="hyt-agreement">已有账号？<a href="login.html" style="color:#2b6bd6">直接登录</a></p>
+    </div>
+  </main>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-register.js"></script>
+</body>
+</html>

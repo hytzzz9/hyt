@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 360">
+  <!-- 文件名：banner-02.svg｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <defs>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f7f8c"/>
+      <stop offset="1" stop-color="#39c3b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="360" fill="url(#b2bg)"/>
+  <g opacity=".18" fill="#fff">
+    <circle cx="120" cy="70" r="90"/>
+    <circle cx="700" cy="300" r="130"/>
+  </g>
+  <path d="M0 252c120-40 200 10 330-8s260-52 420-18v134H0z" fill="#0a5c66" opacity=".45"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".8">
+    <path d="M96 132h150M96 168h108M96 204h72"/>
+  </g>
+  <g transform="translate(430 96)">
+    <rect x="0" y="52" width="210" height="132" rx="16" fill="#ffffff" opacity=".94"/>
+    <rect x="0" y="52" width="210" height="26" rx="13" fill="#d7f5f1"/>
+    <g fill="#1f9e94">
+      <rect x="22" y="100" width="66" height="14" rx="7"/>
+      <rect x="22" y="126" width="120" height="14" rx="7"/>
+      <rect x="22" y="152" width="94" height="14" rx="7"/>
+    </g>
+    <circle cx="176" cy="132" r="26" fill="#1f9e94" opacity=".85"/>
+    <path d="m166 132 8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

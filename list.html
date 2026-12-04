@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：list.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>车次列表 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title" id="hyt-list-title">大连 → 北京</h1>
+    <a class="hyt-header__btn" href="search.html" aria-label="搜索">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg>
+    </a>
+  </header>
+
+  <nav class="hyt-tabs" id="hyt-type-tabs">
+    <button class="hyt-tabs__item is-active" type="button" data-type="ALL">全部</button>
+    <button class="hyt-tabs__item" type="button" data-type="G">高铁 G</button>
+    <button class="hyt-tabs__item" type="button" data-type="D">动车 D</button>
+    <button class="hyt-tabs__item" type="button" data-type="Z">直达 Z</button>
+    <button class="hyt-tabs__item" type="button" data-type="K">快速 K</button>
+  </nav>
+
+  <main class="hyt-main">
+    <div class="hyt-sort" id="hyt-sort">
+      <button class="hyt-sort__item is-active" type="button" data-sort="depart">出发时间</button>
+      <button class="hyt-sort__item" type="button" data-sort="duration">耗时最短</button>
+      <button class="hyt-sort__item" type="button" data-sort="price">价格最低</button>
+    </div>
+
+    <p class="hyt-result-tip" id="hyt-list-tip">正在查询车次...</p>
+    <div id="hyt-train-list"></div>
+
+    <button class="hyt-btn hyt-btn--ghost" id="hyt-load-more" type="button" hidden>加载更多车次</button>
+  </main>
+
+  <button class="hyt-fab" id="hyt-back-top" type="button" aria-label="返回顶部">
+    <svg class="hyt-icon"><use href="images/icons.svg#i-chevron-up"></use></svg>
+  </button>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="ticket" href="list.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+      车票
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-list.js"></script>
+</body>
+</html>

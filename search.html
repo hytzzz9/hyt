@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：search.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>搜索车次 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title">搜索车次</h1>
+    <div class="hyt-header__spacer"></div>
+  </header>
+
+  <main class="hyt-main">
+    <div class="hyt-searchbar">
+      <svg class="hyt-icon" style="color:#999"><use href="images/icons.svg#i-search"></use></svg>
+      <input type="search" id="hyt-search-input" placeholder="输入车次号或城市，如 G701、北京">
+      <button class="hyt-searchbar__btn" id="hyt-search-btn" type="button">搜索</button>
+    </div>
+
+    <section class="hyt-section" id="hyt-history-section">
+      <div class="hyt-section__head">
+        <h2 class="hyt-section__title">搜索历史</h2>
+        <button class="hyt-section__more" type="button" id="hyt-clear-history" style="border:0;background:transparent">
+          清空
+        </button>
+      </div>
+      <div class="hyt-chips" id="hyt-history-chips"></div>
+    </section>
+
+    <section class="hyt-section">
+      <div class="hyt-section__head">
+        <h2 class="hyt-section__title">热门搜索</h2>
+      </div>
+      <div class="hyt-chips" id="hyt-hot-chips"></div>
+    </section>
+
+    <p class="hyt-result-tip" id="hyt-search-tip">输入关键词开始搜索</p>
+    <div id="hyt-search-list"></div>
+  </main>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="ticket" href="list.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+      车票
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-search.js"></script>
+</body>
+</html>

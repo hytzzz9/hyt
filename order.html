@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：order.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>订单确认 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page">
+  <header class="hyt-header">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title">订单确认</h1>
+    <div class="hyt-header__spacer"></div>
+  </header>
+
+  <main class="hyt-main">
+    <section class="hyt-summary" id="hyt-order-summary">
+      <div class="hyt-loading">正在加载车次信息...</div>
+    </section>
+
+    <section class="hyt-section">
+      <div class="hyt-section__head">
+        <h2 class="hyt-section__title">乘车人信息</h2>
+      </div>
+      <div class="hyt-form">
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-user"></use></svg>
+          <input type="text" id="hyt-passenger" placeholder="请输入乘车人姓名" maxlength="20">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-shield"></use></svg>
+          <input type="text" id="hyt-idcard" placeholder="请输入 18 位身份证号" maxlength="18">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-phone"></use></svg>
+          <input type="tel" id="hyt-phone" placeholder="请输入手机号，用于接收通知" maxlength="11">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-ticket"></use></svg>
+          <select id="hyt-seat-type">
+            <option value="">请选择席别</option>
+          </select>
+        </label>
+      </div>
+      <p class="hyt-form__tip" id="hyt-order-tip"></p>
+
+      <label class="hyt-check" style="margin-top:0.24rem">
+        <input type="checkbox" id="hyt-order-agree">
+        我已阅读并同意《铁路旅客运输规程》
+      </label>
+    </section>
+  </main>
+
+  <div class="hyt-paybar">
+    <div class="hyt-paybar__total">合计 <strong id="hyt-order-total">¥ 0</strong></div>
+    <button class="hyt-btn" id="hyt-order-submit" type="button">提交订单</button>
+  </div>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-order.js"></script>
+</body>
+</html>

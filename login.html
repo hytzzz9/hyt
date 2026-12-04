@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：login.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page">
+  <header class="hyt-header">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title">登录</h1>
+    <div class="hyt-header__spacer"></div>
+  </header>
+
+  <main>
+    <section class="hyt-auth-hero">
+      <div class="hyt-auth-hero__logo">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+      </div>
+      <h2 class="hyt-auth-hero__title">欢迎回来</h2>
+      <p class="hyt-auth-hero__sub">登录后可查看订单、收藏与常用联系人</p>
+    </section>
+
+    <div class="hyt-main" style="padding-top:0">
+      <form class="hyt-form" id="hyt-login-form" novalidate>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-user"></use></svg>
+          <input type="text" id="hyt-login-username" placeholder="用户名 / 手机号" autocomplete="username">
+        </label>
+        <label class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-lock"></use></svg>
+          <input type="password" id="hyt-login-password" placeholder="请输入密码" autocomplete="current-password">
+          <button class="hyt-field__eye" type="button" id="hyt-login-eye" aria-label="显示或隐藏密码">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-eye-off"></use></svg>
+          </button>
+        </label>
+        <div class="hyt-field">
+          <svg class="hyt-icon hyt-field__icon"><use href="images/icons.svg#i-shield"></use></svg>
+          <input type="text" id="hyt-login-captcha" placeholder="请输入图形验证码" maxlength="4">
+          <canvas class="hyt-captcha" id="hyt-captcha" width="200" height="66" title="点击刷新验证码"></canvas>
+        </div>
+      </form>
+
+      <p class="hyt-form__tip" id="hyt-login-tip" style="margin-top:0.2rem"></p>
+
+      <label class="hyt-check" style="margin:0.2rem 0.04rem 0">
+        <input type="checkbox" id="hyt-login-remember" checked>
+        记住登录状态
+      </label>
+
+      <button class="hyt-btn" id="hyt-login-submit" type="button" style="margin-top:0.32rem">登 录</button>
+
+      <div class="hyt-auth-links">
+        <a href="register.html">注册新账号</a>
+        <a href="about.html">忘记密码？</a>
+      </div>
+
+      <p class="hyt-agreement">演示账号：hyt　密码：123456</p>
+    </div>
+  </main>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-login.js"></script>
+</body>
+</html>

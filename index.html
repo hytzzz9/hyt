@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：index.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>铁路12306 - 首页</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header hyt-header--blue">
+    <div class="hyt-header__spacer"></div>
+    <h1 class="hyt-header__title">铁路12306</h1>
+    <a class="hyt-header__btn" href="about.html" aria-label="出行帮助">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hyt-hero">
+      <canvas class="hyt-hero__canvas" id="hyt-particles"></canvas>
+      <div class="hyt-hero__text">
+        <p class="hyt-hero__date" id="hyt-today">2026年12月04日 周四</p>
+        <h2 class="hyt-hero__title">你好，侯雨彤</h2>
+        <p class="hyt-hero__sub">今天想去哪里？</p>
+      </div>
+    </section>
+
+    <div class="hyt-main hyt-main--overlap">
+      <section class="hyt-route-card hyt-fade-up">
+        <div class="hyt-route">
+          <div class="hyt-route__city">
+            <span class="hyt-route__label">出发城市</span>
+            <strong class="hyt-route__name" id="hyt-from">大连</strong>
+          </div>
+          <button class="hyt-route__swap" id="hyt-swap" type="button" aria-label="交换出发与到达城市">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+          </button>
+          <div class="hyt-route__city hyt-route__city--end">
+            <span class="hyt-route__label">到达城市</span>
+            <strong class="hyt-route__name" id="hyt-to">北京</strong>
+          </div>
+        </div>
+        <div class="hyt-route__meta">
+          <label class="hyt-route__date" for="hyt-date-input">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
+            <span id="hyt-date-text">今天</span>
+          </label>
+          <input class="hyt-route__input" type="date" id="hyt-date-input" aria-label="选择出发日期">
+          <span class="hyt-route__date">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
+            <span>官方直销</span>
+          </span>
+        </div>
+        <button class="hyt-btn" id="hyt-query" type="button">查询车票</button>
+      </section>
+
+      <ul class="hyt-quick">
+        <li>
+          <a class="hyt-quick__item" href="list.html">
+            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg></span>
+            单程车票
+          </a>
+        </li>
+        <li>
+          <a class="hyt-quick__item" href="list.html?round=1">
+            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg></span>
+            往返车票
+          </a>
+        </li>
+        <li>
+          <a class="hyt-quick__item" href="list.html?transfer=1">
+            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg></span>
+            中转换乘
+          </a>
+        </li>
+        <li>
+          <a class="hyt-quick__item" href="search.html">
+            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg></span>
+            时刻查询
+          </a>
+        </li>
+      </ul>
+
+      <section class="hyt-carousel" id="hyt-carousel" aria-label="活动推荐">
+        <div class="hyt-carousel__track" id="hyt-carousel-track"></div>
+        <div class="hyt-carousel__dots" id="hyt-carousel-dots"></div>
+      </section>
+
+      <div class="hyt-notice">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+        <span class="hyt-notice__text" id="hyt-notice-text">正在加载公告...</span>
+      </div>
+
+      <section class="hyt-section">
+        <div class="hyt-section__head">
+          <h2 class="hyt-section__title">热门车次</h2>
+          <a class="hyt-section__more" href="list.html">
+            全部车次
+            <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div id="hyt-hot-list">
+          <div class="hyt-loading">正在加载车次...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item is-active" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item" data-tab="ticket" href="list.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+      车票
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-index.js"></script>
+</body>
+</html>

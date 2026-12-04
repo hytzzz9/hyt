@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：profile.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>个人中心 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header">
+    <div class="hyt-header__spacer"></div>
+    <h1 class="hyt-header__title">个人中心</h1>
+    <a class="hyt-header__btn" href="about.html" aria-label="帮助与设置">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hyt-profile-head">
+      <div class="hyt-profile-head__row">
+        <div class="hyt-avatar" id="hyt-avatar">游</div>
+        <div style="flex:1">
+          <p class="hyt-profile-head__name" id="hyt-profile-name">未登录</p>
+          <p class="hyt-profile-head__phone" id="hyt-profile-phone">登录后查看订单与收藏</p>
+        </div>
+        <a class="hyt-profile-head__login" id="hyt-profile-login" href="login.html?redirect=profile.html">去登录</a>
+      </div>
+    </section>
+
+    <div class="hyt-stats">
+      <div class="hyt-stats__item">
+        <span class="hyt-stats__num" id="hyt-stat-order">0</span>
+        <span class="hyt-stats__label">我的订单</span>
+      </div>
+      <div class="hyt-stats__item">
+        <span class="hyt-stats__num" id="hyt-stat-collect">0</span>
+        <span class="hyt-stats__label">收藏车次</span>
+      </div>
+      <div class="hyt-stats__item">
+        <span class="hyt-stats__num">3</span>
+        <span class="hyt-stats__label">优惠券</span>
+      </div>
+    </div>
+
+    <div class="hyt-main">
+      <div class="hyt-menu">
+        <a class="hyt-menu__item" href="#hyt-orders">
+          <svg class="hyt-icon" style="color:#2b6bd6"><use href="images/icons.svg#i-order"></use></svg>
+          我的订单
+          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <a class="hyt-menu__item" href="index.html">
+          <svg class="hyt-icon" style="color:#ff7a1a"><use href="images/icons.svg#i-star"></use></svg>
+          我的收藏
+          <span class="hyt-menu__value" id="hyt-menu-collect">0 个车次</span>
+          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <a class="hyt-menu__item" href="about.html">
+          <svg class="hyt-icon" style="color:#22a06b"><use href="images/icons.svg#i-user"></use></svg>
+          常用联系人
+          <span class="hyt-menu__value">2 人</span>
+          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+        <a class="hyt-menu__item" href="about.html">
+          <svg class="hyt-icon" style="color:#6b5ce7"><use href="images/icons.svg#i-notice"></use></svg>
+          出行须知
+          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+      </div>
+
+      <section class="hyt-section" id="hyt-orders">
+        <div class="hyt-section__head">
+          <h2 class="hyt-section__title">我的订单</h2>
+          <button class="hyt-section__more" type="button" id="hyt-logout" style="border:0;background:transparent;display:none">退出登录</button>
+        </div>
+        <div id="hyt-order-list">
+          <div class="hyt-loading">正在加载订单...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item" data-tab="ticket" href="list.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+      车票
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-profile.js"></script>
+</body>
+</html>

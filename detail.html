@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：detail.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>车次详情 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
+    </button>
+    <h1 class="hyt-header__title">车次详情</h1>
+    <div class="hyt-header__spacer"></div>
+  </header>
+
+  <section class="hyt-detail-hero" id="hyt-detail-hero">
+    <div class="hyt-loading" style="color:#fff">正在加载车次信息...</div>
+  </section>
+
+  <main class="hyt-main">
+    <nav class="hyt-tabs" id="hyt-detail-tabs" style="margin:0 -0.24rem; top:0.88rem;">
+      <button class="hyt-tabs__item is-active" type="button" data-panel="schedule">时刻表</button>
+      <button class="hyt-tabs__item" type="button" data-panel="seats">席别预订</button>
+      <button class="hyt-tabs__item" type="button" data-panel="notice">乘车须知</button>
+    </nav>
+
+    <div class="hyt-card" style="margin-top:0.24rem">
+      <div id="hyt-panel-schedule">
+        <div class="hyt-loading">正在加载时刻表...</div>
+      </div>
+      <div id="hyt-panel-seats" hidden></div>
+      <div id="hyt-panel-notice" hidden>
+        <p style="font-size:0.26rem;line-height:2;color:#555">
+          1. 请于开车前 30 分钟到达车站，凭有效身份证件进站乘车。<br>
+          2. 学生票需在每年 10 月 1 日至次年 9 月 30 日期间完成资质核验。<br>
+          3. 开车前 8 天以上退票收取 5% 退票费，48 小时以内收取 10%。<br>
+          4. 每名旅客可免费携带 20 千克行李，长宽高之和不超过 160 厘米。<br>
+          5. 儿童身高 1.2 米以下免票，1.2 至 1.5 米购买儿童票。
+        </p>
+      </div>
+    </div>
+
+    <section class="hyt-section">
+      <div class="hyt-section__head">
+        <h2 class="hyt-section__title">同方向车次</h2>
+        <a class="hyt-section__more" href="list.html">
+          更多
+          <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </a>
+      </div>
+      <div id="hyt-related-list"></div>
+    </section>
+  </main>
+
+  <div class="hyt-detail-bar" id="hyt-detail-bar">
+    <button class="hyt-detail-bar__collect" id="hyt-collect" type="button">
+      <svg class="hyt-icon" id="hyt-collect-icon"><use href="images/icons.svg#i-star"></use></svg>
+      <span id="hyt-collect-text">收藏</span>
+    </button>
+    <button class="hyt-btn" id="hyt-book" type="button">立即预订</button>
+  </div>
+
+  <footer class="hyt-footer">
+    <p>铁路 12306 移动端 · 课程实践项目</p>
+    <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
+  </footer>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-detail.js"></script>
+</body>
+</html>
