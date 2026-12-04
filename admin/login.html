@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：login.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 · 登录</title>
+  <link rel="stylesheet" href="hyt-admin.css">
+</head>
+<body>
+  <main class="hyt-admin-login">
+    <section class="hyt-admin-login__card">
+      <h1 class="hyt-admin-login__title">铁路 12306 · 后台管理</h1>
+      <p class="hyt-admin-login__sub">请使用管理员账号登录</p>
+      <form id="hyt-admin-login-form" novalidate>
+        <label class="hyt-admin-field">
+          <input type="text" id="hyt-admin-username" placeholder="管理员账号" autocomplete="username">
+        </label>
+        <label class="hyt-admin-field">
+          <input type="password" id="hyt-admin-password" placeholder="密码" autocomplete="current-password">
+          <button class="hyt-admin-field__eye" type="button" id="hyt-admin-eye">👁</button>
+        </label>
+        <p class="hyt-admin-tip" id="hyt-admin-login-tip"></p>
+        <button class="hyt-admin-btn" id="hyt-admin-submit" type="submit">登 录</button>
+      </form>
+      <p class="hyt-admin-login__hint">管理员演示账号：admin / 123456</p>
+      <p class="hyt-admin-login__hint">前端首页：<a href="../index.html" style="color:#fff">返回前台</a></p>
+    </section>
+  </main>
+
+  <script src="../js/hyt-common.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>

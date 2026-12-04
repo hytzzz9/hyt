@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：index.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 · 铁路12306</title>
+  <link rel="stylesheet" href="hyt-admin.css">
+</head>
+<body>
+  <div class="hyt-admin-layout">
+    <aside class="hyt-admin-sidebar">
+      <div class="hyt-admin-logo">
+        <h1>铁路 12306</h1>
+        <p>后台管理控制台</p>
+      </div>
+      <nav class="hyt-admin-menu" id="hyt-admin-menu">
+        <button class="hyt-admin-menu__item is-active" data-panel="dashboard">
+          <svg class="hyt-admin-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h4l3-8 4 16 3-8h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          仪表盘
+        </button>
+        <button class="hyt-admin-menu__item" data-panel="train">
+          <svg class="hyt-admin-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-3M16 21l-2-3"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg>
+          车次管理
+        </button>
+        <button class="hyt-admin-menu__item" data-panel="user">
+          <svg class="hyt-admin-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" stroke-linecap="round"/></svg>
+          用户管理
+        </button>
+        <button class="hyt-admin-menu__item" data-panel="order">
+          <svg class="hyt-admin-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+          订单管理
+          <span class="hyt-admin-menu__badge" id="hyt-admin-order-badge" hidden>0</span>
+        </button>
+      </nav>
+      <div class="hyt-admin-user">
+        <div class="hyt-admin-user__avatar" id="hyt-admin-avatar">管</div>
+        <div class="hyt-admin-user__name">
+          <div id="hyt-admin-name">管理员</div>
+          <div style="font-size:11px;opacity:0.6">admin</div>
+        </div>
+        <button class="hyt-admin-user__logout" id="hyt-admin-logout">退出</button>
+      </div>
+    </aside>
+
+    <main class="hyt-admin-main">
+      <header class="hyt-admin-topbar">
+        <h2 id="hyt-admin-title">仪表盘</h2>
+        <div class="hyt-admin-topbar__crumb">控制台 / <span id="hyt-admin-crumb">概览</span></div>
+      </header>
+
+      <section class="hyt-admin-content">
+
+        <!-- 仪表盘 -->
+        <div id="panel-dashboard">
+          <div class="hyt-admin-cards">
+            <div class="hyt-stat-card hyt-stat-card--blue">
+              <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="5" y="4" width="14" height="14" rx="3"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg></span>
+              <h3>车次总数</h3>
+              <strong id="stat-train">--</strong>
+            </div>
+            <div class="hyt-stat-card hyt-stat-card--green">
+              <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg></span>
+              <h3>注册用户</h3>
+              <strong id="stat-user">--</strong>
+            </div>
+            <div class="hyt-stat-card hyt-stat-card--orange">
+              <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 15.5h4"/></svg></span>
+              <h3>订单总数</h3>
+              <strong id="stat-order">--</strong>
+            </div>
+            <div class="hyt-stat-card hyt-stat-card--purple">
+              <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3v18M5 8l14 8M19 8 5 16"/></svg></span>
+              <h3>累计营收</h3>
+              <strong id="stat-revenue">--</strong>
+            </div>
+          </div>
+          <div class="hyt-admin-charts">
+            <div class="hyt-admin-card">
+              <div class="hyt-admin-card__head">
+                <h3 class="hyt-admin-card__title">近 7 天新增订单</h3>
+              </div>
+              <div class="hyt-admin-chart" id="chart-by-day"></div>
+            </div>
+            <div class="hyt-admin-card">
+              <div class="hyt-admin-card__head">
+                <h3 class="hyt-admin-card__title">车次类型分布</h3>
+              </div>
+              <div class="hyt-admin-chart" id="chart-by-type"></div>
+            </div>
+            <div class="hyt-admin-card">
+              <div class="hyt-admin-card__head">
+                <h3 class="hyt-admin-card__title">订单状态分布</h3>
+              </div>
+              <div class="hyt-admin-chart" id="chart-by-state"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 车次管理 -->
+        <div id="panel-train" class="hyt-admin-hidden">
+          <div class="hyt-admin-toolbar">
+            <div class="hyt-admin-search">
+              <input id="train-kw" placeholder="车次号 / 出发站 / 到达站">
+              <button class="hyt-admin-search__btn" id="train-search">搜索</button>
+            </div>
+            <div class="hyt-admin-filter">
+              <select id="train-type">
+                <option value="ALL">全部类型</option>
+                <option value="G">高铁 G</option>
+                <option value="D">动车 D</option>
+                <option value="Z">直达 Z</option>
+                <option value="K">快速 K</option>
+              </select>
+            </div>
+            <button class="hyt-admin-add" id="train-add">+ 新增车次</button>
+          </div>
+          <div class="hyt-admin-card" id="train-card"></div>
+        </div>
+
+        <!-- 用户管理 -->
+        <div id="panel-user" class="hyt-admin-hidden">
+          <div class="hyt-admin-toolbar">
+            <div class="hyt-admin-search">
+              <input id="user-kw" placeholder="用户名 / 姓名 / 手机号">
+              <button class="hyt-admin-search__btn" id="user-search">搜索</button>
+            </div>
+            <button class="hyt-admin-add" id="user-add">+ 新增用户</button>
+          </div>
+          <div class="hyt-admin-card" id="user-card"></div>
+        </div>
+
+        <!-- 订单管理 -->
+        <div id="panel-order" class="hyt-admin-hidden">
+          <div class="hyt-admin-toolbar">
+            <div class="hyt-admin-search">
+              <input id="order-kw" placeholder="订单号 / 车次 / 乘车人">
+              <button class="hyt-admin-search__btn" id="order-search">搜索</button>
+            </div>
+            <div class="hyt-admin-filter">
+              <select id="order-state">
+                <option value="">全部状态</option>
+                <option value="待出行">待出行</option>
+                <option value="已完成">已完成</option>
+                <option value="已退票">已退票</option>
+              </select>
+            </div>
+          </div>
+          <div class="hyt-admin-card" id="order-card"></div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗 -->
+  <div class="hyt-admin-modal" id="hyt-admin-modal">
+    <div class="hyt-admin-modal__body">
+      <div class="hyt-admin-modal__head">
+        <h3 class="hyt-admin-modal__title" id="hyt-admin-modal-title">标题</h3>
+        <button class="hyt-admin-modal__close" id="hyt-admin-modal-close" type="button">×</button>
+      </div>
+      <div id="hyt-admin-modal-content"></div>
+      <div class="hyt-admin-modal__foot">
+        <button class="hyt-admin-btn hyt-admin-btn--ghost" id="hyt-admin-modal-cancel">取消</button>
+        <button class="hyt-admin-btn" id="hyt-admin-modal-ok">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hyt-admin-toast" id="hyt-admin-toast"></div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/hyt-common.js"></script>
+  <script src="admin-table.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
