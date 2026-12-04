@@ -1,0 +1,14 @@
+# 铁路 12306 · gitignore
+node_modules/
+.env
+*.log
+backend/hyt.db
+backend/hyt.db-journal
+.trae-html-share-packages/
+.trae/
+.DS_Store
+Thumbs.db
+.vscode/
+*.zip
+*.rar
+*.7z
