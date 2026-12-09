@@ -86,8 +86,8 @@
 
   document.getElementById('pc-query-form').addEventListener('submit', async function (event) {
     event.preventDefault();
-    const from = fromEl.value.trim();
-    const to = toEl.value.trim();
+    const from = fromEl.value.trim().replace(/市$/, '');
+    const to = toEl.value.trim().replace(/市$/, '');
     if (!from || !to) {
       return;
     }

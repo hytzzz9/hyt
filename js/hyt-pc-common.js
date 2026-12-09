@@ -107,4 +107,20 @@
       '<p>侯雨彤 24002120119 · 数据为本地演示数据，与官方无关</p>' +
       '</div></footer>';
   }
+
+  // 导航“车票查询”：在首页时平滑滚动到查询卡片并聚焦出发地输入框
+  const queryLink = document.querySelector('.pc-nav a[href="pc.html#pc-query"]');
+  if (queryLink) {
+    queryLink.addEventListener('click', function (event) {
+      const target = document.getElementById('pc-query');
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const input = document.getElementById('pc-from');
+        if (input) {
+          input.focus();
+        }
+      }
+    });
+  }
 })();

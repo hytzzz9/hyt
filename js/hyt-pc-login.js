@@ -9,6 +9,15 @@
 'use strict';
 
 (function () {
+  const redirect = new URLSearchParams(location.search).get('redirect') || 'pc-profile.html';
+  const safeRedirect = /^(pc-[a-z]+\.html)/.test(redirect) ? redirect : 'pc-profile.html';
+
+  // 已登录时直接进入，不再显示登录表单
+  if (pcUser.get()) {
+    location.replace(safeRedirect);
+    return;
+  }
+
   const form = document.getElementById('pc-login-form');
   const errorEl = document.getElementById('pc-login-error');
 
@@ -40,9 +49,8 @@
       pcOrders.add({ kind: 'train', trainNo: 'G3501', from: '大连北', to: '北京朝阳', date: dateStr, seat: '二等座', price: 400, status: '已支付' });
     }
     pcToast('登录成功');
-    const redirect = new URLSearchParams(location.search).get('redirect') || 'pc-profile.html';
     setTimeout(function () {
-      location.href = /^(pc-[a-z]+\.html)/.test(redirect) ? redirect : 'pc-profile.html';
-    }, 500);
+      location.href = safeRedirect;
+    }, 300);
   });
 })();

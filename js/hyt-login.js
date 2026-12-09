@@ -9,24 +9,9 @@
 'use strict';
 
 (function () {
-  function showLoggedIn() {
-    const user = hytGetUser() || {};
-    const name = user.name || user.username || '铁路12306用户';
-    document.getElementById('hyt-login-name').textContent = name;
-    document.getElementById('hyt-login-avatar').textContent = user.avatarText || name.charAt(0);
-    document.getElementById('hyt-login-done').hidden = false;
-    document.querySelector('.hyt-main').hidden = true;
-    document.getElementById('hyt-login-logout').addEventListener('click', function () {
-      hytClearAuth();
-      hytToast('已退出登录');
-      setTimeout(function () {
-        location.reload();
-      }, 500);
-    });
-  }
-
+  // 已登录时不再停留在登录页，直接进入目标页（默认个人中心）
   if (hytGetToken()) {
-    showLoggedIn();
+    location.replace(hytQuery('redirect') || 'profile.html');
     return;
   }
 
