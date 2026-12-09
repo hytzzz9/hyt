@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：pc-login.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-09 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 铁路12306电脑版</title>
+  <link rel="stylesheet" href="css/hyt-pc.css">
+</head>
+<body data-page="profile">
+  <div id="pc-header"></div>
+
+  <main class="pc-container">
+    <section class="pc-query pc-login">
+      <h1 class="pc-query__title">账号登录</h1>
+      <form id="pc-login-form">
+        <label>用户名
+          <input id="pc-login-name" type="text" placeholder="演示账号：hyt" autocomplete="username">
+        </label>
+        <label>密码
+          <input id="pc-login-pass" type="password" placeholder="演示密码：123456" autocomplete="current-password">
+        </label>
+        <p class="pc-login__error" id="pc-login-error" hidden></p>
+        <button class="pc-query__submit" type="submit">登 录</button>
+      </form>
+      <p class="pc-query__tip">登录状态保存在本机浏览器（localStorage）</p>
+    </section>
+  </main>
+
+  <div id="pc-footer"></div>
+  <script src="js/hyt-pc-common.js"></script>
+  <script src="js/hyt-pc-login.js"></script>
+</body>
+</html>

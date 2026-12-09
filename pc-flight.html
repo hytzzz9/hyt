@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：pc-flight.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-09 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机票预订 - 铁路12306电脑版</title>
+  <link rel="stylesheet" href="css/hyt-pc.css">
+</head>
+<body data-page="flight">
+  <div id="pc-header"></div>
+
+  <main class="pc-container">
+    <section class="pc-query pc-query--wide">
+      <h1 class="pc-query__title">机票预订</h1>
+      <form id="pc-flight-form">
+        <div class="pc-query__cities">
+          <label>出发城市
+            <input id="pc-from" type="text" list="pc-cities" value="北京" required>
+          </label>
+          <button class="pc-query__swap" id="pc-swap" type="button" aria-label="互换">⇄</button>
+          <label>到达城市
+            <input id="pc-to" type="text" list="pc-cities" value="上海" required>
+          </label>
+        </div>
+        <label class="pc-query__date">出发日期
+          <input id="pc-date" type="date" required>
+        </label>
+        <datalist id="pc-cities"></datalist>
+        <button class="pc-query__submit" type="submit">查询航班</button>
+      </form>
+      <p class="pc-query__tip">机票为演示数据，暂不支持在线支付</p>
+    </section>
+
+    <section class="pc-results" id="pc-results" hidden>
+      <h2 class="pc-results__title" id="pc-results-title"></h2>
+      <table class="pc-table">
+        <thead><tr><th>航班</th><th>起飞 / 到达</th><th>机型</th><th>折扣</th><th>价格</th><th>操作</th></tr></thead>
+        <tbody id="pc-results-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="pc-footer"></div>
+  <script src="js/hyt-pc-common.js"></script>
+  <script src="js/hyt-pc-flight.js"></script>
+</body>
+</html>

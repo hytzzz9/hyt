@@ -88,7 +88,7 @@
           '<td>' + t.departTime + ' — ' + t.arriveTime + '</td>' +
           '<td>' + pcEscape(t.duration) + '</td>' +
           '<td><span class="pc-price">¥' + t.minPrice + '</span> 起</td>' +
-          '<td><a href="detail.html?id=' + t.id + '"><button class="pc-table__book" type="button">预订</button></a></td></tr>';
+          '<td><a href="pc-detail.html?id=' + t.id + '"><button class="pc-table__book" type="button">预订</button></a></td></tr>';
       }).join('');
     }
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });

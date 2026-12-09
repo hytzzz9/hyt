@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：pc-assistant.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-09 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能助手 - 铁路12306电脑版</title>
+  <link rel="stylesheet" href="css/hyt-pc.css">
+</head>
+<body data-page="assistant">
+  <div id="pc-header"></div>
+
+  <main class="pc-container">
+    <section class="pc-chat">
+      <div class="pc-chat__messages" id="pc-chat-list"></div>
+      <div class="pc-chat__chips" id="pc-chat-chips"></div>
+      <div class="pc-chat__bar">
+        <input id="pc-chat-input" type="text" placeholder="输入问题，如：北京到上海的车票" maxlength="100">
+        <button class="pc-btn" id="pc-chat-send" type="button">发送</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="pc-footer"></div>
+  <script src="js/hyt-pc-common.js"></script>
+  <script src="js/hyt-pc-assistant.js"></script>
+</body>
+</html>

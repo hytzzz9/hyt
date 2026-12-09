@@ -7,25 +7,8 @@
   <title>铁路12306 - 电脑版</title>
   <link rel="stylesheet" href="css/hyt-pc.css">
 </head>
-<body>
-  <header class="pc-topbar">
-    <div class="pc-container pc-topbar__inner">
-      <a class="pc-logo" href="pc.html">
-        <span class="pc-logo__mark">铁</span>
-        <span class="pc-logo__text">铁路<b>12306</b><small>中国铁路客户服务中心</small></span>
-      </a>
-      <nav class="pc-nav">
-        <a class="is-active" href="pc.html">首页</a>
-        <a href="#pc-query">车票查询</a>
-        <a href="flight.html">机票</a>
-        <a href="bus.html">汽车票</a>
-        <a href="orders.html">我的订单</a>
-        <a href="assistant.html">智能助手</a>
-        <a href="profile.html">个人中心</a>
-      </nav>
-      <a class="pc-mobile-link" href="index.html">手机版</a>
-    </div>
-  </header>
+<body data-page="home">
+  <div id="pc-header"></div>
 
   <main class="pc-container">
     <div class="pc-hero">
@@ -69,25 +52,19 @@
     <section class="pc-services">
       <h2 class="pc-section-title">出行服务</h2>
       <div class="pc-services__grid">
-        <a href="flight.html"><svg><use href="images/icons.svg#i-plane"></use></svg><span>机票预订</span></a>
-        <a href="bus.html"><svg><use href="images/icons.svg#i-bus"></use></svg><span>汽车票</span></a>
-        <a href="orders.html"><svg><use href="images/icons.svg#i-order"></use></svg><span>我的订单</span></a>
-        <a href="assistant.html"><svg><use href="images/icons.svg#i-robot"></use></svg><span>智能助手</span></a>
-        <a href="member.html"><svg><use href="images/icons.svg#i-member"></use></svg><span>铁路会员</span></a>
-        <a href="trip.html"><svg><use href="images/icons.svg#i-train"></use></svg><span>出行服务</span></a>
-        <a href="about.html"><svg><use href="images/icons.svg#i-shield"></use></svg><span>关于我们</span></a>
-        <a href="settings.html"><svg><use href="images/icons.svg#i-gear"></use></svg><span>系统设置</span></a>
+        <a href="pc-flight.html"><svg><use href="images/icons.svg#i-plane"></use></svg><span>机票预订</span></a>
+        <a href="pc-bus.html"><svg><use href="images/icons.svg#i-bus"></use></svg><span>汽车票</span></a>
+        <a href="pc-orders.html"><svg><use href="images/icons.svg#i-order"></use></svg><span>我的订单</span></a>
+        <a href="pc-assistant.html"><svg><use href="images/icons.svg#i-robot"></use></svg><span>智能助手</span></a>
+        <a href="pc-profile.html"><svg><use href="images/icons.svg#i-member"></use></svg><span>个人中心</span></a>
+        <a href="pc-about.html"><svg><use href="images/icons.svg#i-shield"></use></svg><span>关于我们</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="pc-footer">
-    <div class="pc-container">
-      <p>铁路 12306 · 高级网页设计 I 三级项目（演示）</p>
-      <p>侯雨彤 24002120119 · 数据为本地演示数据，与官方无关</p>
-    </div>
-  </footer>
+  <div id="pc-footer"></div>
 
+  <script src="js/hyt-pc-common.js"></script>
   <script src="js/hyt-pc.js"></script>
 </body>
 </html>
