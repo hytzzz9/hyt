@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：pc.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-09 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>铁路12306 - 电脑版</title>
+  <link rel="stylesheet" href="css/hyt-pc.css">
+</head>
+<body>
+  <header class="pc-topbar">
+    <div class="pc-container pc-topbar__inner">
+      <a class="pc-logo" href="pc.html">
+        <span class="pc-logo__mark">铁</span>
+        <span class="pc-logo__text">铁路<b>12306</b><small>中国铁路客户服务中心</small></span>
+      </a>
+      <nav class="pc-nav">
+        <a class="is-active" href="pc.html">首页</a>
+        <a href="#pc-query">车票查询</a>
+        <a href="flight.html">机票</a>
+        <a href="bus.html">汽车票</a>
+        <a href="orders.html">我的订单</a>
+        <a href="assistant.html">智能助手</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <a class="pc-mobile-link" href="index.html?mobile=1">手机版</a>
+    </div>
+  </header>
+
+  <main class="pc-container">
+    <div class="pc-hero">
+      <section class="pc-query" id="pc-query">
+        <h1 class="pc-query__title">车票查询</h1>
+        <form id="pc-query-form">
+          <div class="pc-query__cities">
+            <label>出发地
+              <input id="pc-from" type="text" list="pc-cities" value="北京" placeholder="城市名" required>
+            </label>
+            <button class="pc-query__swap" id="pc-swap" type="button" aria-label="互换出发到达地">⇄</button>
+            <label>到达地
+              <input id="pc-to" type="text" list="pc-cities" value="上海" placeholder="城市名" required>
+            </label>
+          </div>
+          <label class="pc-query__date">出发日期
+            <input id="pc-date" type="date" required>
+          </label>
+          <datalist id="pc-cities"></datalist>
+          <button class="pc-query__submit" type="submit">查 询</button>
+        </form>
+        <p class="pc-query__tip">演示数据，仅作课程项目展示</p>
+      </section>
+
+      <section class="pc-banner" id="pc-banner" aria-label="活动公告">
+        <div class="pc-banner__track" id="pc-banner-track"></div>
+        <div class="pc-banner__dots" id="pc-banner-dots"></div>
+      </section>
+    </div>
+
+    <section class="pc-results" id="pc-results" hidden>
+      <h2 class="pc-results__title" id="pc-results-title"></h2>
+      <table class="pc-table">
+        <thead>
+          <tr><th>车次</th><th>出发 / 到达</th><th>时间</th><th>历时</th><th>票价</th><th>操作</th></tr>
+        </thead>
+        <tbody id="pc-results-body"></tbody>
+      </table>
+    </section>
+
+    <section class="pc-services">
+      <h2 class="pc-section-title">出行服务</h2>
+      <div class="pc-services__grid">
+        <a href="flight.html"><svg><use href="images/icons.svg#i-plane"></use></svg><span>机票预订</span></a>
+        <a href="bus.html"><svg><use href="images/icons.svg#i-bus"></use></svg><span>汽车票</span></a>
+        <a href="orders.html"><svg><use href="images/icons.svg#i-order"></use></svg><span>我的订单</span></a>
+        <a href="assistant.html"><svg><use href="images/icons.svg#i-robot"></use></svg><span>智能助手</span></a>
+        <a href="member.html"><svg><use href="images/icons.svg#i-member"></use></svg><span>铁路会员</span></a>
+        <a href="trip.html"><svg><use href="images/icons.svg#i-train"></use></svg><span>出行服务</span></a>
+        <a href="about.html"><svg><use href="images/icons.svg#i-shield"></use></svg><span>关于我们</span></a>
+        <a href="settings.html"><svg><use href="images/icons.svg#i-gear"></use></svg><span>系统设置</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pc-footer">
+    <div class="pc-container">
+      <p>铁路 12306 · 高级网页设计 I 三级项目（演示）</p>
+      <p>侯雨彤 24002120119 · 数据为本地演示数据，与官方无关</p>
+    </div>
+  </footer>
+
+  <script src="js/hyt-pc.js"></script>
+</body>
+</html>

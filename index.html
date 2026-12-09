@@ -6,6 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>铁路12306 - 首页</title>
   <link rel="stylesheet" href="css/hyt.css">
+  <script>
+    // 桌面宽屏（>=1024px）访问时进入 PC 版；带 mobile=1 参数时保持手机版
+    if (!/[?&]mobile=1/.test(location.search) && window.innerWidth >= 1024) {
+      location.replace('pc.html');
+    }
+  </script>
 </head>
 <body class="hyt-page hyt-page--tabbar hyt-page--notice">
   <header class="hyt-home">
