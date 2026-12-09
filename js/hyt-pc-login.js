@@ -31,6 +31,14 @@
 
     errorEl.hidden = true;
     pcUser.set({ username: username, name: username === 'hyt' ? '侯雨彤' : username });
+    // 首次登录写入两笔演示订单，便于查看订单页效果
+    if (!pcOrders.list().length) {
+      const now = new Date();
+      const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') +
+        '-' + String(now.getDate()).padStart(2, '0');
+      pcOrders.add({ kind: 'train', trainNo: 'G1', from: '北京南', to: '上海虹桥', date: dateStr, seat: '二等座', price: 553, status: '已支付' });
+      pcOrders.add({ kind: 'train', trainNo: 'G3501', from: '大连北', to: '北京朝阳', date: dateStr, seat: '二等座', price: 400, status: '已支付' });
+    }
     pcToast('登录成功');
     const redirect = new URLSearchParams(location.search).get('redirect') || 'pc-profile.html';
     setTimeout(function () {

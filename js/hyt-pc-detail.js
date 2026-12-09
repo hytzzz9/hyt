@@ -13,7 +13,7 @@
   const card = document.getElementById('pc-detail-card');
   const id = new URLSearchParams(location.search).get('id');
 
-  fetch('data/trains.json')
+  fetch('data/pc-trains.json')
     .then(function (res) { return res.json(); })
     .then(function (data) {
       const train = (data.list || []).find(function (t) { return String(t.id) === String(id); });

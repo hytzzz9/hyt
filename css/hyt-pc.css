@@ -473,6 +473,112 @@ a {
   margin: 24px auto 0;
 }
 
+/* ---------- 车票类型 / 热门线路 / 标签 ---------- */
+.pc-query__tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pc-query__tabs button {
+  padding: 6px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: 16px;
+  background: #f5f8fd;
+  color: var(--pc-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pc-query__tabs button.is-active {
+  border-color: var(--pc-blue);
+  background: var(--pc-blue);
+  color: #fff;
+}
+
+.pc-hot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--pc-text-3);
+  font-size: 12px;
+}
+
+.pc-hot button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pc-blue);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pc-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #eef4fd;
+  color: var(--pc-blue);
+  font-size: 12px;
+}
+
+/* ---------- 个人中心扩展 ---------- */
+.pc-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pc-stat {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f5f8fd;
+  text-align: center;
+}
+
+.pc-stat b {
+  display: block;
+  color: var(--pc-blue);
+  font-size: 24px;
+}
+
+.pc-stat span {
+  color: var(--pc-text-3);
+  font-size: 13px;
+}
+
+.pc-profile__section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pc-border);
+}
+
+.pc-profile__section h2 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.pc-profile__member {
+  color: var(--pc-text-3);
+  font-size: 14px;
+}
+
+.pc-passenger {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--pc-border);
+  font-size: 14px;
+}
+
+.pc-passenger span:last-child {
+  color: var(--pc-text-3);
+}
+
 .pc-table__refund {
   padding: 6px 14px;
   border: 1px solid #f05a24;

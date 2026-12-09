@@ -1,0 +1,31 @@
+{
+  "list": [
+    { "id": 1, "trainNo": "G1", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "06:43", "arriveTime": "11:40", "duration": "4时57分", "minPrice": 553, "type": "高铁" },
+    { "id": 2, "trainNo": "G3", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "08:00", "arriveTime": "12:32", "duration": "4时32分", "minPrice": 553, "type": "高铁" },
+    { "id": 3, "trainNo": "G5", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "09:00", "arriveTime": "13:37", "duration": "4时37分", "minPrice": 553, "type": "高铁" },
+    { "id": 4, "trainNo": "G7", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "10:00", "arriveTime": "14:35", "duration": "4时35分", "minPrice": 553, "type": "高铁" },
+    { "id": 5, "trainNo": "G9", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "11:00", "arriveTime": "15:38", "duration": "4时38分", "minPrice": 553, "type": "高铁" },
+    { "id": 6, "trainNo": "G11", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "12:00", "arriveTime": "16:38", "duration": "4时38分", "minPrice": 553, "type": "高铁" },
+    { "id": 7, "trainNo": "G15", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "14:00", "arriveTime": "18:33", "duration": "4时33分", "minPrice": 553, "type": "高铁" },
+    { "id": 8, "trainNo": "G17", "from": "北京南", "to": "上海虹桥", "fromCity": "北京", "toCity": "上海", "departTime": "15:00", "arriveTime": "19:34", "duration": "4时34分", "minPrice": 553, "type": "高铁" },
+    { "id": 9, "trainNo": "D709", "from": "北京南", "to": "上海", "fromCity": "北京", "toCity": "上海", "departTime": "19:46", "arriveTime": "07:26", "duration": "11时40分", "minPrice": 283, "type": "动车" },
+    { "id": 10, "trainNo": "D705", "from": "北京南", "to": "上海", "fromCity": "北京", "toCity": "上海", "departTime": "21:15", "arriveTime": "09:27", "duration": "12时12分", "minPrice": 283, "type": "动车" },
+    { "id": 11, "trainNo": "T109", "from": "北京", "to": "上海", "fromCity": "北京", "toCity": "上海", "departTime": "20:03", "arriveTime": "10:43", "duration": "14时40分", "minPrice": 177, "type": "普速" },
+    { "id": 12, "trainNo": "1461", "from": "北京", "to": "上海", "fromCity": "北京", "toCity": "上海", "departTime": "11:55", "arriveTime": "06:00", "duration": "18时05分", "minPrice": 156, "type": "普速" },
+    { "id": 13, "trainNo": "G3501", "from": "大连北", "to": "北京朝阳", "fromCity": "大连", "toCity": "北京", "departTime": "07:30", "arriveTime": "11:52", "duration": "4时22分", "minPrice": 400, "type": "高铁" },
+    { "id": 14, "trainNo": "G3505", "from": "大连北", "to": "北京朝阳", "fromCity": "大连", "toCity": "北京", "departTime": "09:12", "arriveTime": "13:30", "duration": "4时18分", "minPrice": 400, "type": "高铁" },
+    { "id": 15, "trainNo": "D45", "from": "大连北", "to": "北京", "fromCity": "大连", "toCity": "北京", "departTime": "08:00", "arriveTime": "14:12", "duration": "6时12分", "minPrice": 261, "type": "动车" },
+    { "id": 16, "trainNo": "K683", "from": "大连", "to": "北京", "fromCity": "大连", "toCity": "北京", "departTime": "20:02", "arriveTime": "06:52", "duration": "10时50分", "minPrice": 139, "type": "普速" },
+    { "id": 17, "trainNo": "G79", "from": "北京西", "to": "广州南", "fromCity": "北京", "toCity": "广州", "departTime": "10:00", "arriveTime": "17:38", "duration": "7时38分", "minPrice": 862, "type": "高铁" },
+    { "id": 18, "trainNo": "G77", "from": "北京西", "to": "广州南", "fromCity": "北京", "toCity": "广州", "departTime": "09:30", "arriveTime": "17:10", "duration": "7时40分", "minPrice": 862, "type": "高铁" },
+    { "id": 19, "trainNo": "D923", "from": "北京西", "to": "广州南", "fromCity": "北京", "toCity": "广州", "departTime": "20:27", "arriveTime": "06:50", "duration": "10时23分", "minPrice": 500, "type": "动车" },
+    { "id": 20, "trainNo": "Z35", "from": "北京西", "to": "广州", "fromCity": "北京", "toCity": "广州", "departTime": "09:20", "arriveTime": "07:30", "duration": "22时10分", "minPrice": 251, "type": "普速" },
+    { "id": 21, "trainNo": "G7501", "from": "上海虹桥", "to": "杭州东", "fromCity": "上海", "toCity": "杭州", "departTime": "08:00", "arriveTime": "08:45", "duration": "45分", "minPrice": 73, "type": "高铁" },
+    { "id": 22, "trainNo": "G7503", "from": "上海虹桥", "to": "杭州东", "fromCity": "上海", "toCity": "杭州", "departTime": "09:15", "arriveTime": "10:00", "duration": "45分", "minPrice": 73, "type": "高铁" },
+    { "id": 23, "trainNo": "D3101", "from": "上海", "to": "杭州东", "fromCity": "上海", "toCity": "杭州", "departTime": "07:40", "arriveTime": "08:56", "duration": "1时16分", "minPrice": 56, "type": "动车" },
+    { "id": 24, "trainNo": "K833", "from": "上海南", "to": "杭州", "fromCity": "上海", "toCity": "杭州", "departTime": "10:20", "arriveTime": "12:30", "duration": "2时10分", "minPrice": 25, "type": "普速" },
+    { "id": 25, "trainNo": "G901", "from": "北京朝阳", "to": "哈尔滨西", "fromCity": "北京", "toCity": "哈尔滨", "departTime": "08:00", "arriveTime": "12:57", "duration": "4时57分", "minPrice": 551, "type": "高铁" },
+    { "id": 26, "trainNo": "G903", "from": "北京朝阳", "to": "哈尔滨西", "fromCity": "北京", "toCity": "哈尔滨", "departTime": "10:10", "arriveTime": "15:00", "duration": "4时50分", "minPrice": 551, "type": "高铁" },
+    { "id": 27, "trainNo": "Z15", "from": "北京", "to": "哈尔滨", "fromCity": "北京", "toCity": "哈尔滨", "departTime": "20:30", "arriveTime": "07:00", "duration": "10时30分", "minPrice": 152, "type": "普速" }
+  ]
+}

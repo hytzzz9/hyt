@@ -14,6 +14,12 @@
     <div class="pc-hero">
       <section class="pc-query" id="pc-query">
         <h1 class="pc-query__title">车票查询</h1>
+        <div class="pc-query__tabs" id="pc-type-tabs">
+          <button class="is-active" type="button" data-type="all">全部</button>
+          <button type="button" data-type="G">高铁票</button>
+          <button type="button" data-type="D">动车票</button>
+          <button type="button" data-type="K">火车票（普速）</button>
+        </div>
         <form id="pc-query-form">
           <div class="pc-query__cities">
             <label>出发地
@@ -31,6 +37,14 @@
           <button class="pc-query__submit" type="submit">查 询</button>
         </form>
         <p class="pc-query__tip">演示数据，仅作课程项目展示</p>
+        <div class="pc-hot" id="pc-hot-routes">
+          <span>热门线路：</span>
+          <button type="button" data-from="北京" data-to="上海">北京→上海</button>
+          <button type="button" data-from="北京" data-to="广州">北京→广州</button>
+          <button type="button" data-from="大连" data-to="北京">大连→北京</button>
+          <button type="button" data-from="上海" data-to="杭州">上海→杭州</button>
+          <button type="button" data-from="北京" data-to="哈尔滨">北京→哈尔滨</button>
+        </div>
       </section>
 
       <section class="pc-banner" id="pc-banner" aria-label="活动公告">

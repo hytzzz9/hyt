@@ -43,7 +43,7 @@
 
   function pcLoadTrains() {
     if (!trainsPromise) {
-      trainsPromise = fetch('data/trains.json')
+      trainsPromise = fetch('data/pc-trains.json')
         .then(function (res) { return res.json(); })
         .then(function (data) { return data.list || []; })
         .catch(function () { return []; });
@@ -61,6 +61,29 @@
     return cityName === city || station === city || pcStripStation(station) === pcStripStation(city);
   }
 
+  /* ---------- 车票类型与热门线路 ---------- */
+  let selectedType = 'all';
+  document.getElementById('pc-type-tabs').addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-type]');
+    if (!btn) {
+      return;
+    }
+    selectedType = btn.dataset.type;
+    this.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+  });
+
+  document.getElementById('pc-hot-routes').addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-from]');
+    if (!btn) {
+      return;
+    }
+    fromEl.value = btn.dataset.from;
+    toEl.value = btn.dataset.to;
+    document.getElementById('pc-query-form').requestSubmit();
+  });
+
   document.getElementById('pc-query-form').addEventListener('submit', async function (event) {
     event.preventDefault();
     const from = fromEl.value.trim();
@@ -70,6 +93,18 @@
     }
     const trains = await pcLoadTrains();
     const matched = trains.filter(function (train) {
+      if (selectedType !== 'all') {
+        const prefix = train.trainNo.charAt(0);
+        if (selectedType === 'G' && prefix !== 'G') {
+          return false;
+        }
+        if (selectedType === 'D' && prefix !== 'D') {
+          return false;
+        }
+        if (selectedType === 'K' && (prefix === 'G' || prefix === 'D')) {
+          return false;
+        }
+      }
       return pcMatch(train, from, true) && pcMatch(train, to, false);
     });
 
@@ -83,7 +118,7 @@
       body.innerHTML = '<tr><td colspan="6"><div class="pc-results__empty">暂未查到该车次，试试“北京 → 上海”或“大连 → 北京”</div></td></tr>';
     } else {
       body.innerHTML = matched.map(function (t) {
-        return '<tr><td><strong>' + pcEscape(t.trainNo) + '</strong></td>' +
+        return '<tr><td><strong>' + pcEscape(t.trainNo) + '</strong> <span class="pc-tag">' + pcEscape(t.type || '') + '</span></td>' +
           '<td>' + pcEscape(t.from) + ' → ' + pcEscape(t.to) + '</td>' +
           '<td>' + t.departTime + ' — ' + t.arriveTime + '</td>' +
           '<td>' + pcEscape(t.duration) + '</td>' +

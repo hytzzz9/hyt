@@ -25,7 +25,7 @@
   let trainsPromise = null;
   function loadTrains() {
     if (!trainsPromise) {
-      trainsPromise = fetch('data/trains.json')
+      trainsPromise = fetch('data/pc-trains.json')
         .then(function (res) { return res.json(); })
         .then(function (data) { return data.list || []; })
         .catch(function () { return []; });
