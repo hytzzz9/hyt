@@ -135,6 +135,7 @@ function hytLoadMock() {
  */
 async function hytRequest(path, options) {
   const opts = options || {};
+  const silent = !!opts.silent;
   const method = (opts.method || 'GET').toUpperCase();
   const headers = { 'Content-Type': 'application/json' };
   const token = hytGetToken();
@@ -155,21 +156,25 @@ async function hytRequest(path, options) {
       });
       res = await response.json();
     }
-    return hytHandleResponse(res);
+    return hytHandleResponse(res, silent);
   } catch (err) {
     if (err && (err.message === 'UNAUTHORIZED' || err.code)) {
       throw err;
     }
     // 便于排查：F12 控制台可看到实际请求地址与失败原因
     console.error('[hytRequest] 请求失败:', HYT.baseUrl + path, err);
-    hytToast('网络异常，请稍后重试');
+    if (!silent) {
+      hytToast('网络异常，请稍后重试');
+    }
     throw err;
   }
 }
 
-function hytHandleResponse(res) {
+function hytHandleResponse(res, silent) {
   if (!res || typeof res.code === 'undefined') {
-    hytToast('响应格式不正确');
+    if (!silent) {
+      hytToast('响应格式不正确');
+    }
     throw new Error('BAD_RESPONSE');
   }
   if (res.code === 401) {
@@ -184,7 +189,9 @@ function hytHandleResponse(res) {
     throw error;
   }
   if (res.code !== 0) {
-    hytToast(res.message || '请求失败');
+    if (!silent) {
+      hytToast(res.message || '请求失败');
+    }
     const error = new Error(res.message || 'REQUEST_FAILED');
     error.code = res.code;
     throw error;

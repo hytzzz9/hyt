@@ -17,6 +17,7 @@
   const clearEl = document.getElementById('hyt-assistant-clear');
 
   const HYT_HISTORY_KEY = 'hyt_assistant_history';
+  const hytAiContext = [];
   const HYT_CHIPS = ['北京到上海的车票', '退票手续费怎么算', '学生票怎么买', '儿童票购票规定', '改签规则', '联系人工客服'];
   const HYT_WELCOME = '<p>您好，我是铁路 12306 智能助手，可以帮您：</p>' +
     '<p>· 查车票：直接说“北京到上海的车票”<br>· 办业务：退票、改签、订单查询<br>· 答疑问：学生票、儿童票、行李、电子客票</p>' +
@@ -207,6 +208,31 @@
     }
   ];
 
+  /* ---------- 硅基流动大模型（后端代理，失败时回退本地规则） ---------- */
+  async function hytAskAI(text) {
+    const data = await hytRequest('/assistant/chat', {
+      method: 'POST',
+      silent: true,
+      body: { message: text, history: hytAiContext.slice(-8) },
+    });
+    const reply = data && data.reply;
+    if (!reply) {
+      throw new Error('EMPTY_AI_REPLY');
+    }
+    hytAiContext.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
+    if (hytAiContext.length > 16) {
+      hytAiContext.splice(0, hytAiContext.length - 16);
+    }
+    return reply;
+  }
+
+  function hytAiHtml(text) {
+    return '<p>' + hytEscape(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br>') + '</p>';
+  }
+
   /* ---------- 意图识别 ---------- */
   async function hytReply(text) {
     const route = hytParseRoute(text);
@@ -218,6 +244,13 @@
       }
       return '<p>暂未查到 <b>' + hytEscape(route.from) + ' → ' + hytEscape(route.to) + '</b> 的车次。</p>' +
         '<p>可以试试“北京到上海的车票”“大连到北京的车票”，或到 <a href="index.html">首页</a> 选择城市查询。</p>';
+    }
+
+    try {
+      const reply = await hytAskAI(text);
+      return hytAiHtml(reply);
+    } catch (err) {
+      /* AI 不可用时继续走本地规则库 */
     }
 
     for (let i = 0; i < HYT_RULES.length; i++) {
@@ -269,6 +302,7 @@
   });
   clearEl.addEventListener('click', function () {
     localStorage.removeItem(HYT_HISTORY_KEY);
+    hytAiContext.length = 0;
     listEl.innerHTML = '';
     hytAppendBot(HYT_WELCOME, false);
   });

@@ -88,6 +88,7 @@ async function bootstrap() {
   app.use('/api/train', require('./routes/train'));
   app.use('/api/order', require('./routes/order'));
   app.use('/api/admin', require('./routes/admin'));
+  app.use('/api/assistant', require('./routes/assistant'));
 
   app.use(express.static(FRONTEND_DIR));
   app.get('*', function (req, res, next) {
