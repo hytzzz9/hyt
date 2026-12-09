@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：assistant.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-09 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>智能助手 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--assistant">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-header__title">智能助手</h1>
+    <button class="hyt-header__btn" type="button" id="hyt-assistant-clear" aria-label="清空对话">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-close"></use></svg>
+    </button>
+  </header>
+
+  <main class="hyt-chat">
+    <div class="hyt-chat__list" id="hyt-chat-list" aria-live="polite"></div>
+  </main>
+
+  <footer class="hyt-chat-bar">
+    <div class="hyt-chat-bar__chips" id="hyt-chat-chips"></div>
+    <div class="hyt-chat-bar__row">
+      <input class="hyt-chat-bar__input" id="hyt-chat-input" type="text"
+             placeholder="输入问题，如：北京到上海的车票" maxlength="100" autocomplete="off">
+      <button class="hyt-chat-bar__send" id="hyt-chat-send" type="button" aria-label="发送">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-send"></use></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-assistant.js"></script>
+</body>
+</html>
