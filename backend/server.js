@@ -51,6 +51,22 @@ async function bootstrap() {
   app.use(cors());
   app.use(express.json({ limit: '1mb' }));
 
+  // 访问日志：记录 /api 请求的来源，便于排查前端联调问题
+  const ACCESS_LOG = path.join(__dirname, 'access.log');
+  app.use(function (req, res, next) {
+    if (req.path.indexOf('/api/') === 0) {
+      const line = [
+        new Date().toLocaleString('zh-CN'),
+        req.method,
+        req.originalUrl,
+        'origin=' + (req.headers.origin || '-'),
+        'referer=' + (req.headers.referer || '-')
+      ].join(' ');
+      fs.appendFileSync(ACCESS_LOG, line + '\n');
+    }
+    next();
+  });
+
   app.get('/api/banner/list', function (req, res) {
     const p = path.join(FRONTEND_DIR, 'data', 'banners.json');
     if (fs.existsSync(p)) {

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：orders.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>订单 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-header__title">订单</h1>
+    <a class="hyt-orders__invoice" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-invoice"></use></svg>
+      电子发票
+    </a>
+  </header>
+
+  <main>
+    <section class="hyt-orders">
+      <div class="hyt-orders__card">
+        <div class="hyt-orders__title">
+          <h2>火车票订单</h2>
+          <button class="hyt-orders__tip" type="button" id="hyt-order-tip">温馨提示</button>
+        </div>
+        <div class="hyt-status-row" id="hyt-status-row">
+          <button class="hyt-status-item" type="button" data-status="待支付">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-card"></use></svg>
+            待支付
+          </button>
+          <button class="hyt-status-item" type="button" data-status="已支付">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-check"></use></svg>
+            已支付
+          </button>
+          <button class="hyt-status-item" type="button" data-status="候补订单">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-clock"></use></svg>
+            候补订单
+          </button>
+          <button class="hyt-status-item" type="button" data-status="预约订单">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
+            预约订单
+          </button>
+          <button class="hyt-status-item" type="button" data-status="本人车票">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+            本人车票
+          </button>
+        </div>
+      </div>
+
+      <div class="hyt-order-cats">
+        <button class="hyt-order-cat hyt-order-cat--orange" type="button" data-cat="定制化需求订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-edit"></use></svg>
+          定制化需求订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--green" type="button" data-cat="餐饮·特产订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-food"></use></svg>
+          餐饮·特产订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--red" type="button" data-cat="保险订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
+          保险订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--green" type="button" data-cat="酒店订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-hotel"></use></svg>
+          酒店订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--blue" type="button" data-cat="空铁联运订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-plane"></use></svg>
+          空铁联运订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--blue" type="button" data-cat="计次·定期票订单">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+          计次·定期票订单
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+        <button class="hyt-order-cat hyt-order-cat--more" type="button" data-cat="更多订单">
+          查看更多
+          <svg class="hyt-icon hyt-order-cat__arrow"><use href="images/icons.svg#i-chevron-down"></use></svg>
+        </button>
+      </div>
+
+      <a class="hyt-orders__ad" href="trip.html">
+        <span class="hyt-orders__ad-text">
+          <strong>高铁到站即刻租车</strong>
+          <span>商旅出行高效随心</span>
+          <em>12306租车</em>
+        </span>
+        <span class="hyt-orders__ad-car">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item" data-tab="trip" href="trip.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-trip"></use></svg>
+      出行服务
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="order" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="member" href="member.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-member"></use></svg>
+      铁路会员
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-orders.js"></script>
+</body>
+</html>

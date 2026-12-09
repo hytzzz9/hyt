@@ -7,11 +7,9 @@
   <title>车次详情 - 铁路12306</title>
   <link rel="stylesheet" href="css/hyt.css">
 </head>
-<body class="hyt-page">
+<body class="hyt-page hyt-page--bar">
   <header class="hyt-header hyt-header--blue">
-    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
-    </button>
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
     <h1 class="hyt-header__title">车次详情</h1>
     <div class="hyt-header__spacer"></div>
   </header>
@@ -21,7 +19,7 @@
   </section>
 
   <main class="hyt-main">
-    <nav class="hyt-tabs" id="hyt-detail-tabs" style="margin:0 -0.24rem; top:0.88rem;">
+    <nav class="hyt-tabs hyt-detail-tabs" id="hyt-detail-tabs">
       <button class="hyt-tabs__item is-active" type="button" data-panel="schedule">时刻表</button>
       <button class="hyt-tabs__item" type="button" data-panel="seats">席别预订</button>
       <button class="hyt-tabs__item" type="button" data-panel="notice">乘车须知</button>

@@ -59,6 +59,15 @@ router.get('/list', function (req, res) {
   res.json({ code: 0, message: 'ok', data: { total, page, size, list: rows.map(rowToTrain) } });
 });
 
+router.get('/hot', function (req, res) {
+  const size = Number(req.query.size) || 6;
+  const rows = query(
+    'SELECT * FROM hyt_train ORDER BY base_date ASC, depart_time ASC LIMIT ?',
+    [size]
+  );
+  res.json({ code: 0, message: 'ok', data: { list: rows.map(rowToTrain) } });
+});
+
 router.get('/detail', function (req, res) {
   const id = Number(req.query.id);
   const train = queryOne('SELECT * FROM hyt_train WHERE id = ?', [id]);

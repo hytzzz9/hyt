@@ -9,6 +9,27 @@
 'use strict';
 
 (function () {
+  function showLoggedIn() {
+    const user = hytGetUser() || {};
+    const name = user.name || user.username || '铁路12306用户';
+    document.getElementById('hyt-login-name').textContent = name;
+    document.getElementById('hyt-login-avatar').textContent = user.avatarText || name.charAt(0);
+    document.getElementById('hyt-login-done').hidden = false;
+    document.querySelector('.hyt-main').hidden = true;
+    document.getElementById('hyt-login-logout').addEventListener('click', function () {
+      hytClearAuth();
+      hytToast('已退出登录');
+      setTimeout(function () {
+        location.reload();
+      }, 500);
+    });
+  }
+
+  if (hytGetToken()) {
+    showLoggedIn();
+    return;
+  }
+
   const canvas = document.getElementById('hyt-captcha');
   const ctx = canvas.getContext('2d');
   const tipEl = document.getElementById('hyt-login-tip');

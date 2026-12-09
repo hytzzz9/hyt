@@ -7,65 +7,111 @@
   <title>车次列表 - 铁路12306</title>
   <link rel="stylesheet" href="css/hyt.css">
 </head>
-<body class="hyt-page hyt-page--tabbar">
-  <header class="hyt-header">
-    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
-    </button>
-    <h1 class="hyt-header__title" id="hyt-list-title">大连 → 北京</h1>
-    <a class="hyt-header__btn" href="search.html" aria-label="搜索">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg>
+<body class="hyt-page hyt-page--list">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-header__title" id="hyt-list-title">北京 ⇄ 上海</h1>
+    <a class="hyt-header__btn" href="search.html" aria-label="更多">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-more"></use></svg>
     </a>
   </header>
 
-  <nav class="hyt-tabs" id="hyt-type-tabs">
-    <button class="hyt-tabs__item is-active" type="button" data-type="ALL">全部</button>
-    <button class="hyt-tabs__item" type="button" data-type="G">高铁 G</button>
-    <button class="hyt-tabs__item" type="button" data-type="D">动车 D</button>
-    <button class="hyt-tabs__item" type="button" data-type="Z">直达 Z</button>
-    <button class="hyt-tabs__item" type="button" data-type="K">快速 K</button>
+  <nav class="hyt-datebar hyt-datebar--app" id="hyt-datebar" aria-label="出发日期"></nav>
+
+  <nav class="hyt-tabs hyt-tabs--app" id="hyt-type-tabs">
+    <button class="hyt-tabs__item is-active" type="button" data-transfer="direct">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+      直达
+    </button>
+    <button class="hyt-tabs__item" type="button" data-transfer="transfer">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+      中转
+    </button>
   </nav>
 
+  <div class="hyt-list-filters" id="hyt-list-filters">
+    <button class="hyt-list-filter hyt-list-filter--check" type="button" data-filter="high" role="checkbox" aria-checked="false">只看动车</button>
+    <button class="hyt-list-filter hyt-list-filter--check" type="button" data-filter="slow" role="checkbox" aria-checked="false">只看普速</button>
+    <button class="hyt-list-filter hyt-list-filter--check" type="button" data-filter="left" role="checkbox" aria-checked="false">只看有票</button>
+    <button class="hyt-list-filter hyt-list-filter--more" type="button" data-filter="more">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-filter"></use></svg>
+      筛选
+    </button>
+  </div>
+
+  <div class="hyt-station-chips" id="hyt-station-chips">
+    <button class="hyt-station-chip is-active" type="button" data-station="ALL">全部车站</button>
+  </div>
+
   <main class="hyt-main">
-    <div class="hyt-sort" id="hyt-sort">
-      <button class="hyt-sort__item is-active" type="button" data-sort="depart">出发时间</button>
-      <button class="hyt-sort__item" type="button" data-sort="duration">耗时最短</button>
-      <button class="hyt-sort__item" type="button" data-sort="price">价格最低</button>
+    <div id="hyt-train-list">
+      <div class="hyt-loading">正在查询车次...</div>
     </div>
-
-    <p class="hyt-result-tip" id="hyt-list-tip">正在查询车次...</p>
-    <div id="hyt-train-list"></div>
-
     <button class="hyt-btn hyt-btn--ghost" id="hyt-load-more" type="button" hidden>加载更多车次</button>
   </main>
 
-  <button class="hyt-fab" id="hyt-back-top" type="button" aria-label="返回顶部">
-    <svg class="hyt-icon"><use href="images/icons.svg#i-chevron-up"></use></svg>
-  </button>
+  <div class="hyt-list-count" id="hyt-list-count">正在查询车次...</div>
+
+  <input class="hyt-query__input" type="date" id="hyt-date-input" aria-label="选择出发日期">
 
   <footer class="hyt-footer">
     <p>铁路 12306 移动端 · 课程实践项目</p>
     <p>侯雨彤 24002120119 · 数据仅用于教学演示</p>
   </footer>
 
-  <nav class="hyt-tabbar">
-    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
-      首页
-    </a>
-    <a class="hyt-tabbar__item is-active" data-tab="ticket" href="list.html">
+  <nav class="hyt-list-bottom">
+    <button class="hyt-list-bottom__item" type="button" data-bottom="filter">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-filter"></use></svg>
+      筛选
+    </button>
+    <button class="hyt-list-bottom__item" type="button" data-bottom="duration">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-clock"></use></svg>
+      耗时最短
+    </button>
+    <button class="hyt-list-bottom__item is-active" type="button" data-bottom="depart">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+      出发最早
+    </button>
+    <button class="hyt-list-bottom__item" type="button" data-bottom="price">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-card"></use></svg>
+      价格最低
+    </button>
+    <button class="hyt-list-bottom__item" type="button" data-bottom="candidate">
       <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
-      车票
-    </a>
-    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
-      订单
-    </a>
-    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
-      我的
-    </a>
+      候补下单
+    </button>
   </nav>
+
+  <div class="hyt-filter-sheet" id="hyt-filter-sheet" hidden>
+    <button class="hyt-filter-sheet__mask" type="button" data-filter-close aria-label="关闭筛选面板"></button>
+    <section class="hyt-filter-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="hyt-filter-title">
+      <header class="hyt-filter-sheet__head">
+        <h2 id="hyt-filter-title">筛选车次</h2>
+        <button class="hyt-header__btn" type="button" data-filter-close aria-label="关闭">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="hyt-filter-group">
+        <h3>车次类型</h3>
+        <div class="hyt-filter-options">
+          <button class="is-active" type="button" data-filter-type="all">全部车次</button>
+          <button type="button" data-filter-type="high">只看动车</button>
+          <button type="button" data-filter-type="slow">只看普速</button>
+        </div>
+      </div>
+      <div class="hyt-filter-group">
+        <h3>余票情况</h3>
+        <div class="hyt-filter-options">
+          <button class="is-active" type="button" data-filter-left="all">全部</button>
+          <button type="button" data-filter-left="left">只看有票</button>
+        </div>
+      </div>
+      <footer class="hyt-filter-sheet__footer">
+        <button class="hyt-btn hyt-btn--ghost" type="button" data-filter-reset>重置</button>
+        <button class="hyt-btn" type="button" data-filter-confirm>完成</button>
+      </footer>
+    </section>
+  </div>
 
   <script src="js/hyt-common.js"></script>
   <script src="js/hyt-list.js"></script>

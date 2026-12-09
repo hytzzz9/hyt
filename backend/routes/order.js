@@ -13,9 +13,29 @@ const { authRequired } = require('../middleware/auth');
 
 const router = express.Router();
 
+function rowToOrder(row) {
+  return {
+    id: row.id,
+    orderNo: row.order_no,
+    trainId: row.train_id,
+    trainNo: row.train_no,
+    from: row.from_station,
+    to: row.to_station,
+    date: row.date,
+    departTime: row.depart_time,
+    arriveTime: row.arrive_time,
+    seatType: row.seat_type,
+    passenger: row.passenger,
+    phone: row.phone,
+    amount: row.amount,
+    state: row.state,
+    createdAt: row.created_at
+  };
+}
+
 router.get('/list', authRequired, function (req, res) {
   const rows = query('SELECT * FROM hyt_order WHERE user_id = ? ORDER BY created_at DESC', [req.user.id]);
-  res.json({ code: 0, message: 'ok', data: { total: rows.length, page: 1, size: 20, list: rows } });
+  res.json({ code: 0, message: 'ok', data: { total: rows.length, page: 1, size: 20, list: rows.map(rowToOrder) } });
 });
 
 router.post('/add', authRequired, function (req, res) {
@@ -46,7 +66,7 @@ router.post('/add', authRequired, function (req, res) {
   }
 
   const order = queryOne('SELECT * FROM hyt_order WHERE order_no = ?', [orderNo]);
-  res.json({ code: 0, message: 'ok', data: order });
+  res.json({ code: 0, message: 'ok', data: rowToOrder(order) });
 });
 
 router.post('/:id/cancel', authRequired, function (req, res) {

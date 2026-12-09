@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：bus.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>汽车票预订 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--minitab" data-bus-page="bus">
+  <header class="hyt-bus-hero" id="hyt-bus-hero">
+    <button class="hyt-header__btn hyt-header__back hyt-bus-hero__back" type="button" data-back aria-label="返回"></button>
+    <a class="hyt-bus-hero__help" href="about.html" aria-label="使用帮助">?</a>
+    <div class="hyt-bus-hero__art" aria-hidden="true">
+      <svg class="hyt-icon hyt-bus-hero__bus"><use href="images/icons.svg#i-bus"></use></svg>
+      <svg class="hyt-icon hyt-bus-hero__train"><use href="images/icons.svg#i-train"></use></svg>
+      <svg class="hyt-icon hyt-bus-hero__plane"><use href="images/icons.svg#i-plane"></use></svg>
+    </div>
+    <div class="hyt-bus-hero__text">
+      <strong id="hyt-bus-hero-title">12306汽车票</strong>
+      <span id="hyt-bus-hero-sub">畅游各地 安心出行</span>
+      <em id="hyt-bus-hero-tag" hidden>湛江 ⇄ 海口</em>
+    </div>
+  </header>
+
+  <main class="hyt-submain">
+    <nav class="hyt-bus-tabs" id="hyt-bus-tabs" aria-label="出行方式">
+      <button type="button" data-bus-tab="water">铁水联运</button>
+      <button class="is-active" type="button" data-bus-tab="bus">汽车票</button>
+      <button type="button" data-bus-tab="fixed">定点巴士</button>
+      <button type="button" data-bus-tab="ship">船票</button>
+    </nav>
+
+    <section class="hyt-bus-card" aria-label="汽车票查询">
+      <div class="hyt-app-city">
+        <button class="hyt-app-city__name" id="hyt-bus-from" type="button">北京市</button>
+        <button class="hyt-app-city__swap" id="hyt-bus-swap" type="button" aria-label="交换出发与到达城市">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+        </button>
+        <button class="hyt-app-city__name hyt-app-city__name--end" id="hyt-bus-to" type="button">安国</button>
+      </div>
+
+      <div class="hyt-app-date">
+        <button class="hyt-app-date__main" id="hyt-bus-date-main" type="button">
+          <strong id="hyt-bus-date-text">12月4日</strong>
+          <span id="hyt-bus-date-week">周五</span>
+        </button>
+        <input class="hyt-query__input" type="date" id="hyt-bus-date-input" aria-label="选择出发日期">
+      </div>
+
+      <button class="hyt-app-query" id="hyt-bus-query" type="button">查询汽车票</button>
+    </section>
+
+    <section class="hyt-bus-results" id="hyt-bus-results" hidden aria-label="班次查询结果">
+      <div class="hyt-bus-results__head">
+        <strong id="hyt-bus-results-route">北京市 → 安国</strong>
+        <span id="hyt-bus-results-date">12月4日 周五</span>
+      </div>
+      <div id="hyt-bus-results-list"></div>
+    </section>
+
+    <a class="hyt-bus-tip" id="hyt-bus-tip" href="about.html" hidden>
+      <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+      轮渡出行温馨提示！
+    </a>
+
+    <section class="hyt-bus-guides" id="hyt-bus-guides" hidden aria-label="出行指南">
+      <a href="about.html">
+        <strong>换乘指南</strong>
+        <span>水陆换乘 路线指引</span>
+        <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+      </a>
+      <a href="about.html">
+        <strong>检票指南</strong>
+        <span>刷证扫码 快捷检票</span>
+        <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+      </a>
+    </section>
+
+    <a class="hyt-bus-rent" id="hyt-bus-rent" href="trip.html">
+      <span>
+        <strong>12306租车·约车</strong>
+        <em>省时省心 用车方便快捷</em>
+      </span>
+      <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+    </a>
+
+    <div class="hyt-bus-links">
+      <a href="about.html">服务条款</a>
+      <a href="about.html">预订须知</a>
+      <p>
+        <svg class="hyt-icon"><use href="images/icons.svg#i-phone"></use></svg>
+        客服电话：4008812306
+      </p>
+    </div>
+  </main>
+
+  <nav class="hyt-minitab" aria-label="底部导航">
+    <a class="hyt-minitab__item is-active" href="bus.html" id="hyt-bus-tab-label">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-bus"></use></svg>
+      <span id="hyt-bus-tab-text">汽车票</span>
+    </a>
+    <a class="hyt-minitab__item" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+  </nav>
+
+  <div class="hyt-sheet" id="hyt-bus-city-sheet" hidden>
+    <div class="hyt-sheet__mask" data-close></div>
+    <div class="hyt-sheet__panel">
+      <div class="hyt-sheet__head">
+        <strong id="hyt-bus-city-title">选择出发城市</strong>
+        <button class="hyt-sheet__close" type="button" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="hyt-sheet__cities" id="hyt-bus-city-list"></div>
+    </div>
+  </div>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-bus.js"></script>
+</body>
+</html>

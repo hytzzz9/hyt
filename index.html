@@ -7,103 +7,307 @@
   <title>铁路12306 - 首页</title>
   <link rel="stylesheet" href="css/hyt.css">
 </head>
-<body class="hyt-page hyt-page--tabbar">
-  <header class="hyt-header hyt-header--blue">
-    <div class="hyt-header__spacer"></div>
-    <h1 class="hyt-header__title">铁路12306</h1>
-    <a class="hyt-header__btn" href="about.html" aria-label="出行帮助">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
-    </a>
+<body class="hyt-page hyt-page--tabbar hyt-page--notice">
+  <header class="hyt-home">
+    <div class="hyt-home__top">
+      <button class="hyt-loc" type="button" id="hyt-loc">
+        大连
+        <svg class="hyt-icon"><use href="images/icons.svg#i-chevron-down"></use></svg>
+      </button>
+      <a class="hyt-home__search" href="search.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg>
+        积分会员
+      </a>
+      <div class="hyt-home__icons">
+        <button type="button" id="hyt-scan" aria-label="扫一扫">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-scan"></use></svg>
+        </button>
+        <a href="about.html" aria-label="客服">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
+        </a>
+        <a href="profile.html" aria-label="消息">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-message"></use></svg>
+          <span class="hyt-home__dot"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hyt-promo" id="hyt-promo" aria-label="热门活动轮播">
+      <div class="hyt-promo__track" id="hyt-promo-track">
+        <a class="hyt-promo__slide" href="list.html" aria-label="畅玩冰雪，酒店特惠">
+          <img src="images/banner-01.svg" alt="冰雪酒店特惠活动">
+          <span class="hyt-promo__text">
+            <strong>畅玩冰雪 酒店特惠</strong>
+            <span>精选酒店特惠 7 折起</span>
+            <em>立即查看</em>
+          </span>
+        </a>
+        <a class="hyt-promo__slide" href="about.html" aria-label="全国铁路列车车次编排改革公告">
+          <img src="images/banner-02.svg" alt="全国铁路列车车次编排改革公告">
+          <span class="hyt-promo__text hyt-promo__text--dark">
+            <strong>全国铁路列车车次编排改革公告</strong>
+            <span>优化车次编排 提升出行体验</span>
+            <em>查看详情</em>
+          </span>
+        </a>
+      </div>
+      <span class="hyt-promo__ad">广告</span>
+      <div class="hyt-promo__dots" id="hyt-promo-dots">
+        <button class="is-active" type="button" data-promo-dot="0" aria-label="切换到冰雪酒店广告"></button>
+        <button type="button" data-promo-dot="1" aria-label="切换到铁路公告"></button>
+      </div>
+    </div>
+
+    <section class="hyt-ticket-card" aria-label="车票查询">
+      <div class="hyt-ticket-tabs" id="hyt-ticket-tabs">
+        <button class="hyt-ticket-tab is-active" type="button" data-ticket="train">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+          火车票
+        </button>
+        <button class="hyt-ticket-tab" type="button" data-ticket="plane">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-plane"></use></svg>
+          飞机票
+        </button>
+        <button class="hyt-ticket-tab" type="button" data-ticket="bus">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-bus"></use></svg>
+          汽车票
+        </button>
+      </div>
+
+      <div class="hyt-app-city">
+        <button class="hyt-app-city__name" id="hyt-pick-from" type="button">
+          <span id="hyt-from">北京</span>
+        </button>
+        <button class="hyt-app-city__swap" id="hyt-swap" type="button" aria-label="交换出发与到达城市">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+        </button>
+        <button class="hyt-app-city__name hyt-app-city__name--end" id="hyt-pick-to" type="button">
+          <span id="hyt-to">上海</span>
+        </button>
+      </div>
+
+      <div class="hyt-app-date">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
+        <button class="hyt-app-date__main" id="hyt-date-main" type="button">
+          <strong id="hyt-date-text">12月4日</strong>
+          <span id="hyt-date-week">今天</span>
+        </button>
+        <label class="hyt-app-student">
+          <input type="checkbox" id="hyt-student">
+          学生票
+        </label>
+        <input class="hyt-query__input" type="date" id="hyt-date-input" aria-label="选择出发日期">
+      </div>
+
+      <button class="hyt-app-query" id="hyt-query" type="button">查询车票</button>
+
+      <div class="hyt-history">
+        <div class="hyt-history__list" id="hyt-history-list"></div>
+        <button class="hyt-history__clear" id="hyt-history-clear" type="button">清除历史</button>
+      </div>
+    </section>
   </header>
 
-  <main>
-    <section class="hyt-hero">
-      <canvas class="hyt-hero__canvas" id="hyt-particles"></canvas>
-      <div class="hyt-hero__text">
-        <p class="hyt-hero__date" id="hyt-today">2026年12月04日 周四</p>
-        <h2 class="hyt-hero__title">你好，侯雨彤</h2>
-        <p class="hyt-hero__sub">今天想去哪里？</p>
+  <main class="hyt-main hyt-main--home">
+    <section class="hyt-trip" aria-label="我的行程">
+      <div class="hyt-trip__head">
+        <span class="hyt-trip__badge">G729</span>
+        <span class="hyt-trip__plan">计划14天后出发</span>
+        <button class="hyt-trip__more" type="button" aria-label="更多行程">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+      </div>
+      <div class="hyt-trip__body">
+        <div class="hyt-trip__time">
+          <strong>17:42</strong>
+          <span>大连北</span>
+        </div>
+        <div class="hyt-trip__mid">
+          <span>12月18日(周五)</span>
+          <i></i>
+          <span>历时1小时11分</span>
+        </div>
+        <div class="hyt-trip__time hyt-trip__time--end">
+          <strong>18:53</strong>
+          <span>海城西</span>
+        </div>
+      </div>
+      <div class="hyt-trip__meta">
+        <span>检票口：<b>7B</b></span>
+        <span>座位号：<b>02车04F 二等座</b></span>
+      </div>
+      <div class="hyt-trip__actions">
+        <button type="button">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+          租车·约车
+        </button>
+        <button type="button">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-hotel"></use></svg>
+          订酒店
+        </button>
+        <button type="button">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-food"></use></svg>
+          订餐
+        </button>
       </div>
     </section>
 
-    <div class="hyt-main hyt-main--overlap">
-      <section class="hyt-route-card hyt-fade-up">
-        <div class="hyt-route">
-          <div class="hyt-route__city">
-            <span class="hyt-route__label">出发城市</span>
-            <strong class="hyt-route__name" id="hyt-from">大连</strong>
-          </div>
-          <button class="hyt-route__swap" id="hyt-swap" type="button" aria-label="交换出发与到达城市">
-            <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
-          </button>
-          <div class="hyt-route__city hyt-route__city--end">
-            <span class="hyt-route__label">到达城市</span>
-            <strong class="hyt-route__name" id="hyt-to">北京</strong>
-          </div>
-        </div>
-        <div class="hyt-route__meta">
-          <label class="hyt-route__date" for="hyt-date-input">
-            <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
-            <span id="hyt-date-text">今天</span>
-          </label>
-          <input class="hyt-route__input" type="date" id="hyt-date-input" aria-label="选择出发日期">
-          <span class="hyt-route__date">
-            <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
-            <span>官方直销</span>
-          </span>
-        </div>
-        <button class="hyt-btn" id="hyt-query" type="button">查询车票</button>
-      </section>
-
-      <ul class="hyt-quick">
-        <li>
-          <a class="hyt-quick__item" href="list.html">
-            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg></span>
-            单程车票
-          </a>
-        </li>
-        <li>
-          <a class="hyt-quick__item" href="list.html?round=1">
-            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg></span>
-            往返车票
-          </a>
-        </li>
-        <li>
-          <a class="hyt-quick__item" href="list.html?transfer=1">
-            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg></span>
-            中转换乘
-          </a>
-        </li>
-        <li>
-          <a class="hyt-quick__item" href="search.html">
-            <span class="hyt-quick__icon"><svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg></span>
-            时刻查询
-          </a>
-        </li>
-      </ul>
-
-      <section class="hyt-carousel" id="hyt-carousel" aria-label="活动推荐">
-        <div class="hyt-carousel__track" id="hyt-carousel-track"></div>
-        <div class="hyt-carousel__dots" id="hyt-carousel-dots"></div>
-      </section>
-
-      <div class="hyt-notice">
-        <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
-        <span class="hyt-notice__text" id="hyt-notice-text">正在加载公告...</span>
+    <section class="hyt-reserve" aria-label="预约购票试点专区">
+      <div class="hyt-reserve__head">
+        <h2>预约购票试点专区</h2>
+        <button class="hyt-reserve__btn" type="button" id="hyt-reserve">预约</button>
       </div>
+      <div class="hyt-reserve__body">
+        <div>
+          <h3>提前预约，出行无忧</h3>
+          <p>京沪高铁、京沪铁路沿线19个城市<br>间始发终到的旅客列车</p>
+        </div>
+        <span class="hyt-reserve__train">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+        </span>
+      </div>
+    </section>
 
-      <section class="hyt-section">
-        <div class="hyt-section__head">
-          <h2 class="hyt-section__title">热门车次</h2>
-          <a class="hyt-section__more" href="list.html">
-            全部车次
-            <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
-          </a>
+    <section class="hyt-services" aria-label="出行服务">
+      <div class="hyt-services__viewport" id="hyt-svc-viewport">
+        <div class="hyt-services__track" id="hyt-svc-track">
+          <div class="hyt-services__page">
+            <a class="hyt-svc hyt-svc--blue" href="list.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-screen"></use></svg>
+              车站大屏
+            </a>
+            <a class="hyt-svc hyt-svc--orange" href="list.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+              计次·定期票
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="member.html">
+              <span class="hyt-svc__badge">超值</span>
+              <svg class="hyt-icon"><use href="images/icons.svg#i-ecard"></use></svg>
+              铁路e卡通
+            </a>
+            <a class="hyt-svc hyt-svc--cyan" href="list.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-clock"></use></svg>
+              时刻表
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
+              温馨服务
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="trip.html">
+              <span class="hyt-svc__badge">新客</span>
+              <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+              租车
+            </a>
+            <a class="hyt-svc hyt-svc--orange" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+              敬老版
+            </a>
+            <a class="hyt-svc hyt-svc--green" href="trip.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-hotel"></use></svg>
+              酒店住宿
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="trip.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+              约车
+            </a>
+            <a class="hyt-svc hyt-svc--red" href="trip.html">
+              <span class="hyt-svc__badge">热门</span>
+              <svg class="hyt-icon"><use href="images/icons.svg#i-star"></use></svg>
+              铁路旅游
+            </a>
+          </div>
+          <div class="hyt-services__page">
+            <a class="hyt-svc hyt-svc--orange" href="trip.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-food"></use></svg>
+              餐饮·特产
+            </a>
+            <a class="hyt-svc hyt-svc--purple" href="bus.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-bus"></use></svg>
+              汽车·船票
+            </a>
+            <a class="hyt-svc hyt-svc--red" href="trip.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-gift"></use></svg>
+              铁路商城
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="orders.html">
+              <span class="hyt-svc__badge">服务费</span>
+              <svg class="hyt-icon"><use href="images/icons.svg#i-invoice"></use></svg>
+              电子发票
+            </a>
+            <a class="hyt-svc hyt-svc--green" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
+              出行保险
+            </a>
+            <a class="hyt-svc hyt-svc--blue" href="flight.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-plane"></use></svg>
+              航班动态
+            </a>
+            <a class="hyt-svc hyt-svc--green" href="bus.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+              换乘指南
+            </a>
+            <a class="hyt-svc hyt-svc--orange" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+              检票指南
+            </a>
+            <a class="hyt-svc hyt-svc--cyan" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+              客服中心
+            </a>
+            <a class="hyt-svc hyt-svc--purple" href="about.html">
+              <svg class="hyt-icon"><use href="images/icons.svg#i-more"></use></svg>
+              全部服务
+            </a>
+          </div>
         </div>
-        <div id="hyt-hot-list">
-          <div class="hyt-loading">正在加载车次...</div>
-        </div>
-      </section>
+      </div>
+      <div class="hyt-services__dots" id="hyt-svc-dots">
+        <button class="is-active" type="button" data-svc-dot="0" aria-label="切换到第一页服务"></button>
+        <button type="button" data-svc-dot="1" aria-label="切换到第二页服务"></button>
+      </div>
+    </section>
+
+    <a class="hyt-news" href="about.html">
+      <span class="hyt-news__label">热门<em>资讯</em></span>
+      <span class="hyt-news__body">
+        <strong>“经广飞·广湛畅行”优惠活动</strong>
+        <span>广铁集团联合广州白云国际机场与中国南方航...</span>
+      </span>
+      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+    </a>
+
+    <section class="hyt-warm" aria-label="温馨服务">
+      <div class="hyt-warm__head">
+        <h2>温馨服务</h2>
+        <span>优质服务 品质出行</span>
+        <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </div>
+      <div class="hyt-warm__list">
+        <a class="hyt-warm__item" href="about.html">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+          <span>
+            <strong>遗失物品查找</strong>
+            <span>在线登记遗失物品</span>
+          </span>
+        </a>
+        <a class="hyt-warm__item" href="about.html">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+          <span>
+            <strong>重点旅客预约</strong>
+            <span>为老弱病残孕提供便利</span>
+          </span>
+        </a>
+      </div>
+      <a class="hyt-warm__promo" href="member.html">
+        铁路e卡通，扫码即走
+        <svg class="hyt-icon"><use href="images/icons.svg#i-ecard"></use></svg>
+      </a>
+    </section>
+
+    <div class="hyt-notice hyt-notice--fixed">
+      <span class="hyt-notice__tag">公告</span>
+      <span class="hyt-notice__text" id="hyt-notice-text">正在加载公告...</span>
+      <button class="hyt-notice__close" type="button" id="hyt-notice-close" aria-label="关闭公告">&times;</button>
     </div>
   </main>
 
@@ -117,19 +321,34 @@
       <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
       首页
     </a>
-    <a class="hyt-tabbar__item" data-tab="ticket" href="list.html">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
-      车票
+    <a class="hyt-tabbar__item" data-tab="trip" href="trip.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-trip"></use></svg>
+      出行服务
     </a>
-    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+    <a class="hyt-tabbar__item" data-tab="order" href="orders.html">
       <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
       订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="member" href="member.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-member"></use></svg>
+      铁路会员
     </a>
     <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
       <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
       我的
     </a>
   </nav>
+
+  <div class="hyt-sheet" id="hyt-city-sheet" hidden>
+    <div class="hyt-sheet__mask" data-close></div>
+    <div class="hyt-sheet__panel">
+      <div class="hyt-sheet__head">
+        <strong id="hyt-city-title">选择出发城市</strong>
+        <button class="hyt-sheet__close" type="button" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="hyt-sheet__cities" id="hyt-city-list"></div>
+    </div>
+  </div>
 
   <script src="js/hyt-common.js"></script>
   <script src="js/hyt-index.js"></script>

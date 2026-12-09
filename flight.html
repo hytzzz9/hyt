@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：flight.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>飞机票预订 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--minitab">
+  <header class="hyt-flight-hero">
+    <button class="hyt-header__btn hyt-header__back hyt-flight-hero__back" type="button" data-back aria-label="返回"></button>
+    <a class="hyt-flight-hero__help" href="about.html" aria-label="使用帮助">?</a>
+    <div class="hyt-flight-hero__sky" aria-hidden="true">
+      <span class="hyt-flight-hero__plane">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-plane"></use></svg>
+      </span>
+      <span class="hyt-flight-hero__train">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+      </span>
+    </div>
+    <div class="hyt-flight-hero__title">
+      <strong>机票+空铁联运</strong>
+      <span>一站式购票 出行新方式</span>
+    </div>
+  </header>
+
+  <main class="hyt-submain">
+    <section class="hyt-flight-card" aria-label="机票查询">
+      <div class="hyt-seg-tabs" id="hyt-flight-trip">
+        <button class="is-active" type="button" data-trip-type="one">单程</button>
+        <button type="button" data-trip-type="round">往返</button>
+      </div>
+
+      <div class="hyt-app-city">
+        <button class="hyt-app-city__name" id="hyt-flight-from" type="button">北京</button>
+        <button class="hyt-app-city__swap" id="hyt-flight-swap" type="button" aria-label="交换出发与到达城市">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+        </button>
+        <button class="hyt-app-city__name hyt-app-city__name--end" id="hyt-flight-to" type="button">上海</button>
+      </div>
+
+      <div class="hyt-app-date">
+        <button class="hyt-app-date__main" id="hyt-flight-date-main" type="button">
+          <strong id="hyt-flight-date-text">12月4日</strong>
+          <span id="hyt-flight-date-week">今天</span>
+        </button>
+        <input class="hyt-query__input" type="date" id="hyt-flight-date-input" aria-label="选择出发日期">
+      </div>
+
+      <p class="hyt-flight-note">儿童婴儿及特殊票种预订说明<span class="hyt-flight-note__mark">i</span></p>
+
+      <button class="hyt-app-query" id="hyt-flight-query" type="button">查询</button>
+    </section>
+
+    <section class="hyt-flight-results" id="hyt-flight-results" hidden aria-label="航班查询结果">
+      <div class="hyt-flight-results__head">
+        <strong id="hyt-flight-results-route">北京 → 上海</strong>
+        <span id="hyt-flight-results-date">12月4日 今天</span>
+      </div>
+      <div id="hyt-flight-results-list"></div>
+    </section>
+
+    <a class="hyt-flight-tip" href="about.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+      关于防范不法分子冒充航空公司客服人员诈骗的重要提示
+      <svg class="hyt-icon hyt-flight-tip__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+    </a>
+
+    <section class="hyt-flight-entry" aria-label="机票服务">
+      <a href="flight.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-screen"></use></svg>
+        航班动态
+      </a>
+      <a href="flight.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-seat"></use></svg>
+        选座值机
+      </a>
+      <a href="trip.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+        租车·约车
+      </a>
+      <a href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
+        保险
+      </a>
+      <a href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+        乘机指南
+      </a>
+    </section>
+
+    <div class="hyt-flight-links">
+      <a href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-shield"></use></svg>
+        航班信息声明
+      </a>
+      <a href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+        用户服务协议及须知
+      </a>
+      <a href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-phone"></use></svg>
+        客服电话
+      </a>
+    </div>
+  </main>
+
+  <nav class="hyt-minitab" aria-label="底部导航">
+    <a class="hyt-minitab__item is-active" href="flight.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-plane-fill"></use></svg>
+      预订
+    </a>
+    <a class="hyt-minitab__item" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order-fill"></use></svg>
+      订单
+    </a>
+  </nav>
+
+  <div class="hyt-sheet" id="hyt-flight-city-sheet" hidden>
+    <div class="hyt-sheet__mask" data-close></div>
+    <div class="hyt-sheet__panel">
+      <div class="hyt-sheet__head">
+        <strong id="hyt-flight-city-title">选择出发城市</strong>
+        <button class="hyt-sheet__close" type="button" data-close aria-label="关闭">&times;</button>
+      </div>
+      <div class="hyt-sheet__cities" id="hyt-flight-city-list"></div>
+    </div>
+  </div>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-flight.js"></script>
+</body>
+</html>

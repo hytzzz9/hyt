@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：trip.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>出行服务 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-service-head">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-service-head__title">出行服务</h1>
+    <button class="hyt-service-head__action" type="button" id="hyt-add-calendar">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
+      添加到日历
+    </button>
+  </header>
+
+  <main>
+    <a class="hyt-ad" href="orders.html">
+      <span class="hyt-ad__text">
+        <strong>购票享80元立减</strong>
+        <span>12306 用户办卡即享</span>
+      </span>
+      <span class="hyt-ad__btn">去领取</span>
+    </a>
+
+    <section class="hyt-trip-card" aria-label="我的行程">
+      <div class="hyt-trip__head">
+        <span class="hyt-trip__badge">G729</span>
+        <span class="hyt-trip__plan">计划14天后出发</span>
+        <button class="hyt-trip__more" type="button" aria-label="更多行程">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+        </button>
+      </div>
+      <div class="hyt-trip__body">
+        <div class="hyt-trip__time">
+          <strong>17:42</strong>
+          <span class="hyt-trip__station">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+            大连北
+          </span>
+        </div>
+        <div class="hyt-trip__mid">
+          <span>12月18日(周五)</span>
+          <i></i>
+          <span>历时1小时11分</span>
+        </div>
+        <div class="hyt-trip__time hyt-trip__time--end">
+          <strong>18:53</strong>
+          <span class="hyt-trip__station">
+            <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+            海城西
+          </span>
+        </div>
+      </div>
+      <div class="hyt-trip__passenger">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+        乘车人：侯雨彤
+      </div>
+      <div class="hyt-trip__meta">
+        <span>检票口：<b>7B检票口</b></span>
+        <span>座位号：<b>02车04F二等座</b></span>
+      </div>
+      <div class="hyt-trip-card__actions">
+        <button type="button" data-trip-act="改签">改签</button>
+        <button type="button" data-trip-act="变更到站">变更到站</button>
+        <button type="button" data-trip-act="退票">退票</button>
+      </div>
+    </section>
+
+    <section class="hyt-timeline" aria-label="列车经停站">
+      <div class="hyt-timeline__head">
+        <h2>G729列车经停站</h2>
+        <span>车次详情</span>
+      </div>
+      <p class="hyt-timeline__sub">列车担当：中国铁路哈尔滨局集团有限公司 牡丹江客运段</p>
+      <div class="hyt-rail">
+        <div class="hyt-rail__stop">
+          <strong>大连北</strong>
+          <b>17:42</b>
+          <span>始发</span>
+        </div>
+        <div class="hyt-rail__stop">
+          <strong>金普</strong>
+          <b>17:59</b>
+          <span>停留2分</span>
+        </div>
+        <div class="hyt-rail__stop">
+          <strong>鲅鱼圈</strong>
+          <b>18:26</b>
+          <span>停留2分</span>
+        </div>
+        <div class="hyt-rail__stop">
+          <strong>海城西</strong>
+          <b>18:53</b>
+          <span>停留2分</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hyt-travel-grid">
+      <a class="hyt-travel-card" href="orders.html">
+        <span class="hyt-travel-card__badge">限时优惠</span>
+        <svg class="hyt-icon"><use href="images/icons.svg#i-car"></use></svg>
+        <strong>租车·约车</strong>
+        <span>便捷无忧出行</span>
+      </a>
+      <a class="hyt-travel-card" href="orders.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-hotel"></use></svg>
+        <strong>酒店住宿</strong>
+        <span>新用户七折起</span>
+      </a>
+      <a class="hyt-travel-card" href="orders.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-food"></use></svg>
+        <strong>餐饮特产</strong>
+        <span>餐饮送至座位</span>
+      </a>
+    </div>
+
+    <a class="hyt-travel-banner" href="orders.html">
+      12306 网络订餐
+      <span>列车美食 送餐到座</span>
+    </a>
+  </main>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="trip" href="trip.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-trip"></use></svg>
+      出行服务
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="member" href="member.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-member"></use></svg>
+      铁路会员
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-trip.js"></script>
+</body>
+</html>

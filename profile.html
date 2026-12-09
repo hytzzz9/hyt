@@ -4,82 +4,238 @@
   <meta charset="UTF-8">
   <!-- 文件名：profile.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>个人中心 - 铁路12306</title>
+  <title>我的 - 铁路12306</title>
   <link rel="stylesheet" href="css/hyt.css">
 </head>
 <body class="hyt-page hyt-page--tabbar">
-  <header class="hyt-header">
-    <div class="hyt-header__spacer"></div>
-    <h1 class="hyt-header__title">个人中心</h1>
-    <a class="hyt-header__btn" href="about.html" aria-label="帮助与设置">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
-    </a>
+  <header class="hyt-me-head">
+    <button class="hyt-header__btn hyt-header__back hyt-me-back" type="button" data-back aria-label="返回"></button>
+    <div class="hyt-me-head__icons">
+      <a href="settings.html" aria-label="设置">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-gear"></use></svg>
+      </a>
+      <a href="about.html" aria-label="客服">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-message"></use></svg>
+      </a>
+    </div>
+    <div class="hyt-me-user">
+      <div class="hyt-me-avatar" id="hyt-avatar">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      </div>
+      <div>
+        <p class="hyt-me-user__name" id="hyt-profile-name">侯雨彤</p>
+        <div class="hyt-me-tags">
+          <span class="hyt-me-tag">
+            手机核验成功
+            <svg class="hyt-icon"><use href="images/icons.svg#i-check"></use></svg>
+          </span>
+          <span class="hyt-me-tag">
+            已实名认证
+            <svg class="hyt-icon"><use href="images/icons.svg#i-check"></use></svg>
+          </span>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hyt-profile-head">
-      <div class="hyt-profile-head__row">
-        <div class="hyt-avatar" id="hyt-avatar">游</div>
-        <div style="flex:1">
-          <p class="hyt-profile-head__name" id="hyt-profile-name">未登录</p>
-          <p class="hyt-profile-head__phone" id="hyt-profile-phone">登录后查看订单与收藏</p>
-        </div>
-        <a class="hyt-profile-head__login" id="hyt-profile-login" href="login.html?redirect=profile.html">去登录</a>
-      </div>
-    </section>
+  <div class="hyt-me-stats">
+    <a class="hyt-me-stats__item" href="about.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      乘车人
+    </a>
+    <a class="hyt-me-stats__item" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      我的订单
+    </a>
+    <a class="hyt-me-stats__item" href="about.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-gift"></use></svg>
+      优惠券
+    </a>
+  </div>
 
-    <div class="hyt-stats">
-      <div class="hyt-stats__item">
-        <span class="hyt-stats__num" id="hyt-stat-order">0</span>
-        <span class="hyt-stats__label">我的订单</span>
-      </div>
-      <div class="hyt-stats__item">
-        <span class="hyt-stats__num" id="hyt-stat-collect">0</span>
-        <span class="hyt-stats__label">收藏车次</span>
-      </div>
-      <div class="hyt-stats__item">
-        <span class="hyt-stats__num">3</span>
-        <span class="hyt-stats__label">优惠券</span>
-      </div>
+  <section class="hyt-me-banner hyt-me-banner--carousel" id="hyt-me-banner" aria-label="会员活动轮播">
+    <div class="hyt-me-banner__track" id="hyt-me-banner-track">
+      <a class="hyt-me-banner__slide hyt-me-banner__slide--student" href="member.html">
+        <div class="hyt-me-banner__text">
+          <strong>学生预约购票服务</strong>
+          <p>助力莘莘学子逐梦前行</p>
+        </div>
+        <span class="hyt-me-banner__train">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+        </span>
+      </a>
+      <a class="hyt-me-banner__slide hyt-me-banner__slide--teacher" href="member.html">
+        <div class="hyt-me-banner__text">
+          <strong>教师资格信息核验</strong>
+          <p>完成资质信息核验，积分翻倍随身行</p>
+          <span class="hyt-me-banner__btn">点击查看 &gt;</span>
+        </div>
+        <span class="hyt-me-banner__train">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
+        </span>
+      </a>
+      <a class="hyt-me-banner__slide hyt-me-banner__slide--discount" href="member.html">
+        <div class="hyt-me-banner__text">
+          <strong>
+            学生优惠资质核验
+            <em>已通过</em>
+          </strong>
+          <p>维护学生优惠资质，购票享受优惠</p>
+          <span class="hyt-me-banner__btn">查看详情 &gt;</span>
+        </div>
+        <span class="hyt-me-banner__train">
+          <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+        </span>
+      </a>
     </div>
+  </section>
 
-    <div class="hyt-main">
-      <div class="hyt-menu">
-        <a class="hyt-menu__item" href="#hyt-orders">
-          <svg class="hyt-icon" style="color:#2b6bd6"><use href="images/icons.svg#i-order"></use></svg>
-          我的订单
-          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
-        </a>
-        <a class="hyt-menu__item" href="index.html">
-          <svg class="hyt-icon" style="color:#ff7a1a"><use href="images/icons.svg#i-star"></use></svg>
-          我的收藏
-          <span class="hyt-menu__value" id="hyt-menu-collect">0 个车次</span>
-          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
-        </a>
-        <a class="hyt-menu__item" href="about.html">
-          <svg class="hyt-icon" style="color:#22a06b"><use href="images/icons.svg#i-user"></use></svg>
-          常用联系人
-          <span class="hyt-menu__value">2 人</span>
-          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
-        </a>
-        <a class="hyt-menu__item" href="about.html">
-          <svg class="hyt-icon" style="color:#6b5ce7"><use href="images/icons.svg#i-notice"></use></svg>
-          出行须知
-          <svg class="hyt-icon hyt-menu__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <section class="hyt-section" id="hyt-orders">
-        <div class="hyt-section__head">
-          <h2 class="hyt-section__title">我的订单</h2>
-          <button class="hyt-section__more" type="button" id="hyt-logout" style="border:0;background:transparent;display:none">退出登录</button>
-        </div>
-        <div id="hyt-order-list">
-          <div class="hyt-loading">正在加载订单...</div>
-        </div>
-      </section>
+  <section class="hyt-me-card">
+    <div class="hyt-me-card__head">
+      <h2>出行向导</h2>
     </div>
-  </main>
+    <div class="hyt-me-grid">
+      <a class="hyt-me-grid__item" href="list.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-screen"></use></svg>
+        车站大屏
+      </a>
+      <a class="hyt-me-grid__item" href="list.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-clock"></use></svg>
+        时刻表
+      </a>
+      <a class="hyt-me-grid__item" href="list.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-calendar"></use></svg>
+        起售时间
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+        正晚点查询
+      </a>
+      <a class="hyt-me-grid__item" href="list.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-search"></use></svg>
+        票价查询
+      </a>
+      <a class="hyt-me-grid__item" href="list.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-swap"></use></svg>
+        换乘时间
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+        代售点查询
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-more"></use></svg>
+        更多
+      </a>
+    </div>
+  </section>
+
+  <section class="hyt-me-card">
+    <div class="hyt-me-card__head">
+      <h2>常用功能</h2>
+      <a href="settings.html">
+        设置
+        <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </a>
+    </div>
+    <div class="hyt-me-grid">
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+        人证核验
+      </a>
+      <a class="hyt-me-grid__item" href="login.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-scan"></use></svg>
+        面容ID登录
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-lock"></use></svg>
+        修改密码
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-phone"></use></svg>
+        修改手机号
+      </a>
+      <a class="hyt-me-grid__item" href="settings.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+        通知设置
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-star"></use></svg>
+        敬老版
+      </a>
+      <a class="hyt-me-grid__item" href="orders.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+        快捷退票
+      </a>
+      <a class="hyt-me-grid__item" href="member.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-edit"></use></svg>
+        学生资质核验
+      </a>
+      <a class="hyt-me-grid__item" href="orders.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-invoice"></use></svg>
+        电子发票
+      </a>
+      <a class="hyt-me-grid__item" href="orders.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+        待补票
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+        临时身份证明
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-location"></use></svg>
+        遗失物品
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-message"></use></svg>
+        建议
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+        投诉
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+        重点旅客
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-phone"></use></svg>
+        客服电话
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-license"></use></svg>
+        外国商务人士
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-edit"></use></svg>
+        用户调研
+      </a>
+      <a class="hyt-me-grid__item" href="about.html">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+        团体票业务
+      </a>
+    </div>
+  </section>
+
+  <section class="hyt-me-list">
+    <a href="about.html">通知消息<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="settings.html">系统设置<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+  </section>
+
+  <section class="hyt-me-list hyt-me-list--titled">
+    <h2>信息服务</h2>
+    <a href="about.html">公告<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="about.html">常见问题<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="about.html">使用须知<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="about.html">服务规章<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="about.html">铁路保险<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+    <a href="about.html">关于<svg class="hyt-icon"><use href="images/icons.svg#i-arrow-right"></use></svg></a>
+  </section>
+
+  <section class="hyt-me-card hyt-me-card--logout">
+    <button class="hyt-me-logout" type="button" id="hyt-logout">退出登录</button>
+  </section>
 
   <footer class="hyt-footer">
     <p>铁路 12306 移动端 · 课程实践项目</p>
@@ -91,13 +247,17 @@
       <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
       首页
     </a>
-    <a class="hyt-tabbar__item" data-tab="ticket" href="list.html">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
-      车票
+    <a class="hyt-tabbar__item" data-tab="trip" href="trip.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-trip"></use></svg>
+      出行服务
     </a>
-    <a class="hyt-tabbar__item" data-tab="order" href="profile.html">
+    <a class="hyt-tabbar__item" data-tab="order" href="orders.html">
       <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
       订单
+    </a>
+    <a class="hyt-tabbar__item" data-tab="member" href="member.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-member"></use></svg>
+      铁路会员
     </a>
     <a class="hyt-tabbar__item is-active" data-tab="mine" href="profile.html">
       <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>

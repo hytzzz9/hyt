@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：member.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>铁路会员 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--tabbar">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-header__title">铁路会员</h1>
+    <a class="hyt-header__btn" href="about.html" aria-label="会员规则">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-notice"></use></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hyt-member-card">
+      <div class="hyt-member-card__name">侯雨彤</div>
+      <span class="hyt-member-card__level">铁路畅行会员 · 金卡</span>
+      <div class="hyt-member-card__points">12,680</div>
+      <div class="hyt-member-card__label">可用积分 · 320 分将于年底到期</div>
+    </section>
+
+    <div class="hyt-member-list">
+      <button class="hyt-member-row" type="button" data-member="积分兑换车票">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-ticket"></use></svg>
+        积分兑换车票
+        <span>去看看</span>
+      </button>
+      <button class="hyt-member-row" type="button" data-member="积分明细">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+        积分明细
+        <span>12,680 分</span>
+      </button>
+      <button class="hyt-member-row" type="button" data-member="会员权益">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-star"></use></svg>
+        会员权益
+        <span>4 项</span>
+      </button>
+      <button class="hyt-member-row" type="button" data-member="会员活动">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-gift"></use></svg>
+        会员活动
+        <span>进行中</span>
+      </button>
+      <button class="hyt-member-row" type="button" data-member="常见问题">
+        <svg class="hyt-icon"><use href="images/icons.svg#i-service"></use></svg>
+        常见问题
+        <span>查看</span>
+      </button>
+    </div>
+
+    <section class="hyt-member-list hyt-member-list--tips">
+      <div class="hyt-member-list__title">会员小贴士</div>
+      <p>乘车积分按实际乘车到站后 5 日内自动进入账户，积分可在兑换专区换取车票、升席等权益。</p>
+      <p>年满 12 周岁的自然人均可申请成为铁路畅行会员，一个有效身份证件仅可注册一个会员账户。</p>
+    </section>
+  </main>
+
+  <nav class="hyt-tabbar">
+    <a class="hyt-tabbar__item" data-tab="home" href="index.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-home"></use></svg>
+      首页
+    </a>
+    <a class="hyt-tabbar__item" data-tab="trip" href="trip.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-trip"></use></svg>
+      出行服务
+    </a>
+    <a class="hyt-tabbar__item" data-tab="order" href="orders.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-order"></use></svg>
+      订单
+    </a>
+    <a class="hyt-tabbar__item is-active" data-tab="member" href="member.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-member"></use></svg>
+      铁路会员
+    </a>
+    <a class="hyt-tabbar__item" data-tab="mine" href="profile.html">
+      <svg class="hyt-icon"><use href="images/icons.svg#i-user"></use></svg>
+      我的
+    </a>
+  </nav>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-member.js"></script>
+</body>
+</html>

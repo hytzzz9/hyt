@@ -3,87 +3,63 @@
  * 姓名：侯雨彤
  * 学号：24002120119
  * 时间：2026-12-04
- * 说明：个人中心脚本，含登录态展示、用户信息与订单接口渲染、退出登录
+ * 说明：我的页面脚本，负责登录态展示、用户信息加载与退出登录
  */
 
 'use strict';
 
 (function () {
   const token = hytGetToken();
-  const loginLink = document.getElementById('hyt-profile-login');
-  const orderBox = document.getElementById('hyt-order-list');
+  const nameEl = document.getElementById('hyt-profile-name');
+  const avatarEl = document.getElementById('hyt-avatar');
   const logoutBtn = document.getElementById('hyt-logout');
 
-  function renderCollectCount() {
-    let list = [];
-    try {
-      list = JSON.parse(localStorage.getItem('hyt_collect') || '[]');
-    } catch (err) {
-      list = [];
-    }
-    document.getElementById('hyt-stat-collect').textContent = list.length;
-    document.getElementById('hyt-menu-collect').textContent = list.length + ' 个车次';
+  /* 会员活动轮播：自动切换 + 手势滑动 */
+  const bannerTrack = document.getElementById('hyt-me-banner-track');
+  const bannerBox = document.getElementById('hyt-me-banner');
+  const bannerCount = bannerTrack.children.length;
+  let bannerIndex = 0;
+  let bannerStartX = 0;
+
+  function showBanner(index) {
+    bannerIndex = (index + bannerCount) % bannerCount;
+    bannerTrack.style.transform = 'translateX(-' + (bannerIndex * 100) + '%)';
   }
 
-  function renderOrders(list) {
-    if (!list.length) {
-      orderBox.innerHTML = hytEmptyHtml('还没有订单，去首页查票吧');
+  setInterval(function () {
+    showBanner(bannerIndex + 1);
+  }, 4000);
+
+  bannerBox.addEventListener('touchstart', function (event) {
+    bannerStartX = event.touches[0].clientX;
+  }, { passive: true });
+
+  bannerBox.addEventListener('touchend', function (event) {
+    const delta = event.changedTouches[0].clientX - bannerStartX;
+    if (Math.abs(delta) < 36) {
       return;
     }
-    orderBox.innerHTML = list
-      .map(function (order) {
-        return (
-          '<article class="hyt-order-item">' +
-            '<div class="hyt-order-item__head">' +
-              '<span>订单号 ' + hytEscape(order.orderNo) + '</span>' +
-              '<span class="hyt-order-item__state">' + hytEscape(order.state) + '</span>' +
-            '</div>' +
-            '<div class="hyt-order-item__body">' +
-              '<div>' +
-                '<p class="hyt-order-item__route">' + hytEscape(order.from) + ' → ' + hytEscape(order.to) + '</p>' +
-                '<p class="hyt-order-item__desc">' + hytEscape(order.date) + ' · ' + hytEscape(order.departTime) + ' 开 · ' + hytEscape(order.seatType) + ' · ' + hytEscape(order.passenger) + '</p>' +
-              '</div>' +
-              '<span class="hyt-seat__price">¥' + order.amount + '</span>' +
-            '</div>' +
-          '</article>'
-        );
-      })
-      .join('');
-  }
+    showBanner(delta < 0 ? bannerIndex + 1 : bannerIndex - 1);
+  });
 
-  if (!token) {
-    document.getElementById('hyt-profile-name').textContent = '未登录';
-    document.getElementById('hyt-profile-phone').textContent = '登录后查看订单与收藏';
-    loginLink.style.display = '';
-    orderBox.innerHTML = '<div class="hyt-empty"><p>登录后可查看您的购票订单</p><a class="hyt-btn" style="width:3rem;height:0.72rem;margin:0.32rem auto 0" href="login.html?redirect=profile.html">立即登录</a></div>';
-    renderCollectCount();
+  if (token) {
+    hytRequest('/user/profile')
+      .then(function (user) {
+        nameEl.textContent = user.name;
+        if (user.avatarText) {
+          avatarEl.textContent = user.avatarText;
+        }
+      })
+      .catch(function () {
+        /* 接口异常时保留演示信息 */
+      });
+  } else {
+    document.querySelector('.hyt-me-card--logout').hidden = true;
+    document.querySelector('.hyt-me-user').addEventListener('click', function () {
+      location.href = 'login.html?redirect=profile.html';
+    });
     return;
   }
-
-  loginLink.style.display = 'none';
-  logoutBtn.style.display = 'block';
-
-  hytRequest('/user/profile')
-    .then(function (user) {
-      document.getElementById('hyt-avatar').textContent = user.avatarText || '我';
-      document.getElementById('hyt-profile-name').textContent = user.name;
-      document.getElementById('hyt-profile-phone').textContent = user.phone + ' · ' + user.level;
-      document.getElementById('hyt-stat-order').textContent = user.orderCount;
-    })
-    .catch(function () {
-      document.getElementById('hyt-profile-name').textContent = '信息加载失败';
-    });
-
-  hytRequest('/order/list')
-    .then(function (data) {
-      renderOrders(data.list);
-      document.getElementById('hyt-stat-order').textContent = data.total;
-    })
-    .catch(function () {
-      orderBox.innerHTML = hytEmptyHtml('订单加载失败');
-    });
-
-  renderCollectCount();
 
   logoutBtn.addEventListener('click', function () {
     hytClearAuth();

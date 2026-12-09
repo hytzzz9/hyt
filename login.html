@@ -9,9 +9,7 @@
 </head>
 <body class="hyt-page">
   <header class="hyt-header">
-    <button class="hyt-header__btn" type="button" data-back aria-label="返回">
-      <svg class="hyt-icon"><use href="images/icons.svg#i-arrow-left"></use></svg>
-    </button>
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
     <h1 class="hyt-header__title">登录</h1>
     <div class="hyt-header__spacer"></div>
   </header>
@@ -21,8 +19,16 @@
       <div class="hyt-auth-hero__logo">
         <svg class="hyt-icon"><use href="images/icons.svg#i-train"></use></svg>
       </div>
-      <h2 class="hyt-auth-hero__title">欢迎回来</h2>
-      <p class="hyt-auth-hero__sub">登录后可查看订单、收藏与常用联系人</p>
+      <h2 class="hyt-auth-hero__title">铁路12306</h2>
+      <p class="hyt-auth-hero__sub">中国铁路官方购票平台 · 登录后即可购票</p>
+    </section>
+
+    <section class="hyt-auth-done" id="hyt-login-done" hidden>
+      <div class="hyt-auth-done__avatar" id="hyt-login-avatar">我</div>
+      <strong class="hyt-auth-done__name" id="hyt-login-name">铁路12306用户</strong>
+      <p class="hyt-auth-done__desc">您已登录，可直接购票</p>
+      <a class="hyt-btn hyt-auth-done__enter" href="profile.html">进入个人中心</a>
+      <button class="hyt-auth-done__logout" id="hyt-login-logout" type="button">退出当前账号</button>
     </section>
 
     <div class="hyt-main" style="padding-top:0">

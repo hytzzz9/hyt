@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 文件名：settings.html｜姓名：侯雨彤｜学号：24002120119｜时间：2026-12-04 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>设置 - 铁路12306</title>
+  <link rel="stylesheet" href="css/hyt.css">
+</head>
+<body class="hyt-page hyt-page--settings">
+  <header class="hyt-header hyt-header--blue">
+    <button class="hyt-header__btn hyt-header__back" type="button" data-back aria-label="返回"></button>
+    <h1 class="hyt-header__title">设置</h1>
+    <span class="hyt-header__spacer"></span>
+  </header>
+
+  <main class="hyt-set-main">
+    <section class="hyt-set-card">
+      <a class="hyt-set-row" href="login.html">
+        <span class="hyt-set-row__label">登录更便捷</span>
+        <span class="hyt-set-row__btn">管理</span>
+      </a>
+    </section>
+
+    <section class="hyt-set-card">
+      <button class="hyt-set-row hyt-set-row--stack" type="button" data-set-tip="版本切换">
+        <span class="hyt-set-row__label">
+          版本切换
+          <em class="hyt-set-new">New</em>
+        </span>
+        <span class="hyt-set-row__desc">多个版本自由切换，满足不同使用需求</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </button>
+      <button class="hyt-set-row hyt-set-row--stack" type="button" data-set-tip="字体大小及对比度">
+        <span class="hyt-set-row__label">
+          字体大小及对比度
+          <em class="hyt-set-new">New</em>
+        </span>
+        <span class="hyt-set-row__desc">设置字体大小及对比度，方便查看内容</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </button>
+      <label class="hyt-set-row hyt-set-row--stack">
+        <span class="hyt-set-row__label">最近购买推荐</span>
+        <span class="hyt-set-row__desc">关闭后不推荐常购车次</span>
+        <span class="hyt-switch">
+          <input type="checkbox" checked>
+          <i></i>
+        </span>
+      </label>
+      <label class="hyt-set-row hyt-set-row--stack">
+        <span class="hyt-set-row__label">个性化广告推荐</span>
+        <span class="hyt-set-row__desc">关闭后，将降低广告和您的相关度</span>
+        <span class="hyt-switch">
+          <input type="checkbox" checked>
+          <i></i>
+        </span>
+      </label>
+    </section>
+
+    <section class="hyt-set-card">
+      <a class="hyt-set-row" href="about.html">
+        <span class="hyt-set-row__label">个人信息收集清单</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </a>
+      <a class="hyt-set-row" href="about.html">
+        <span class="hyt-set-row__label">第三方共享个人信息清单</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </a>
+    </section>
+
+    <section class="hyt-set-card">
+      <button class="hyt-set-row" type="button" data-set-tip="注销">
+        <span class="hyt-set-row__label">注销</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </button>
+      <a class="hyt-set-row" href="about.html">
+        <span class="hyt-set-row__label">关于</span>
+        <span class="hyt-set-row__value">版本号 5.9.6.22</span>
+        <svg class="hyt-icon hyt-set-row__arrow"><use href="images/icons.svg#i-arrow-right"></use></svg>
+      </a>
+    </section>
+
+    <button class="hyt-set-logout" type="button" id="hyt-set-logout">退出登录</button>
+  </main>
+
+  <script src="js/hyt-common.js"></script>
+  <script src="js/hyt-settings.js"></script>
+</body>
+</html>
