@@ -101,7 +101,7 @@ CREATE TABLE hyt_comment (
 -- 演示账号（123456 的 bcrypt hash，2a / $2b 互通）
 INSERT INTO hyt_user (username, name, phone, password, role, avatar) VALUES
   ('hyt',   '侯雨彤', '13800006619', '$2b$10$ZqKv2Vp4tN4nJ9fZ2s7oUuO8jZ9sX6hV0cQ1iY3bM5qT9eWxR2a', 'user',  '侯'),
-  ('admin', '管理员', '13900008888', '$2b$10$ZqKv2Vp4tN4nJ9fZ2s7oUuO8jZ9sX6hV0cQ1iY3bM5qT9eWxR2a', 'admin', '管');
+  ('admin', '侯雨彤', '13900008888', '$2b$10$ZqKv2Vp4tN4nJ9fZ2s7oUuO8jZ9sX6hV0cQ1iY3bM5qT9eWxR2a', 'admin', '侯');
 
 -- 注：上面 hash 为占位符。首次启动 server.js 时会自动为 hyt / admin 重置为 123456 的真实 bcrypt hash。
 

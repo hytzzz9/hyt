@@ -87,3 +87,82 @@ window.PC_TRAINS = [
   { id: 75, trainNo: 'G7662', from: '南京南', to: '杭州东', fromCity: '南京', toCity: '杭州', departTime: '09:10', arriveTime: '10:30', duration: '1时20分', minPrice: 118, type: '高铁' },
   { id: 76, trainNo: 'D3122', from: '南京南', to: '杭州东', fromCity: '南京', toCity: '杭州', departTime: '11:00', arriveTime: '12:45', duration: '1时45分', minPrice: 76, type: '动车' }
 ];
+
+/* ---------- 补齐演示车次 ---------- */
+// 城市面板中的任意两地之间都补齐高铁/动车/普速演示车次，避免切换城市后查不到票
+(function () {
+  const HYT_PC_CITIES = ['北京', '上海', '广州', '深圳', '天津', '大连', '哈尔滨', '西安',
+    '南京', '杭州', '成都', '重庆', '青岛', '武汉', '长沙', '海城西'];
+  const hytTrains = window.PC_TRAINS;
+  const hytStats = {};
+  hytTrains.forEach(function (hytTrain) {
+    const hytKey = hytTrain.fromCity + '|' + hytTrain.toCity;
+    const hytStat = hytStats[hytKey] || (hytStats[hytKey] = { G: false, D: false, K: false });
+    const hytPrefix = hytTrain.trainNo.charAt(0);
+    if (hytPrefix === 'G') {
+      hytStat.G = true;
+    } else if (hytPrefix === 'D') {
+      hytStat.D = true;
+    } else {
+      hytStat.K = true;
+    }
+  });
+
+  function hytTimeText(hytHour, hytMinute) {
+    return (hytHour < 10 ? '0' : '') + hytHour + ':' + (hytMinute < 10 ? '0' : '') + hytMinute;
+  }
+
+  function hytArriveText(hytDepart, hytMinutes) {
+    const hytParts = hytDepart.split(':');
+    const hytTotal = (Number(hytParts[0]) * 60 + Number(hytParts[1]) + hytMinutes) % 1440;
+    return hytTimeText(Math.floor(hytTotal / 60), hytTotal % 60);
+  }
+
+  function hytDurationText(hytMinutes) {
+    return Math.floor(hytMinutes / 60) + '时' +
+      (hytMinutes % 60 < 10 ? '0' : '') + (hytMinutes % 60) + '分';
+  }
+
+  let hytId = 1000;
+  let hytSeq = 0;
+  HYT_PC_CITIES.forEach(function (hytFrom) {
+    HYT_PC_CITIES.forEach(function (hytTo) {
+      if (hytFrom === hytTo) {
+        return;
+      }
+      const hytKey = hytFrom + '|' + hytTo;
+      const hytStat = hytStats[hytKey] || { G: false, D: false, K: false };
+      const hytSeed = (hytFrom.length * 37 + hytTo.length * 53 + hytSeq * 17) % 97;
+      hytSeq += 1;
+
+      function hytAdd(hytNo, hytType, hytDepart, hytMinutes, hytPrice) {
+        hytTrains.push({
+          id: hytId++,
+          trainNo: hytNo,
+          from: hytFrom,
+          to: hytTo,
+          fromCity: hytFrom,
+          toCity: hytTo,
+          departTime: hytDepart,
+          arriveTime: hytArriveText(hytDepart, hytMinutes),
+          duration: hytDurationText(hytMinutes),
+          minPrice: hytPrice,
+          type: hytType
+        });
+      }
+
+      if (!hytStat.G) {
+        hytAdd('G' + (9000 + hytSeq), '高铁',
+          hytTimeText(6 + hytSeed % 12, hytSeed * 7 % 60), 110 + hytSeed % 220, 180 + hytSeed % 520);
+      }
+      if (!hytStat.D) {
+        hytAdd('D' + (9000 + hytSeq), '动车',
+          hytTimeText(8 + hytSeed % 10, hytSeed * 11 % 60), 170 + hytSeed % 200, 120 + hytSeed % 380);
+      }
+      if (!hytStat.K) {
+        hytAdd('K' + (9000 + hytSeq), '普速',
+          hytTimeText(17 + hytSeed % 6, hytSeed * 13 % 60), 420 + hytSeed % 300, 60 + hytSeed % 220);
+      }
+    });
+  });
+})();

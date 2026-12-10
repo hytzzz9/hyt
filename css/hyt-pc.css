@@ -32,6 +32,14 @@ a {
   text-decoration: none;
 }
 
+/* 内联图标雪碧图不占位 */
+.hyt-icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .pc-container {
   width: 1200px;
   max-width: calc(100% - 48px);

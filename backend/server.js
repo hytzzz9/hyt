@@ -33,7 +33,7 @@ async function bootstrap() {
   // 2) 修正两个演示账号的密码为真实 bcrypt hash
   const SEED = [
     { username: 'hyt',    name: '侯雨彤', phone: '13800006619', password: '123456', role: 'user',  avatar: '侯' },
-    { username: 'admin', name: '管理员', phone: '13900008888',  password: '123456', role: 'admin', avatar: '管' }
+    { username: 'admin', name: '侯雨彤', phone: '13900008888',  password: '123456', role: 'admin', avatar: '侯' }
   ];
   SEED.forEach(function (u) {
     const row = queryOne('SELECT id FROM hyt_user WHERE username = ?', [u.username]);
@@ -42,7 +42,7 @@ async function bootstrap() {
       run('INSERT INTO hyt_user (username, name, phone, password, role, avatar) VALUES (?,?,?,?,?,?)',
         [u.username, u.name, u.phone, hash, u.role, u.avatar]);
     } else {
-      run('UPDATE hyt_user SET password = ? WHERE id = ?', [hash, row.id]);
+      run('UPDATE hyt_user SET password = ?, name = ?, avatar = ? WHERE id = ?', [hash, u.name, u.avatar, row.id]);
     }
   });
 

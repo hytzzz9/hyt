@@ -25,7 +25,7 @@ const { init: initDb, queryOne, run, close } = require('./db');
 
   const SEED = [
     { username: 'hyt',    name: '侯雨彤', phone: '13800006619', password: '123456', role: 'user',  avatar: '侯' },
-    { username: 'admin', name: '管理员', phone: '13900008888',  password: '123456', role: 'admin', avatar: '管' }
+    { username: 'admin', name: '侯雨彤', phone: '13900008888',  password: '123456', role: 'admin', avatar: '侯' }
   ];
   SEED.forEach(function (u) {
     const row = queryOne('SELECT id FROM hyt_user WHERE username = ?', [u.username]);
