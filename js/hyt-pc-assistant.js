@@ -25,10 +25,12 @@
   let trainsPromise = null;
   function loadTrains() {
     if (!trainsPromise) {
-      trainsPromise = fetch('data/pc-trains.json')
-        .then(function (res) { return res.json(); })
-        .then(function (data) { return data.list || []; })
-        .catch(function () { return []; });
+      trainsPromise = window.PC_TRAINS
+        ? Promise.resolve(window.PC_TRAINS)
+        : fetch('data/pc-trains.json')
+          .then(function (res) { return res.json(); })
+          .then(function (data) { return data.list || []; })
+          .catch(function () { return []; });
     }
     return trainsPromise;
   }

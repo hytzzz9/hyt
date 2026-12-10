@@ -13,9 +13,11 @@
   const card = document.getElementById('pc-detail-card');
   const id = new URLSearchParams(location.search).get('id');
 
-  fetch('data/pc-trains.json')
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
+  const dataPromise = window.PC_TRAINS
+    ? Promise.resolve({ list: window.PC_TRAINS })
+    : fetch('data/pc-trains.json').then(function (res) { return res.json(); });
+
+  dataPromise.then(function (data) {
       const train = (data.list || []).find(function (t) { return String(t.id) === String(id); });
       if (!train) {
         card.innerHTML = '<p class="pc-empty">未找到该车次，<a href="pc.html">返回首页查询</a></p>';
