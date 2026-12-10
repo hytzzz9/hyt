@@ -74,5 +74,16 @@ window.PC_TRAINS = [
   { id: 62, trainNo: 'G8502', from: '重庆北', to: '成都东', fromCity: '重庆', toCity: '成都', departTime: '09:00', arriveTime: '10:12', duration: '1时12分', minPrice: 154, type: '高铁' },
   { id: 63, trainNo: 'G8812', from: '天津', to: '北京南', fromCity: '天津', toCity: '北京', departTime: '08:30', arriveTime: '09:05', duration: '35分', minPrice: 55, type: '高铁' },
   { id: 64, trainNo: 'G2602', from: '青岛', to: '北京南', fromCity: '青岛', toCity: '北京', departTime: '14:00', arriveTime: '18:25', duration: '4时25分', minPrice: 314, type: '高铁' },
-  { id: 65, trainNo: 'G902', from: '哈尔滨西', to: '北京朝阳', fromCity: '哈尔滨', toCity: '北京', departTime: '13:30', arriveTime: '18:27', duration: '4时57分', minPrice: 551, type: '高铁' }
+  { id: 65, trainNo: 'G902', from: '哈尔滨西', to: '北京朝阳', fromCity: '哈尔滨', toCity: '北京', departTime: '13:30', arriveTime: '18:27', duration: '4时57分', minPrice: 551, type: '高铁' },
+  { id: 66, trainNo: 'G80', from: '广州南', to: '北京西', fromCity: '广州', toCity: '北京', departTime: '08:00', arriveTime: '15:35', duration: '7时35分', minPrice: 862, type: '高铁' },
+  { id: 67, trainNo: 'G78', from: '广州南', to: '北京西', fromCity: '广州', toCity: '北京', departTime: '10:10', arriveTime: '17:48', duration: '7时38分', minPrice: 862, type: '高铁' },
+  { id: 68, trainNo: 'Z36', from: '广州', to: '北京西', fromCity: '广州', toCity: '北京', departTime: '12:40', arriveTime: '09:48', duration: '21时08分', minPrice: 251, type: '普速' },
+  { id: 69, trainNo: 'G7502', from: '杭州东', to: '上海虹桥', fromCity: '杭州', toCity: '上海', departTime: '07:30', arriveTime: '08:15', duration: '45分', minPrice: 73, type: '高铁' },
+  { id: 70, trainNo: 'D3102', from: '杭州东', to: '上海', fromCity: '杭州', toCity: '上海', departTime: '09:40', arriveTime: '10:58', duration: '1时18分', minPrice: 56, type: '动车' },
+  { id: 71, trainNo: 'G1002', from: '长沙南', to: '武汉', fromCity: '长沙', toCity: '武汉', departTime: '08:10', arriveTime: '09:35', duration: '1时25分', minPrice: 165, type: '高铁' },
+  { id: 72, trainNo: 'G1004', from: '长沙南', to: '武汉', fromCity: '长沙', toCity: '武汉', departTime: '10:00', arriveTime: '11:22', duration: '1时22分', minPrice: 165, type: '高铁' },
+  { id: 73, trainNo: 'G3502', from: '北京朝阳', to: '大连北', fromCity: '北京', toCity: '大连', departTime: '08:00', arriveTime: '12:22', duration: '4时22分', minPrice: 400, type: '高铁' },
+  { id: 74, trainNo: 'G3506', from: '北京朝阳', to: '大连北', fromCity: '北京', toCity: '大连', departTime: '10:30', arriveTime: '14:48', duration: '4时18分', minPrice: 400, type: '高铁' },
+  { id: 75, trainNo: 'G7662', from: '南京南', to: '杭州东', fromCity: '南京', toCity: '杭州', departTime: '09:10', arriveTime: '10:30', duration: '1时20分', minPrice: 118, type: '高铁' },
+  { id: 76, trainNo: 'D3122', from: '南京南', to: '杭州东', fromCity: '南京', toCity: '杭州', departTime: '11:00', arriveTime: '12:45', duration: '1时45分', minPrice: 76, type: '动车' }
 ];

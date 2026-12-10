@@ -90,7 +90,16 @@ async function bootstrap() {
   app.use('/api/admin', require('./routes/admin'));
   app.use('/api/assistant', require('./routes/assistant'));
 
-  app.use(express.static(FRONTEND_DIR));
+  // HTML/JS/CSS/JSON 不做强缓存，避免改版后浏览器仍用旧文件（例如首页持续提示“网络异常”）
+  app.use(express.static(FRONTEND_DIR, {
+    etag: false,
+    lastModified: false,
+    setHeaders: function (res, filePath) {
+      if (/\.(html|js|css|json)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      }
+    }
+  }));
   app.get('*', function (req, res, next) {
     const pathname = req.path === '/' ? '/index.html' : req.path;
     const candidate = path.join(FRONTEND_DIR, pathname);
