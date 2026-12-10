@@ -43,7 +43,7 @@
   });
 
   if (token) {
-    hytRequest('/user/profile')
+    hytRequest('/user/profile', { silent: true })
       .then(function (user) {
         nameEl.textContent = user.name;
         if (user.avatarText) {

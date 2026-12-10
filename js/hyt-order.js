@@ -92,7 +92,7 @@
     hideTip();
   });
 
-  hytRequest('/train/detail?id=' + trainId)
+  hytRequest('/train/detail?id=' + trainId, { silent: true })
     .then(function (data) {
       currentTrain = data.train;
       renderSummary(data.train);

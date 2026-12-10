@@ -320,7 +320,7 @@
     document.getElementById('hyt-notice-text').textContent = noticeList[noticeIndex].text;
   }
 
-  hytRequest('/notice/list')
+  hytRequest('/notice/list', { silent: true })
     .then(function (list) {
       if (!list || !list.length) {
         return;

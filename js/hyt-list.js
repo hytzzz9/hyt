@@ -246,7 +246,7 @@
     params.set('size', 100);
 
     try {
-      const data = await hytRequest('/train/list?' + params.toString());
+      const data = await hytRequest('/train/list?' + params.toString(), { silent: true });
       state.raw = (data.list || []).filter(matchesRoute);
       renderChips(state.raw);
       renderList();

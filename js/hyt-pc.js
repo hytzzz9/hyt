@@ -43,10 +43,12 @@
 
   function pcLoadTrains() {
     if (!trainsPromise) {
-      trainsPromise = fetch('data/pc-trains.json')
-        .then(function (res) { return res.json(); })
-        .then(function (data) { return data.list || []; })
-        .catch(function () { return []; });
+      trainsPromise = window.PC_TRAINS
+        ? Promise.resolve(window.PC_TRAINS)
+        : fetch('data/pc-trains.json')
+          .then(function (res) { return res.json(); })
+          .then(function (data) { return data.list || []; })
+          .catch(function () { return []; });
     }
     return trainsPromise;
   }
@@ -62,6 +64,11 @@
   }
 
   /* ---------- 车票类型与热门线路 ---------- */
+  const HOT_ROUTES = [
+    ['北京', '上海'], ['北京', '广州'], ['上海', '北京'], ['大连', '北京'],
+    ['上海', '杭州'], ['北京', '西安'], ['上海', '南京'], ['广州', '深圳'],
+    ['成都', '重庆'], ['北京', '天津'], ['北京', '哈尔滨'],
+  ];
   let selectedType = 'all';
   document.getElementById('pc-type-tabs').addEventListener('click', function (event) {
     const btn = event.target.closest('[data-type]');
@@ -115,7 +122,12 @@
       from + ' → ' + to + '（' + dateEl.value + '）共 ' + matched.length + ' 趟车次';
 
     if (!matched.length) {
-      body.innerHTML = '<tr><td colspan="6"><div class="pc-results__empty">暂未查到该车次，试试“北京 → 上海”或“大连 → 北京”</div></td></tr>';
+      body.innerHTML = '<tr><td colspan="6"><div class="pc-results__empty">' +
+        '<p>暂未查到该车次，试试这些线路：</p>' +
+        '<p>' + HOT_ROUTES.map(function (route) {
+          return '<button class="pc-hotlink" type="button" data-hot-from="' + route[0] + '" data-hot-to="' + route[1] + '">' +
+            route[0] + ' → ' + route[1] + '</button>';
+        }).join('') + '</p></div></td></tr>';
     } else {
       body.innerHTML = matched.map(function (t) {
         return '<tr><td><strong>' + pcEscape(t.trainNo) + '</strong> <span class="pc-tag">' + pcEscape(t.type || '') + '</span></td>' +
@@ -127,6 +139,17 @@
       }).join('');
     }
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // 空结果中的“试试这些线路”快捷按钮
+  document.getElementById('pc-results-body').addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-hot-from]');
+    if (!btn) {
+      return;
+    }
+    fromEl.value = btn.dataset.hotFrom;
+    toEl.value = btn.dataset.hotTo;
+    document.getElementById('pc-query-form').requestSubmit();
   });
 
   /* ---------- 公告轮播 ---------- */

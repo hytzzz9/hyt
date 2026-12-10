@@ -142,7 +142,7 @@
   });
 
   /* ---------- 加载数据 ---------- */
-  hytRequest('/train/detail?id=' + trainId)
+  hytRequest('/train/detail?id=' + trainId, { silent: true })
     .then(function (data) {
       currentTrain = data.train;
       document.title = data.train.trainNo + ' 车次详情 - 铁路12306';

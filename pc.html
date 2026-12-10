@@ -13,7 +13,7 @@
   <main class="pc-container">
     <div class="pc-hero">
       <section class="pc-query" id="pc-query">
-        <h1 class="pc-query__title">车票查询</h1>
+        <h1 class="pc-query__title"><svg class="pc-title-ico"><use href="images/icons.svg#i-ticket"></use></svg>车票查询</h1>
         <div class="pc-query__tabs" id="pc-type-tabs">
           <button class="is-active" type="button" data-type="all">全部</button>
           <button type="button" data-type="G">高铁票</button>
@@ -43,7 +43,10 @@
           <button type="button" data-from="北京" data-to="广州">北京→广州</button>
           <button type="button" data-from="大连" data-to="北京">大连→北京</button>
           <button type="button" data-from="上海" data-to="杭州">上海→杭州</button>
-          <button type="button" data-from="北京" data-to="哈尔滨">北京→哈尔滨</button>
+          <button type="button" data-from="北京" data-to="西安">北京→西安</button>
+          <button type="button" data-from="上海" data-to="南京">上海→南京</button>
+          <button type="button" data-from="广州" data-to="深圳">广州→深圳</button>
+          <button type="button" data-from="成都" data-to="重庆">成都→重庆</button>
         </div>
       </section>
 
@@ -64,7 +67,7 @@
     </section>
 
     <section class="pc-services">
-      <h2 class="pc-section-title">出行服务</h2>
+      <h2 class="pc-section-title"><svg class="pc-title-ico"><use href="images/icons.svg#i-train"></use></svg>出行服务</h2>
       <div class="pc-services__grid">
         <a href="pc-flight.html"><svg><use href="images/icons.svg#i-plane"></use></svg><span>机票预订</span></a>
         <a href="pc-bus.html"><svg><use href="images/icons.svg#i-bus"></use></svg><span>汽车票</span></a>
@@ -72,6 +75,12 @@
         <a href="pc-assistant.html"><svg><use href="images/icons.svg#i-robot"></use></svg><span>智能助手</span></a>
         <a href="pc-profile.html"><svg><use href="images/icons.svg#i-member"></use></svg><span>个人中心</span></a>
         <a href="pc-about.html"><svg><use href="images/icons.svg#i-shield"></use></svg><span>关于我们</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-screen"></use></svg><span>车站大屏</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-clock"></use></svg><span>时刻表</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-hotel"></use></svg><span>酒店住宿</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-car"></use></svg><span>约车</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-food"></use></svg><span>列车订餐</span></a>
+        <a href="pc.html#pc-query"><svg><use href="images/icons.svg#i-service"></use></svg><span>温馨服务</span></a>
       </div>
     </section>
   </main>
@@ -79,6 +88,7 @@
   <div id="pc-footer"></div>
 
   <script src="js/hyt-pc-common.js"></script>
+  <script src="js/hyt-pc-data.js"></script>
   <script src="js/hyt-pc.js"></script>
 </body>
 </html>

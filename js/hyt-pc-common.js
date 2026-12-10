@@ -123,4 +123,73 @@
       }
     });
   }
+
+  /* ---------- 城市选择面板 ---------- */
+  // 输入框原生 datalist 在部分浏览器需先输入才提示，这里统一改为点击弹出的城市面板
+  const PC_CITIES = ['北京', '上海', '广州', '深圳', '天津', '重庆', '成都', '杭州', '南京',
+    '武汉', '西安', '长沙', '郑州', '济南', '青岛', '大连', '沈阳', '哈尔滨', '长春', '苏州',
+    '厦门', '昆明', '兰州', '石家庄', '太原', '合肥', '南昌', '福州', '南宁', '贵阳', '海城西'];
+  window.PC_CITIES = PC_CITIES;
+
+  function pcAttachCityPicker(input) {
+    input.removeAttribute('list');
+    const panel = document.createElement('div');
+    panel.className = 'pc-citypanel';
+    panel.innerHTML = PC_CITIES.map(function (city) {
+      return '<button type="button">' + city + '</button>';
+    }).join('');
+    document.body.appendChild(panel);
+
+    function position() {
+      const rect = input.getBoundingClientRect();
+      panel.style.left = rect.left + 'px';
+      panel.style.top = (rect.bottom + 6) + 'px';
+      panel.style.width = Math.max(rect.width, 300) + 'px';
+    }
+
+    function show() {
+      position();
+      // 每次打开重置筛选，避免上次输入的关键词把城市隐藏掉
+      panel.querySelectorAll('button').forEach(function (btn) {
+        btn.hidden = false;
+      });
+      panel.classList.add('is-open');
+    }
+
+    function hide() {
+      panel.classList.remove('is-open');
+    }
+
+    input.addEventListener('focus', show);
+    input.addEventListener('click', show);
+    input.addEventListener('input', function () {
+      const keyword = input.value.trim();
+      panel.querySelectorAll('button').forEach(function (btn) {
+        btn.hidden = !!keyword && btn.textContent.indexOf(keyword) === -1;
+      });
+      position();
+      panel.classList.add('is-open');
+    });
+    panel.addEventListener('click', function (event) {
+      const btn = event.target.closest('button');
+      if (!btn) {
+        return;
+      }
+      input.value = btn.textContent;
+      hide();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    document.addEventListener('click', function (event) {
+      if (!panel.contains(event.target) && event.target !== input) {
+        hide();
+      }
+    });
+    window.addEventListener('scroll', function () {
+      if (panel.classList.contains('is-open')) {
+        position();
+      }
+    }, { passive: true });
+  }
+
+  document.querySelectorAll('input[list="pc-cities"]').forEach(pcAttachCityPicker);
 })();

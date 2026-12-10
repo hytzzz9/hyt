@@ -525,6 +525,70 @@ a {
   font-size: 12px;
 }
 
+/* ---------- 标题图标 / 城市选择面板 ---------- */
+.pc-title-ico {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  color: var(--pc-blue);
+  vertical-align: -4px;
+}
+
+.pc-citypanel {
+  position: fixed;
+  z-index: 60;
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-height: 264px;
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(31, 63, 120, 0.18);
+}
+
+.pc-citypanel.is-open {
+  display: grid;
+}
+
+.pc-citypanel button {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 6px;
+  background: #f5f8fd;
+  color: var(--pc-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pc-citypanel button:hover {
+  background: #e6effc;
+  color: var(--pc-blue);
+}
+
+.pc-results__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc-hotlink {
+  margin: 4px;
+  padding: 4px 10px;
+  border: 1px solid #d8e4f5;
+  border-radius: 14px;
+  background: #f5f9ff;
+  color: var(--pc-blue);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pc-hotlink:hover {
+  background: #e6effc;
+}
+
 /* ---------- 个人中心扩展 ---------- */
 .pc-profile__stats {
   display: grid;
