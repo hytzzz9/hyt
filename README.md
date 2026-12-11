@@ -30,27 +30,29 @@
 ```
 项目根/
 ├── README.md · agents.md · .gitignore
-├── index.html ... about.html        （9 个前台页）
-├── login.html · register.html
-├── css/hyt.css                      （全站唯一样式）
-├── js/
-│   ├── hyt-common.js                （请求封装 + 鉴权 + 公共工具）
-│   ├── hyt-*.js                     （各页面脚本，按页一一对应）
-│   ├── hyt-mock.js                  （本地 mock，useMock=false 时不加载）
-│   └── echarts.min.js               （本地化 ECharts）
-├── images/
-│   ├── icons.svg                    （22 个图标雪碧图）
-│   └── banner-01/02/03.svg          （轮播图）
-├── data/                            （banners / notices / trains 等 JSON）
-├── admin/                           （后台管理）
-│   ├── login.html · index.html
-│   ├── hyt-admin.css
-│   ├── admin-login.js · admin.js · admin-table.js
+├── frontend/                        （前端：页面 + 静态资源）
+│   ├── index.html ... about.html    （9 个前台页）
+│   ├── login.html · register.html
+│   ├── pc-*.html                    （PC 端页面，独立一套）
+│   ├── css/hyt.css · hyt-pc.css     （移动端 / PC 端样式）
+│   ├── js/
+│   │   ├── hyt-common.js            （请求封装 + 鉴权 + 公共工具）
+│   │   ├── hyt-*.js                 （各页面脚本，按页一一对应）
+│   │   ├── hyt-pc-*.js              （PC 端脚本）
+│   │   └── echarts.min.js           （本地化 ECharts）
+│   ├── images/
+│   │   ├── icons.svg                （图标雪碧图）
+│   │   └── banner-01/02/03.svg      （轮播图）
+│   ├── data/                        （banners / notices / trains 等 JSON）
+│   └── admin/                       （后台管理）
+│       ├── login.html · index.html
+│       ├── hyt-admin.css
+│       └── admin-login.js · admin.js · admin-table.js
 └── backend/                         （Node.js 后端）
     ├── package.json · .gitignore
     ├── server.js · db.js · init-db.js · init.sql
     ├── middleware/auth.js
-    ├── routes/user.js · train.js · order.js · admin.js
+    ├── routes/user.js · train.js · order.js · admin.js · assistant.js
     └── hyt.db                       （sql.js 持久化，运行后生成）
 ```
 
@@ -91,7 +93,7 @@ node server.js
 ```
 ========================================
  铁路 12306 后端已启动
- 前端目录 : C:\Users\lenovo\Desktop\铁路12306
+ 前端目录 : C:\Users\lenovo\Desktop\铁路12306\frontend
  访问地址 : http://localhost:3000
  后端 API : http://localhost:3000/api/...
  演示账号 : hyt / 123456 (用户)

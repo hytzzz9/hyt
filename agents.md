@@ -46,32 +46,39 @@
 
 ```
 project/
-├── index.html          # 首页：车票查询（一级）
-├── list.html           # 车次列表（二级）
-├── detail.html         # 车次/席别详情（三级，URL 传参 id）
-├── order.html          # 订单填写与确认
-├── login.html          # 登录
-├── register.html       # 注册
-├── profile.html        # 个人中心：我的订单、收藏、设置
-├── search.html         # 搜索结果页
-├── about.html          # 出行须知/关于
 ├── agents.md           # 本规则文件（根目录，不得删除）
 ├── README.md           # 项目概况、技术架构、本地运行步骤
-├── css/
-│   └── hyt.css         # 全站唯一样式文件
-├── js/
-│   ├── hyt-common.js   # 请求封装、鉴权、公共工具
-│   └── hyt-index.js 等  # 各页面脚本，按页面一一对应
-├── images/             # 全部图片素材（本地）
-├── fonts/              # iconfont 字体文件及配套 CSS
-├── data/               # 仅路径 C 使用：JSON 数据
-├── backend/            # 路径 A/B：接口与数据库（含建表 SQL）
-└── .gitignore          # 忽略 node_modules/、.env、*.log
+├── frontend/           # 前端：页面与静态资源
+│   ├── index.html      # 首页：车票查询（一级）
+│   ├── list.html       # 车次列表（二级）
+│   ├── detail.html     # 车次/席别详情（三级，URL 传参 id）
+│   ├── order.html      # 订单填写与确认
+│   ├── login.html      # 登录
+│   ├── register.html   # 注册
+│   ├── profile.html    # 个人中心：我的订单、收藏、设置
+│   ├── search.html     # 搜索结果页
+│   ├── about.html      # 出行须知/关于
+│   ├── pc-*.html       # PC 端独立页面
+│   ├── css/
+│   │   ├── hyt.css         # 移动端全站唯一样式文件
+│   │   └── hyt-pc.css      # PC 端样式
+│   ├── js/
+│   │   ├── hyt-common.js   # 请求封装、鉴权、公共工具
+│   │   ├── hyt-index.js 等  # 各页面脚本，按页面一一对应
+│   │   └── hyt-pc-*.js      # PC 端脚本
+│   ├── images/         # 全部图片素材（本地）
+│   ├── fonts/          # iconfont 字体文件及配套 CSS
+│   ├── data/           # 仅路径 C 使用：JSON 数据
+│   └── admin/          # 后台管理页
+└── backend/            # 路径 A/B：接口与数据库（含建表 SQL）
+    ├── server.js · db.js · init-db.js · init.sql
+    ├── middleware/ · routes/
+    └── package.json
 ```
 
 **约束**
 
-- 前台页面与后台管理页分开存放（后台放 `backend/admin/` 或 `admin/`），后台页不计入 8 页。
+- 前台页面与后台管理页分开存放（后台放 `frontend/admin/`），后台页不计入 8 页。
 - 不提交 `node_modules/`、`.env`、压缩包、截图临时文件；源码包 < 50MB。
 - 页面脚本按页拆分，公共逻辑只写在 `hyt-common.js`，禁止重复实现请求函数。
 

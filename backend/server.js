@@ -4,7 +4,7 @@
  * 学号：24002120119
  * 时间：2026-12-04
  * 说明：后端主入口。启动时初始化 DB（sql.js 内存模式 + hyt.db 持久化），
- *       修正演示账号密码为 bcrypt hash；同端口同时服务前端静态目录（.. 即项目根）。
+ *       修正演示账号密码为 bcrypt hash；同端口同时服务 frontend 前端静态目录。
  *       访问 http://localhost:3000/ 打开首页，/api/* 是接口。
  */
 
@@ -18,7 +18,7 @@ const bcrypt = require('bcryptjs');
 const { init: initDb, queryOne, run, close } = require('./db');
 
 const PORT = Number(process.env.PORT) || 3000;
-const FRONTEND_DIR = path.join(__dirname, '..');
+const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 const STATIC_CHECK = path.join(FRONTEND_DIR, 'index.html');
 
 if (!fs.existsSync(STATIC_CHECK)) {
