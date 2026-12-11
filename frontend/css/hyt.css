@@ -42,10 +42,14 @@ html {
   overflow-x: hidden;
 }
 
-/* 宽屏预览时限制根字号，保证移动端设计稿比例 */
-@media (min-width: 750px) {
+/* 宽屏打开时按手机宽度等比缩放，避免页面被放大到整个屏幕 */
+@media (min-width: 430px) {
   html {
-    font-size: 100px;
+    font-size: calc(430px / 7.5);
+  }
+
+  body {
+    box-shadow: 0 0 32px rgba(17, 24, 39, 0.08);
   }
 }
 

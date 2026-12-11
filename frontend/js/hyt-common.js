@@ -100,9 +100,9 @@ const hytIconObserver = new MutationObserver(function (hytRecords) {
 });
 hytIconObserver.observe(document.body, { childList: true, subtree: true });
 
-/* ---------- 0. 移动端适配（避免浏览器滚动条导致右侧被裁切） ---------- */
+/* ---------- 0. 移动端适配（宽屏按手机宽度显示，避免页面被放大） ---------- */
 function hytFixRootFont() {
-  const width = Math.min(document.documentElement.clientWidth || window.innerWidth, 750);
+  const width = Math.min(document.documentElement.clientWidth || window.innerWidth, 430);
   document.documentElement.style.fontSize = (width / 7.5) + 'px';
 }
 
