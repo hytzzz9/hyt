@@ -165,4 +165,96 @@ window.PC_TRAINS = [
       }
     });
   });
+
+  /* 手动输入面板之外的城市时，按需生成并保存车次，详情页刷新后仍可读取。 */
+  const hytExtraKey = 'hyt_pc_route_trains';
+  let hytExtras = [];
+  try {
+    const hytSaved = JSON.parse(localStorage.getItem(hytExtraKey) || '[]');
+    if (Array.isArray(hytSaved)) {
+      hytExtras = hytSaved.filter(function (item) {
+        return item && item.id >= 100000 && item.fromCity && item.toCity && item.trainNo;
+      });
+    }
+  } catch (err) {
+    hytExtras = [];
+  }
+  hytExtras.forEach(function (item) {
+    hytTrains.push(item);
+  });
+
+  let hytDynamicId = hytExtras.reduce(function (max, item) {
+    return Math.max(max, Number(item.id) || 0);
+  }, 99999) + 1;
+  let hytDynamicSeq = hytExtras.length;
+
+  function hytRouteSeed(from, to, seq) {
+    const text = from + '|' + to;
+    let seed = seq * 17;
+    for (let i = 0; i < text.length; i += 1) {
+      seed = (seed * 31 + text.charCodeAt(i)) % 997;
+    }
+    return seed;
+  }
+
+  window.pcEnsureRoute = function (from, to) {
+    if (!from || !to || from === to) {
+      return;
+    }
+    const existing = hytTrains.filter(function (item) {
+      return item.fromCity === from && item.toCity === to;
+    });
+    const hasG = existing.some(function (item) { return item.trainNo.charAt(0) === 'G'; });
+    const hasD = existing.some(function (item) { return item.trainNo.charAt(0) === 'D'; });
+    const hasK = existing.some(function (item) {
+      const prefix = item.trainNo.charAt(0);
+      return prefix !== 'G' && prefix !== 'D';
+    });
+    if (hasG && hasD && hasK) {
+      return;
+    }
+
+    hytDynamicSeq += 1;
+    const seed = hytRouteSeed(from, to, hytDynamicSeq);
+    const created = [];
+
+    function add(no, type, depart, minutes, price) {
+      const train = {
+        id: hytDynamicId++,
+        trainNo: no,
+        from: from,
+        to: to,
+        fromCity: from,
+        toCity: to,
+        departTime: depart,
+        arriveTime: hytArriveText(depart, minutes),
+        duration: hytDurationText(minutes),
+        minPrice: price,
+        type: type
+      };
+      hytTrains.push(train);
+      hytExtras.push(train);
+      created.push(train);
+    }
+
+    if (!hasG) {
+      add('G' + (20000 + hytDynamicSeq), '高铁',
+        hytTimeText(6 + seed % 12, seed * 7 % 60), 110 + seed % 220, 180 + seed % 520);
+    }
+    if (!hasD) {
+      add('D' + (20000 + hytDynamicSeq), '动车',
+        hytTimeText(8 + seed % 10, seed * 11 % 60), 170 + seed % 200, 120 + seed % 380);
+    }
+    if (!hasK) {
+      add('K' + (20000 + hytDynamicSeq), '普速',
+        hytTimeText(17 + seed % 6, seed * 13 % 60), 420 + seed % 300, 60 + seed % 220);
+    }
+    if (created.length) {
+      try {
+        localStorage.setItem(hytExtraKey, JSON.stringify(hytExtras));
+      } catch (err) {
+        /* 浏览器禁用本地存储时，当前页面仍可正常查询 */
+      }
+    }
+  };
 })();

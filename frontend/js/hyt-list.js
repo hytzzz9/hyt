@@ -248,6 +248,10 @@
     try {
       const data = await hytRequest('/train/list?' + params.toString(), { silent: true });
       state.raw = (data.list || []).filter(matchesRoute);
+      // 数据库没有这条线路时也提供本地演示车次，避免任意城市查询出现空白。
+      if (!state.raw.length && from !== to) {
+        state.raw = fallbackTrains();
+      }
       renderChips(state.raw);
       renderList();
       moreBtn.hidden = true;

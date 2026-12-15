@@ -102,21 +102,29 @@
       return;
     }
     const trains = await pcLoadTrains();
-    const matched = trains.filter(function (train) {
-      if (selectedType !== 'all') {
-        const prefix = train.trainNo.charAt(0);
-        if (selectedType === 'G' && prefix !== 'G') {
-          return false;
+    function filterMatched() {
+      return trains.filter(function (train) {
+        if (selectedType !== 'all') {
+          const prefix = train.trainNo.charAt(0);
+          if (selectedType === 'G' && prefix !== 'G') {
+            return false;
+          }
+          if (selectedType === 'D' && prefix !== 'D') {
+            return false;
+          }
+          if (selectedType === 'K' && (prefix === 'G' || prefix === 'D')) {
+            return false;
+          }
         }
-        if (selectedType === 'D' && prefix !== 'D') {
-          return false;
-        }
-        if (selectedType === 'K' && (prefix === 'G' || prefix === 'D')) {
-          return false;
-        }
-      }
-      return pcMatch(train, from, true) && pcMatch(train, to, false);
-    });
+        return pcMatch(train, from, true) && pcMatch(train, to, false);
+      });
+    }
+
+    let matched = filterMatched();
+    if (!matched.length && typeof window.pcEnsureRoute === 'function') {
+      window.pcEnsureRoute(from, to);
+      matched = filterMatched();
+    }
 
     const section = document.getElementById('pc-results');
     const body = document.getElementById('pc-results-body');
