@@ -2856,6 +2856,11 @@ textarea {
   margin-top: 0.08rem;
 }
 
+.hyt-me-tags[hidden],
+.hyt-me-card--logout[hidden] {
+  display: none;
+}
+
 .hyt-me-tag {
   display: flex;
   align-items: center;

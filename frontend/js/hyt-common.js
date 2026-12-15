@@ -16,6 +16,7 @@ const HYT = {
   useMock: false,
   tokenKey: 'hyt_token',
   userKey: 'hyt_user',
+  demoKey: 'hyt_demo_mode',
   historyKey: 'hyt_search_history',
   collectKey: 'hyt_collect'
 };
@@ -145,7 +146,7 @@ async function hytRequest(path, options) {
 
   try {
     let res;
-    if (HYT.useMock) {
+    if (HYT.useMock || hytIsDemoMode()) {
       await hytLoadMock();
       res = await window.hytMockRequest({ path: path, method: method, body: opts.body, headers: headers });
     } else {
@@ -204,6 +205,18 @@ function hytGetToken() {
   return localStorage.getItem(HYT.tokenKey) || '';
 }
 
+function hytIsDemoMode() {
+  return localStorage.getItem(HYT.demoKey) === '1';
+}
+
+function hytSetDemoMode(active) {
+  if (active) {
+    localStorage.setItem(HYT.demoKey, '1');
+  } else {
+    localStorage.removeItem(HYT.demoKey);
+  }
+}
+
 function hytSetAuth(token, user) {
   localStorage.setItem(HYT.tokenKey, token);
   if (user) {
@@ -222,6 +235,7 @@ function hytGetUser() {
 function hytClearAuth() {
   localStorage.removeItem(HYT.tokenKey);
   localStorage.removeItem(HYT.userKey);
+  localStorage.removeItem(HYT.demoKey);
 }
 
 /**

@@ -13,6 +13,24 @@
   const nameEl = document.getElementById('hyt-profile-name');
   const avatarEl = document.getElementById('hyt-avatar');
   const logoutBtn = document.getElementById('hyt-logout');
+  const userEl = document.querySelector('.hyt-me-user');
+  const tagsEl = document.querySelector('.hyt-me-tags');
+  const logoutCard = document.querySelector('.hyt-me-card--logout');
+
+  function renderLoggedOut() {
+    nameEl.textContent = '未登录';
+    avatarEl.textContent = '未';
+    tagsEl.hidden = true;
+    logoutCard.hidden = true;
+  }
+
+  function renderUser(user) {
+    const name = user && user.name ? user.name : '侯雨彤';
+    nameEl.textContent = name;
+    avatarEl.textContent = user && user.avatarText ? user.avatarText : name.charAt(0);
+    tagsEl.hidden = false;
+    logoutCard.hidden = false;
+  }
 
   /* 会员活动轮播：自动切换 + 手势滑动 */
   const bannerTrack = document.getElementById('hyt-me-banner-track');
@@ -43,29 +61,27 @@
   });
 
   if (token) {
-    hytRequest('/user/profile', { silent: true })
-      .then(function (user) {
-        nameEl.textContent = user.name;
-        if (user.avatarText) {
-          avatarEl.textContent = user.avatarText;
-        }
-      })
-      .catch(function () {
-        /* 接口异常时保留演示信息 */
-      });
+    renderUser(hytGetUser());
+    if (!hytIsDemoMode()) {
+      hytRequest('/user/profile', { silent: true })
+        .then(renderUser)
+        .catch(function () {
+          /* 网络异常时保留本地登录用户信息 */
+        });
+    }
   } else {
-    document.querySelector('.hyt-me-card--logout').hidden = true;
-    document.querySelector('.hyt-me-user').addEventListener('click', function () {
-      location.href = 'login.html?redirect=profile.html';
-    });
-    return;
+    renderLoggedOut();
   }
+
+  userEl.addEventListener('click', function () {
+    if (!hytGetToken()) {
+      location.href = 'login.html?redirect=profile.html';
+    }
+  });
 
   logoutBtn.addEventListener('click', function () {
     hytClearAuth();
+    renderLoggedOut();
     hytToast('已退出登录');
-    setTimeout(function () {
-      location.reload();
-    }, 600);
   });
 })();

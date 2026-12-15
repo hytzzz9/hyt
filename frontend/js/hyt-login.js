@@ -15,6 +15,8 @@
     return;
   }
 
+  hytSetDemoMode(false);
+
   const canvas = document.getElementById('hyt-captcha');
   const ctx = canvas.getContext('2d');
   const tipEl = document.getElementById('hyt-login-tip');
@@ -120,6 +122,17 @@
   });
 
   /* ---------- 4. 登录 ---------- */
+  function hytOfflineLogin(username, password) {
+    const accounts = {
+      hyt: { username: 'hyt', name: '侯雨彤', phone: '13800006619', level: '普通会员', avatarText: '侯' },
+      admin: { username: 'admin', name: '侯雨彤', phone: '13900008888', level: '管理员', avatarText: '侯' }
+    };
+    if (password !== '123456' || !accounts[username]) {
+      return null;
+    }
+    return { token: 'hyt-token-' + username, user: accounts[username] };
+  }
+
   async function doLogin() {
     const message = validate();
     if (message) {
@@ -129,27 +142,42 @@
 
     submitBtn.disabled = true;
     submitBtn.textContent = '登录中...';
+    const username = document.getElementById('hyt-login-username').value.trim();
+    const password = passwordInput.value;
+    let data = null;
+    let demoMode = false;
     try {
-      const data = await hytRequest('/user/login', {
+      data = await hytRequest('/user/login', {
         method: 'POST',
+        silent: true,
         body: {
-          username: document.getElementById('hyt-login-username').value.trim(),
-          password: passwordInput.value,
+          username: username,
+          password: password,
           captcha: document.getElementById('hyt-login-captcha').value.trim()
         }
       });
-      hytSetAuth(data.token, data.user);
-      hytToast('登录成功，欢迎回来');
-      const redirect = hytQuery('redirect') || 'index.html';
-      setTimeout(function () {
-        location.href = redirect;
-      }, 700);
     } catch (err) {
-      drawCaptcha();
-      document.getElementById('hyt-login-captcha').value = '';
-      submitBtn.disabled = false;
-      submitBtn.textContent = '登 录';
+      const networkError = !err.code && err.message !== 'BAD_RESPONSE' && err.message !== 'UNAUTHORIZED';
+      if (networkError) {
+        data = hytOfflineLogin(username, password);
+        demoMode = !!data;
+      }
+      if (!data) {
+        showTip(networkError ? '后端未连接，请使用演示账号 hyt 或 admin，密码 123456' : (err.message || '登录失败'));
+        drawCaptcha();
+        document.getElementById('hyt-login-captcha').value = '';
+        submitBtn.disabled = false;
+        submitBtn.textContent = '登 录';
+        return;
+      }
     }
+    hytSetDemoMode(demoMode);
+    hytSetAuth(data.token, data.user);
+    hytToast(demoMode ? '后端未连接，已进入演示模式' : '登录成功，欢迎回来');
+    const redirect = hytQuery('redirect') || 'index.html';
+    setTimeout(function () {
+      location.href = redirect;
+    }, 700);
   }
 
   submitBtn.addEventListener('click', doLogin);
