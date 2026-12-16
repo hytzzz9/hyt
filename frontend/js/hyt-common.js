@@ -9,9 +9,11 @@
 'use strict';
 
 const HYT = {
-  // 后端接口绝对地址：无论页面通过 localhost:3000、IDE 预览还是 file:// 打开，
-  // 请求都能直达后端（后端已开启 CORS）
-  baseUrl: 'http://localhost:3000/api',
+  // 接口地址跟随当前站点端口（3000、8119 等均可直接使用）；
+  // 通过 file:// 直接打开页面时回退到本地 3000 端口后端。
+  baseUrl: (location.protocol === 'http:' || location.protocol === 'https:')
+    ? location.origin + '/api'
+    : 'http://localhost:3000/api',
   // 阶段 3 前端联调开关：后端（阶段 4）就绪后改为 false，即走真实接口
   useMock: false,
   tokenKey: 'hyt_token',
