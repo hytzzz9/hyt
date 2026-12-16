@@ -13,6 +13,7 @@
   const token = hytGetToken();
   const user = hytGetUser();
   if (!token || !user) {
+    hytClearAuth();
     location.replace('login.html?redirect=index.html');
     return;
   }

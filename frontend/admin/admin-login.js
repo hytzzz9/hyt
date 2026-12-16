@@ -63,7 +63,13 @@ document.getElementById('hyt-admin-login-form').addEventListener('submit', async
   }
 });
 
-// 已登录管理员直接进控制台
+// 已登录管理员直接进控制台；先向服务端校验登录态，失效则清掉，避免与首页互相跳转
 if (hytGetToken() && hytGetUser() && hytGetUser().level === '管理员') {
-  location.replace('index.html');
+  hytRequest('/admin/stat/overview', { silent: true })
+    .then(function () {
+      location.replace('index.html');
+    })
+    .catch(function () {
+      hytClearAuth();
+    });
 }
