@@ -7,6 +7,10 @@
 
 'use strict';
 
+/* 后台使用独立的登录态，避免与手机端普通账号互相覆盖 */
+HYT.tokenKey = 'hyt_admin_token';
+HYT.userKey = 'hyt_admin_user';
+
 const tipEl = document.getElementById('hyt-admin-login-tip');
 const submitBtn = document.getElementById('hyt-admin-submit');
 

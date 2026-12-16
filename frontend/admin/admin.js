@@ -8,6 +8,10 @@
 
 'use strict';
 
+/* 后台使用独立的登录态，避免与手机端普通账号互相覆盖 */
+HYT.tokenKey = 'hyt_admin_token';
+HYT.userKey = 'hyt_admin_user';
+
 /* ========== 1. 鉴权拦截 ========== */
 (function guard() {
   const token = hytGetToken();
@@ -18,8 +22,8 @@
     return;
   }
   if (user.level !== '管理员') {
-    hytToast('无管理员权限');
-    setTimeout(function () { location.replace('../index.html'); }, 800);
+    hytClearAuth();
+    location.replace('login.html');
   }
 })();
 
