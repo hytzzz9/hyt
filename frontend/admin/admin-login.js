@@ -63,7 +63,9 @@ document.getElementById('hyt-admin-login-form').addEventListener('submit', async
   } catch (err) {
     submitBtn.disabled = false;
     submitBtn.textContent = '登 录';
-    showTip(err && err.message ? err.message : '登录失败');
+    const message = (err && err.message) || '';
+    const isNetwork = /fetch|network|load failed|failed to fetch/i.test(message);
+    showTip(isNetwork ? '连不上后端服务，请确认本地服务已启动后重试' : (message || '登录失败'));
   }
 });
 
