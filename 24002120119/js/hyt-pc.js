@@ -41,14 +41,39 @@
   /* ---------- 车次查询 ---------- */
   let trainsPromise = null;
 
+  function pcStaticTrains() {
+    return window.PC_TRAINS
+      ? Promise.resolve(window.PC_TRAINS)
+      : fetch('data/pc-trains.json')
+        .then(function (res) { return res.json(); })
+        .then(function (data) { return data.list || []; })
+        .catch(function () { return []; });
+  }
+
+  // 后台新增/修改的车次写在数据库里，这里优先取接口，再与本地演示车次合并，
+  // 保证管理后台改动能同步显示在电脑端。
   function pcLoadTrains() {
     if (!trainsPromise) {
-      trainsPromise = window.PC_TRAINS
-        ? Promise.resolve(window.PC_TRAINS)
-        : fetch('data/pc-trains.json')
-          .then(function (res) { return res.json(); })
-          .then(function (data) { return data.list || []; })
-          .catch(function () { return []; });
+      const apiPromise = fetch('/api/train/list?size=500')
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          return (json && json.data && json.data.list) || [];
+        })
+        .catch(function () { return []; });
+
+      trainsPromise = Promise.all([apiPromise, pcStaticTrains()]).then(function (result) {
+        const apiList = result[0];
+        const staticList = result[1].map(function (train) {
+          // 本地演示车次 id 加 s 前缀，避免与数据库车次 id 冲突导致详情页取错车次。
+          return Object.assign({}, train, { id: 's' + train.id });
+        });
+        const staticOnly = staticList.filter(function (train) {
+          return !apiList.some(function (item) {
+            return item.trainNo === train.trainNo && item.from === train.from && item.to === train.to;
+          });
+        });
+        return apiList.concat(staticOnly);
+      });
     }
     return trainsPromise;
   }

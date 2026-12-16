@@ -63,6 +63,7 @@
     { href: 'pc-orders.html', text: '我的订单', key: 'orders' },
     { href: 'pc-assistant.html', text: '智能助手', key: 'assistant' },
     { href: 'pc-profile.html', text: '个人中心', key: 'profile' },
+    { href: 'admin/login.html', text: '管理后台', key: 'admin' },
   ];
 
   window.pcEscape = function (text) {

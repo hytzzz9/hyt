@@ -11,14 +11,32 @@
 
 (function () {
   const card = document.getElementById('pc-detail-card');
-  const id = new URLSearchParams(location.search).get('id');
+  const id = new URLSearchParams(location.search).get('id') || '';
 
-  const dataPromise = window.PC_TRAINS
-    ? Promise.resolve({ list: window.PC_TRAINS })
-    : fetch('data/pc-trains.json').then(function (res) { return res.json(); });
+  // id 带 s 前缀表示本地演示车次；否则先查数据库（管理后台维护的车次），查不到再回退本地。
+  const isLocal = id.charAt(0) === 's';
+  const localId = isLocal ? id.slice(1) : id;
 
-  dataPromise.then(function (data) {
-      const train = (data.list || []).find(function (t) { return String(t.id) === String(id); });
+  function loadLocalTrain() {
+    const source = window.PC_TRAINS
+      ? Promise.resolve({ list: window.PC_TRAINS })
+      : fetch('data/pc-trains.json').then(function (res) { return res.json(); });
+    return source.then(function (data) {
+      return (data.list || []).find(function (t) { return String(t.id) === localId; }) || null;
+    });
+  }
+
+  const apiPromise = isLocal || !/^\d+$/.test(id)
+    ? Promise.resolve(null)
+    : fetch('/api/train/detail?id=' + id)
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        return json && json.code === 0 && json.data ? json.data.train : null;
+      })
+      .catch(function () { return null; });
+
+  Promise.all([apiPromise, loadLocalTrain()]).then(function (result) {
+      const train = result[0] || result[1];
       if (!train) {
         card.innerHTML = '<p class="pc-empty">未找到该车次，<a href="pc.html">返回首页查询</a></p>';
         return;
@@ -26,11 +44,15 @@
       const today = new Date();
       const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') +
         '-' + String(today.getDate()).padStart(2, '0');
-      const seats = [
-        { name: '二等座', price: train.minPrice },
-        { name: '一等座', price: Math.round(train.minPrice * 1.6) },
-        { name: '商务座', price: Math.round(train.minPrice * 3.1) },
-      ];
+      const seats = (train.seats && train.seats.length)
+        ? train.seats.map(function (seat) {
+          return { name: seat.name, price: seat.price };
+        })
+        : [
+          { name: '二等座', price: train.minPrice },
+          { name: '一等座', price: Math.round(train.minPrice * 1.6) },
+          { name: '商务座', price: Math.round(train.minPrice * 3.1) },
+        ];
 
       card.innerHTML =
         '<h1 class="pc-panel__title">' + pcEscape(train.trainNo) + '　' + pcEscape(train.from) + ' → ' + pcEscape(train.to) + '</h1>' +
