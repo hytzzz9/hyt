@@ -14,6 +14,16 @@ HYT.userKey = 'hyt_admin_user';
 const tipEl = document.getElementById('hyt-admin-login-tip');
 const submitBtn = document.getElementById('hyt-admin-submit');
 
+// 线上静态地址或非本地地址连不到后端，直接提示正确的本地入口
+(function checkOrigin() {
+  const host = location.hostname;
+  const isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
+  if (!isLocal) {
+    tipEl.textContent = '后台需要本地服务，请打开 http://localhost:8119/admin/login.html';
+    tipEl.classList.add('is-show');
+  }
+})();
+
 function showTip(msg) {
   tipEl.textContent = msg;
   tipEl.classList.add('is-show');

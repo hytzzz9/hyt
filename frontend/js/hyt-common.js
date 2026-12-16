@@ -10,10 +10,10 @@
 
 const HYT = {
   // 接口地址跟随当前站点端口（3000、8119 等均可直接使用）；
-  // 通过 file:// 直接打开页面时回退到本地 3000 端口后端。
+  // 通过 file:// 直接双击打开页面时回退到本地 8119 端口后端。
   baseUrl: (location.protocol === 'http:' || location.protocol === 'https:')
     ? location.origin + '/api'
-    : 'http://localhost:3000/api',
+    : 'http://localhost:8119/api',
   // 阶段 3 前端联调开关：后端（阶段 4）就绪后改为 false，即走真实接口
   useMock: false,
   tokenKey: 'hyt_token',
