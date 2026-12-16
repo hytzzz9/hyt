@@ -1,0 +1,22 @@
+{
+  "list": [
+    {
+      "id": 1,
+      "image": "images/banner-01.svg",
+      "title": "连京高铁 4 小时直达",
+      "link": "list.html?to=北京"
+    },
+    {
+      "id": 2,
+      "image": "images/banner-02.svg",
+      "title": "候补购票 自动兑现",
+      "link": "about.html"
+    },
+    {
+      "id": 3,
+      "image": "images/banner-03.svg",
+      "title": "学生票优惠 全年可享",
+      "link": "about.html"
+    }
+  ]
+}

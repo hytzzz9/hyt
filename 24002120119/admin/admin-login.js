@@ -1,0 +1,69 @@
+/**
+ * 文件名：admin-login.js
+ * 姓名：侯雨彤
+ * 学号：24002120119
+ * 时间：2026-12-04
+ */
+
+'use strict';
+
+const tipEl = document.getElementById('hyt-admin-login-tip');
+const submitBtn = document.getElementById('hyt-admin-submit');
+
+function showTip(msg) {
+  tipEl.textContent = msg;
+  tipEl.classList.add('is-show');
+}
+
+function validate() {
+  const u = document.getElementById('hyt-admin-username').value.trim();
+  const p = document.getElementById('hyt-admin-password').value;
+  if (!u) return '请输入管理员账号';
+  if (!p || p.length < 6) return '密码至少 6 位';
+  return '';
+}
+
+document.getElementById('hyt-admin-eye').addEventListener('click', function () {
+  const input = document.getElementById('hyt-admin-password');
+  input.type = input.type === 'password' ? 'text' : 'password';
+});
+
+document.querySelectorAll('#hyt-admin-login-form input').forEach(function (el) {
+  el.addEventListener('input', function () { tipEl.classList.remove('is-show'); });
+});
+
+document.getElementById('hyt-admin-login-form').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const msg = validate();
+  if (msg) return showTip(msg);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = '登录中...';
+  try {
+    const data = await hytRequest('/user/login', {
+      method: 'POST',
+      body: {
+        username: document.getElementById('hyt-admin-username').value.trim(),
+        password: document.getElementById('hyt-admin-password').value
+      }
+    });
+    if (data.user.level !== '管理员') {
+      hytClearAuth();
+      showTip('当前账号无管理员权限');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '登 录';
+      return;
+    }
+    hytSetAuth(data.token, data.user);
+    location.href = 'index.html';
+  } catch (err) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '登 录';
+    showTip(err && err.message ? err.message : '登录失败');
+  }
+});
+
+// 已登录管理员直接进控制台
+if (hytGetToken() && hytGetUser() && hytGetUser().level === '管理员') {
+  location.replace('index.html');
+}
