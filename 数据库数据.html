@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铁路12306 后端数据库数据</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6fa; color: #1f2937;
+         font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+  header { background: linear-gradient(120deg, #1b4f9c, #2f7ad6); color: #fff; padding: 28px 40px 26px; }
+  header h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 1px; }
+  header p { margin: 0; font-size: 13px; opacity: .85; line-height: 1.9; }
+  header code { background: rgba(255,255,255,.16); padding: 2px 8px; border-radius: 4px; }
+  .state { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 12px; }
+  .state--live { background: rgba(255,255,255,.22); }
+  .state--off { background: rgba(255,120,120,.28); }
+  main { padding: 24px 40px 60px; }
+  .cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card { flex: 1 1 160px; background: #fff; border-radius: 10px; padding: 16px 18px;
+          box-shadow: 0 2px 10px rgba(20,50,90,.07); border-left: 4px solid #2f7ad6; }
+  .card span { display: block; font-size: 13px; color: #6b7280; }
+  .card strong { font-size: 26px; color: #1b4f9c; }
+  .card em { font-style: normal; font-size: 12px; color: #9ca3af; margin-left: 4px; }
+  section { margin-top: 26px; }
+  h2 { font-size: 17px; margin: 0 0 10px; color: #1b4f9c; }
+  h2 small { font-weight: 400; font-size: 12px; color: #8a94a6; margin-left: 10px; }
+  .table-wrap { background: #fff; border-radius: 10px; overflow: auto;
+                box-shadow: 0 2px 10px rgba(20,50,90,.07); max-height: 520px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
+  thead th { position: sticky; top: 0; background: #eef4fc; color: #1b4f9c; font-weight: 600;
+             text-align: left; padding: 10px 12px; border-bottom: 1px solid #dbe6f5; }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid #f0f3f8; color: #374151; }
+  tbody tr:nth-child(even) { background: #fafcff; }
+  tbody tr:hover { background: #eef6ff; }
+  .nil { color: #b6bdc9; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 10px; background: #e8f1fe; color: #1b5fbf; font-size: 12px; }
+  footer { padding: 0 40px 40px; color: #98a2b3; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>铁路 12306 · 后端数据库数据</h1>
+  <p>数据文件：<code>backend/hyt.db</code>（SQLite）　<span id="meta-count">共 33 条记录</span></p>
+  <p><span id="state" class="state state--off">未连接后端，当前为离线快照</span>　<span id="meta-time">快照时间：2026-12-17 10:01:36</span></p>
+</header>
+<main id="content">
+  <div class="cards"><div class="card"><span>hyt_user</span><strong>3</strong><em>条记录</em></div><div class="card"><span>hyt_train</span><strong>22</strong><em>条记录</em></div><div class="card"><span>hyt_order</span><strong>6</strong><em>条记录</em></div><div class="card"><span>hyt_comment</span><strong>2</strong><em>条记录</em></div></div>
+  <section><h2>用户表 hyt_user<small>注册用户与管理员账号　共 3 条</small></h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>账号</th><th>姓名</th><th>手机号</th><th>密码(hash)</th><th>角色</th><th>头像字</th><th>创建时间</th></tr></thead><tbody><tr><td>1</td><td>hyt</td><td>侯雨彤</td><td>13800006619</td><td><span class="nil">已加密</span></td><td>普通用户</td><td>侯</td><td>2026-12-04 16:05:16</td></tr><tr><td>2</td><td>admin</td><td>侯雨彤</td><td>13900008888</td><td><span class="nil">已加密</span></td><td>管理员</td><td>侯</td><td>2026-12-04 16:05:16</td></tr><tr><td>3</td><td>h111</td><td>侯雨彤</td><td>15645623123</td><td><span class="nil">已加密</span></td><td>普通用户</td><td>侯</td><td>2026-12-15 22:42:46</td></tr></tbody></table></div></section><section><h2>车次表 hyt_train<small>车次基础信息、席别与经停站　共 22 条</small></h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>车次</th><th>类型</th><th>车型</th><th>始发站</th><th>终到站</th><th>出发城市</th><th>到达城市</th><th>出发</th><th>到达</th><th>历时</th><th>历时(分)</th><th>日期</th><th>最低价</th><th>经停</th><th>里程</th><th>标签</th><th>席别</th><th>经停站</th><th>创建时间</th><th>更新时间</th></tr></thead><tbody><tr><td>1</td><td>G701</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>08:12</td><td>12:24</td><td>4时12分</td><td>252</td><td>2026-12-04</td><td>398</td><td>4</td><td>1088</td><td>可预订、学生票、有餐车</td><td>二等座 ¥398 余12；一等座 ¥638 余4；商务座 ¥1198 余0</td><td>大连北 → 营口东 → 山海关 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>2</td><td>G705</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>09:26</td><td>13:58</td><td>4时32分</td><td>272</td><td>2026-12-04</td><td>398</td><td>5</td><td>1088</td><td>可预订、学生票</td><td>二等座 ¥398 余36；一等座 ¥638 余18；商务座 ¥1198 余3</td><td>大连北 → 鲅鱼圈 → 秦皇岛 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>3</td><td>G711</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>11:05</td><td>15:40</td><td>4时35分</td><td>275</td><td>2026-12-04</td><td>408</td><td>5</td><td>1088</td><td>可预订、有餐车</td><td>二等座 ¥408 余8；一等座 ¥655 余6；商务座 ¥1226 余1</td><td>大连北 → 营口东 → 唐山 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>4</td><td>G715</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>13:20</td><td>17:51</td><td>4时31分</td><td>271</td><td>2026-12-04</td><td>398</td><td>4</td><td>1088</td><td>可预订</td><td>二等座 ¥398 余52；一等座 ¥638 余22；商务座 ¥1198 余5</td><td>大连北 → 瓦房店西 → 山海关 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>5</td><td>G719</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>15:42</td><td>20:12</td><td>4时30分</td><td>270</td><td>2026-12-04</td><td>398</td><td>5</td><td>1088</td><td>可预订、学生票</td><td>二等座 ¥398 余0；一等座 ¥638 余7；商务座 ¥1198 余2</td><td>大连北 → 营口东 → 秦皇岛 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>6</td><td>D31</td><td>D</td><td>动车</td><td>大连</td><td>北京</td><td>大连</td><td>北京</td><td>07:30</td><td>14:05</td><td>6时35分</td><td>395</td><td>2026-12-04</td><td>296</td><td>7</td><td>1082</td><td>可预订、学生票</td><td>二等座 ¥296 余44；一等座 ¥472 余11；商务座 ¥886 余0</td><td>大连 → 金州 → 沈阳 → 北京</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>7</td><td>D35</td><td>D</td><td>动车</td><td>大连</td><td>北京</td><td>大连</td><td>北京</td><td>10:15</td><td>16:58</td><td>6时43分</td><td>403</td><td>2026-12-04</td><td>296</td><td>8</td><td>1082</td><td>可预订</td><td>二等座 ¥296 余20；一等座 ¥472 余5；商务座 ¥886 余0</td><td>大连 → 瓦房店 → 锦州南 → 北京</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>8</td><td>D39</td><td>D</td><td>动车</td><td>大连</td><td>北京</td><td>大连</td><td>北京</td><td>14:40</td><td>21:20</td><td>6时40分</td><td>400</td><td>2026-12-04</td><td>296</td><td>7</td><td>1082</td><td>可预订、学生票</td><td>二等座 ¥296 余63；一等座 ¥472 余26；商务座 ¥886 余2</td><td>大连 → 普兰店 → 山海关 → 北京</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>9</td><td>Z81</td><td>Z</td><td>直达</td><td>大连</td><td>北京</td><td>大连</td><td>北京</td><td>19:20</td><td>07:12</td><td>11时52分</td><td>712</td><td>2026-12-04</td><td>156</td><td>3</td><td>1082</td><td>夕发朝至、可预订</td><td>硬座 ¥156 余88；硬卧 ¥289 余24；软卧 ¥452 余6</td><td>大连 → 沈阳北 → 北京</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>10</td><td>K683</td><td>K</td><td>快速</td><td>大连</td><td>北京</td><td>大连</td><td>北京</td><td>18:05</td><td>06:40</td><td>12时35分</td><td>755</td><td>2026-12-04</td><td>142</td><td>11</td><td>1082</td><td>夕发朝至、余票充足</td><td>硬座 ¥142 余120；硬卧 ¥268 余40；软卧 ¥428 余10</td><td>大连 → 大石桥 → 天津 → 北京</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>11</td><td>G801</td><td>G</td><td>高铁</td><td>大连北</td><td>沈阳北</td><td>大连</td><td>沈阳</td><td>06:50</td><td>08:52</td><td>2时02分</td><td>122</td><td>2026-12-04</td><td>168</td><td>3</td><td>383</td><td>可预订、早班车</td><td>二等座 ¥168 余78；一等座 ¥268 余30；商务座 ¥508 余4</td><td>大连北 → 营口东 → 沈阳北</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>12</td><td>G725</td><td>G</td><td>高铁</td><td>大连北</td><td>北京南</td><td>大连</td><td>北京</td><td>17:10</td><td>21:40</td><td>4时30分</td><td>270</td><td>2026-12-04</td><td>398</td><td>4</td><td>1088</td><td>可预订、晚班车</td><td>二等座 ¥398 余16；一等座 ¥638 余9；商务座 ¥1198 余1</td><td>大连北 → 鲅鱼圈 → 山海关 → 北京南</td><td>2026-12-04 16:05:16</td><td>2026-12-04 16:05:16</td></tr><tr><td>15</td><td>G1</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>07:00</td><td>11:29</td><td>4时29分</td><td>269</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余32；一等座 ¥933 余6；商务座 ¥1748 余2</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:04</td><td>2026-12-04 18:16:04</td></tr><tr><td>16</td><td>G3</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>08:00</td><td>12:32</td><td>4时32分</td><td>272</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余18；一等座 ¥933 余4；商务座 ¥1748 余1</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>17</td><td>G5</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>09:00</td><td>13:37</td><td>4时37分</td><td>277</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>智能动车、可预订</td><td>二等座 ¥553 余45；一等座 ¥933 余12；商务座 ¥1748 余3</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>18</td><td>G7</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>10:00</td><td>14:36</td><td>4时36分</td><td>276</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余9；一等座 ¥933 余2；商务座 ¥1748 余0</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>19</td><td>G9</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>11:00</td><td>15:35</td><td>4时35分</td><td>275</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余0；一等座 ¥933 余0；商务座 ¥1748 余0</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>20</td><td>G11</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>12:00</td><td>16:38</td><td>4时38分</td><td>278</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>智能动车、可预订</td><td>二等座 ¥553 余27；一等座 ¥933 余8；商务座 ¥1748 余2</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>21</td><td>G13</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>13:00</td><td>17:35</td><td>4时35分</td><td>275</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余14；一等座 ¥933 余3；商务座 ¥1748 余1</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>22</td><td>G15</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>14:00</td><td>18:36</td><td>4时36分</td><td>276</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号、可预订</td><td>二等座 ¥553 余38；一等座 ¥933 余10；商务座 ¥1748 余4</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>23</td><td>G29</td><td>G</td><td>高铁</td><td>北京南</td><td>上海</td><td>北京</td><td>上海</td><td>18:00</td><td>22:43</td><td>4时43分</td><td>283</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>复兴号</td><td>二等座 ¥553 余0；一等座 ¥933 余0；商务座 ¥1748 余0</td><td>北京南 → 济南西 → 南京南 → 上海</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr><tr><td>24</td><td>G31</td><td>G</td><td>高铁</td><td>北京南</td><td>上海虹桥</td><td>北京</td><td>上海</td><td>18:04</td><td>22:58</td><td>4时54分</td><td>294</td><td>2026-12-04</td><td>553</td><td>5</td><td>1318</td><td>智能动车、可预订</td><td>二等座 ¥553 余5；一等座 ¥933 余2；商务座 ¥1748 余1</td><td>北京南 → 济南西 → 南京南 → 上海虹桥</td><td>2026-12-04 18:16:05</td><td>2026-12-04 18:16:05</td></tr></tbody></table></div></section><section><h2>订单表 hyt_order<small>用户购票订单　共 6 条</small></h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>订单号</th><th>用户ID</th><th>车次ID</th><th>车次</th><th>始发站</th><th>终到站</th><th>日期</th><th>出发</th><th>到达</th><th>席别</th><th>乘车人</th><th>手机号</th><th>金额</th><th>状态</th><th>创建时间</th></tr></thead><tbody><tr><td>1</td><td>E202611200001</td><td>1</td><td>1</td><td>G701</td><td>大连北</td><td>北京南</td><td>2026-11-20</td><td>08:12</td><td>12:24</td><td>二等座</td><td>侯雨彤</td><td>13800006619</td><td>¥ 398</td><td><span class="badge">已完成</span></td><td>2026-12-04 16:05:16</td></tr><tr><td>2</td><td>E202610020002</td><td>1</td><td>6</td><td>D31</td><td>大连</td><td>北京</td><td>2026-10-02</td><td>07:30</td><td>14:05</td><td>一等座</td><td>侯雨彤</td><td>13800006619</td><td>¥ 472</td><td><span class="badge">已完成</span></td><td>2026-12-04 16:05:16</td></tr><tr><td>3</td><td>E202609150003</td><td>1</td><td>9</td><td>Z81</td><td>大连</td><td>北京</td><td>2026-09-15</td><td>19:20</td><td>07:12</td><td>硬卧</td><td>侯雨彤</td><td>13800006619</td><td>¥ 289</td><td><span class="badge">已退票</span></td><td>2026-12-04 16:05:16</td></tr><tr><td>4</td><td>E202612010004</td><td>1</td><td>2</td><td>G705</td><td>大连北</td><td>北京南</td><td>2026-12-01</td><td>09:26</td><td>13:58</td><td>二等座</td><td>侯雨彤</td><td>13800006619</td><td>¥ 398</td><td><span class="badge">待出行</span></td><td>2026-12-04 16:05:16</td></tr><tr><td>5</td><td>E202612020005</td><td>1</td><td>11</td><td>G801</td><td>大连北</td><td>沈阳北</td><td>2026-12-02</td><td>06:50</td><td>08:52</td><td>二等座</td><td>侯雨彤</td><td>13800006619</td><td>¥ 168</td><td><span class="badge">待出行</span></td><td>2026-12-04 16:05:16</td></tr><tr><td>6</td><td>E1796372125307</td><td>1</td><td>1</td><td>G701</td><td>大连北</td><td>北京南</td><td>2026-12-04</td><td>08:12</td><td>12:24</td><td>???</td><td>???</td><td>13800006619</td><td>¥ 553</td><td><span class="badge">待出行</span></td><td>2026-12-04 16:15:25</td></tr></tbody></table></div></section><section><h2>评论表 hyt_comment<small>车次评价　共 2 条</small></h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>车次ID</th><th>用户ID</th><th>内容</th><th>rating</th><th>创建时间</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>G701 准点出发，座椅舒适，推荐二等座 A 排</td><td>5</td><td>2026-12-04 16:05:16</td></tr><tr><td>2</td><td>6</td><td>1</td><td>D31 车上人不多，车厢整洁，沈阳停留 6 分钟够上厕所</td><td>4</td><td>2026-12-04 16:05:16</td></tr></tbody></table></div></section>
+</main>
+<footer>本页每 5 秒自动读取一次 <code>backend/hyt.db</code>：在管理后台新增、修改、删除后无需导出，刷新即可看到最新数据；后端未启动时显示下方离线快照。</footer>
+<script>
+(function () {
+  var BASE = location.protocol === 'file:' ? 'http://localhost:8119' : '';
+  var content = document.getElementById('content');
+  var metaCount = document.getElementById('meta-count');
+  var metaTime = document.getElementById('meta-time');
+  var stateEl = document.getElementById('state');
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pj(v, fb) {
+    try { return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
+  }
+  function cards(u, t, o, c) {
+    return '<div class="cards">' +
+      '<div class="card"><span>hyt_user</span><strong>' + u + '</strong><em>条记录</em></div>' +
+      '<div class="card"><span>hyt_train</span><strong>' + t + '</strong><em>条记录</em></div>' +
+      '<div class="card"><span>hyt_order</span><strong>' + o + '</strong><em>条记录</em></div>' +
+      '<div class="card"><span>hyt_comment</span><strong>' + c + '</strong><em>条记录</em></div></div>';
+  }
+  function section(title, sub, heads, rows) {
+    return '<section><h2>' + title + '<small>' + sub + '</small></h2><div class="table-wrap"><table><thead><tr>' +
+      heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+  }
+  function draw(d) {
+    var u = d.user || [], t = d.train || [], o = d.order || [], c = d.comment || [];
+    var total = u.length + t.length + o.length + c.length;
+    var html = cards(u.length, t.length, o.length, c.length);
+
+    html += section('用户表 hyt_user', '注册用户与管理员账号　共 ' + u.length + ' 条',
+      ['ID', '账号', '姓名', '手机号', '密码(hash)', '角色', '头像字', '创建时间'],
+      u.map(function (x) {
+        return '<tr><td>' + x.id + '</td><td>' + esc(x.username) + '</td><td>' + esc(x.name) + '</td>' +
+          '<td>' + esc(x.phone) + '</td><td><span class="nil">已加密</span></td>' +
+          '<td>' + (x.role === 'admin' ? '管理员' : '普通用户') + '</td><td>' + esc(x.avatar) + '</td>' +
+          '<td>' + esc(x.created_at) + '</td></tr>';
+      }).join(''));
+
+    html += section('车次表 hyt_train', '车次基础信息、席别与经停站　共 ' + t.length + ' 条',
+      ['ID', '车次', '类型', '车型', '始发站', '终到站', '出发城市', '到达城市', '出发', '到达', '历时', '历时(分)', '日期', '最低价', '经停', '里程', '标签', '席别', '经停站', '创建时间', '更新时间'],
+      t.map(function (x) {
+        var tags = pj(x.tags, []).join('、') || '<span class="nil">—</span>';
+        var seats = pj(x.seats, []).map(function (s) { return esc(s.name) + ' ¥' + s.price + ' 余' + s.left; }).join('；') || '<span class="nil">—</span>';
+        var sch = pj(x.schedule, []).map(function (s) { return esc(s.station); }).join(' → ') || '<span class="nil">—</span>';
+        return '<tr><td>' + x.id + '</td><td>' + esc(x.train_no) + '</td><td>' + esc(x.train_type) + '</td>' +
+          '<td>' + esc(x.type_name) + '</td><td>' + esc(x.from_station) + '</td><td>' + esc(x.to_station) + '</td>' +
+          '<td>' + esc(x.from_city) + '</td><td>' + esc(x.to_city) + '</td><td>' + esc(x.depart_time) + '</td>' +
+          '<td>' + esc(x.arrive_time) + '</td><td>' + esc(x.duration) + '</td><td>' + x.duration_min + '</td>' +
+          '<td>' + esc(x.base_date) + '</td><td>' + x.min_price + '</td><td>' + x.stop_count + '</td><td>' + x.mileage + '</td>' +
+          '<td>' + tags + '</td><td>' + seats + '</td><td>' + sch + '</td>' +
+          '<td>' + esc(x.created_at) + '</td><td>' + esc(x.updated_at) + '</td></tr>';
+      }).join(''));
+
+    html += section('订单表 hyt_order', '用户购票订单　共 ' + o.length + ' 条',
+      ['ID', '订单号', '用户ID', '车次ID', '车次', '始发站', '终到站', '日期', '出发', '到达', '席别', '乘车人', '手机号', '金额', '状态', '创建时间'],
+      o.map(function (x) {
+        return '<tr><td>' + x.id + '</td><td>' + esc(x.order_no) + '</td><td>' + x.user_id + '</td>' +
+          '<td>' + x.train_id + '</td><td>' + esc(x.train_no) + '</td><td>' + esc(x.from_station) + '</td>' +
+          '<td>' + esc(x.to_station) + '</td><td>' + esc(x.date) + '</td><td>' + esc(x.depart_time) + '</td>' +
+          '<td>' + esc(x.arrive_time) + '</td><td>' + esc(x.seat_type) + '</td><td>' + esc(x.passenger) + '</td>' +
+          '<td>' + esc(x.phone) + '</td><td>¥ ' + x.amount + '</td><td><span class="badge">' + esc(x.state) + '</span></td>' +
+          '<td>' + esc(x.created_at) + '</td></tr>';
+      }).join(''));
+
+    html += section('评论表 hyt_comment', '车次评价　共 ' + c.length + ' 条',
+      ['ID', '车次ID', '用户ID', '内容', 'rating', '创建时间'],
+      c.map(function (x) {
+        return '<tr><td>' + x.id + '</td><td>' + x.train_id + '</td><td>' + x.user_id + '</td>' +
+          '<td>' + esc(x.content) + '</td><td>' + x.rating + '</td><td>' + esc(x.created_at) + '</td></tr>';
+      }).join(''));
+
+    content.innerHTML = html;
+    metaCount.textContent = '共 ' + total + ' 条记录';
+    metaTime.textContent = '最后更新：' + d.time;
+  }
+
+  function online() {
+    stateEl.className = 'state state--live';
+    stateEl.textContent = '已连接后端 · 每 5 秒自动同步';
+  }
+  function offline(msg) {
+    stateEl.className = 'state state--off';
+    stateEl.textContent = '未连接后端（' + msg + '）· 当前为离线快照';
+  }
+
+  var failed = 0;
+  function load() {
+    fetch(BASE + '/api/db/snapshot', { cache: 'no-store' }).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      if (!j || j.code !== 0) { throw new Error('接口返回异常'); }
+      draw(j.data);
+      online();
+      failed = 0;
+    }).catch(function (e) {
+      failed++;
+      offline(failed > 1 ? '请启动 8119 后端' : (e && e.message ? e.message : '请求失败'));
+    });
+  }
+  load();
+  setInterval(load, 5000);
+})();
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
-const { init: initDb, queryOne, run, close } = require('./db');
+const { init: initDb, queryOne, query, run, close } = require('./db');
 
 const PORT = Number(process.env.PORT) || 3000;
 const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
@@ -82,6 +82,26 @@ async function bootstrap() {
       return res.json({ code: 0, message: 'ok', data: data.list });
     }
     res.json({ code: 0, message: 'ok', data: [] });
+  });
+
+  // 数据库快照（只读），供“数据库数据.html”实时展示四张表
+  app.get('/api/db/snapshot', function (req, res) {
+    res.json({
+      code: 0,
+      message: 'ok',
+      data: {
+        time: new Date().toLocaleString('zh-CN', { hour12: false }),
+        user: query('SELECT * FROM hyt_user ORDER BY id'),
+        train: query('SELECT * FROM hyt_train ORDER BY id'),
+        order: query('SELECT * FROM hyt_order ORDER BY id'),
+        comment: query('SELECT * FROM hyt_comment ORDER BY id')
+      }
+    });
+  });
+
+  // 数据库数据页（项目根目录的 数据库数据.html），通过 http 访问才能同源实时取数
+  app.get('/db.html', function (req, res) {
+    res.sendFile(path.join(__dirname, '..', '数据库数据.html'));
   });
 
   app.use('/api/user',  require('./routes/user'));
