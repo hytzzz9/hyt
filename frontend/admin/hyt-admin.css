@@ -238,16 +238,6 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 .hyt-admin-topbar h2 { font-size: 16px; font-weight: 600; }
 .hyt-admin-topbar__crumb { color: var(--hyt-text-3); font-size: 13px; }
 .hyt-admin-content { padding: 20px 24px; flex: 1; }
-.hyt-admin-topbar__right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.hyt-admin-topbar__student {
-  color: var(--hyt-blue-deep);
-  font-size: 13px;
-  font-weight: 600;
-}
 
 /* ===== 仪表盘 ===== */
 .hyt-admin-cards {
