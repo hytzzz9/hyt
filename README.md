@@ -84,7 +84,16 @@ node init-db.js
 
 ### 3.4 启动服务
 
+**推荐：双击项目根目录的 `启动本地服务.bat`**。它会检测服务状态，未运行时在后台（无窗口）启动并自动打开后台登录页；关闭该黑窗口不会停止服务。
+
+**开机自启**：已在 Windows「启动」文件夹注册 `12306-backend.lnk`，登录系统后 `backend/start-backend.vbs` 会自动在后台拉起服务，进程异常退出 3 秒内自动重启，所以重开电脑后直接访问页面即可。日志写入 `backend/server.log`。
+
+如需临时关闭自启，删除 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\12306-backend.lnk` 即可。
+
+也可以手动前台运行（方便看报错）：
+
 ```bash
+cd backend
 node server.js
 ```
 
@@ -94,8 +103,8 @@ node server.js
 ========================================
  铁路 12306 后端已启动
  前端目录 : C:\Users\lenovo\Desktop\铁路12306\frontend
- 访问地址 : http://localhost:3000
- 后端 API : http://localhost:3000/api/...
+ 访问地址 : http://localhost:8119
+ 后端 API : http://localhost:8119/api/...
  演示账号 : hyt / 123456 (用户)
  管理员   : admin / 123456
 ========================================
@@ -105,13 +114,14 @@ node server.js
 
 | 页面 | URL |
 | --- | --- |
-| 前台首页 | http://localhost:3000/ |
-| 车次列表 | http://localhost:3000/list.html |
-| 车次详情 | http://localhost:3000/detail.html?id=1 |
-| 用户登录 | http://localhost:3000/login.html |
-| 个人中心 | http://localhost:3000/profile.html |
-| 后台登录 | http://localhost:3000/admin/login.html |
-| 后台仪表盘 | http://localhost:3000/admin/index.html（需 admin 登录） |
+| 前台首页 | http://localhost:8119/ |
+| 车次列表 | http://localhost:8119/list.html |
+| 车次详情 | http://localhost:8119/detail.html?id=1 |
+| 用户登录 | http://localhost:8119/login.html |
+| 个人中心 | http://localhost:8119/profile.html |
+| 后台登录 | http://localhost:8119/admin/login.html |
+| 后台仪表盘 | http://localhost:8119/admin/index.html（需 admin 登录） |
+| 健康检查 | http://localhost:8119/api/health（返回 code=0 表示服务正常） |
 
 ### 3.6 演示账号
 

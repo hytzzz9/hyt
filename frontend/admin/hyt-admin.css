@@ -522,6 +522,38 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 .hyt-admin-toast.is-error { background: var(--hyt-red); }
 .hyt-admin-toast.is-success { background: var(--hyt-green); }
 
+/* ===== 后端未连接提示条 ===== */
+.hyt-admin-offline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  background: var(--hyt-red);
+  color: var(--hyt-white);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.hyt-admin-offline button {
+  flex: none;
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--hyt-white);
+  font-size: 13px;
+  cursor: pointer;
+}
+.hyt-admin-offline button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
 /* ===== 动画 ===== */
 @keyframes hyt-fade-in {
   from { opacity: 0; }

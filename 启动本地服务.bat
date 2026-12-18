@@ -1,10 +1,49 @@
 @echo off
-chcp 65001 >nul
+chcp 936 >nul
 cd /d "%~dp0"
-echo æ­£åœ¨å¯åŠ¨é“è·¯12306æœ¬åœ°æœåŠ¡ï¼ˆç«¯å£ 8119ï¼‰...
-start "" cmd /c "timeout /t 2 >nul & start http://localhost:8119/admin/login.html"
-set PORT=8119
-node backend\server.js
+set "PORT=8119"
+
+echo ========================================
+echo   ÌúÂ·12306 ±¾µØ·şÎñ£¨¶Ë¿Ú 8119£©
+echo ========================================
 echo.
-echo æœåŠ¡å·²åœæ­¢ï¼ŒæŒ‰ä»»æ„é”®å…³é—­çª—å£ã€‚
-pause >nul
+
+rem 0) ¼ì²é Node.js ÊÇ·ñ¿ÉÓÃ
+where node >nul 2>nul
+if errorlevel 1 (
+  echo [´íÎó] Î´¼ì²âµ½ Node.js£¬ÇëÏÈ°²×° Node.js ºóÖØÊÔ¡£
+  echo        ÏÂÔØµØÖ·£ºhttps://nodejs.org/
+  pause
+  exit /b 1
+)
+
+echo ÕıÔÚ¼ì²éºó¶Ë·şÎñÊÇ·ñÒÑÔËĞĞ...
+powershell -NoProfile -Command "try{ if((Invoke-WebRequest -Uri 'http://127.0.0.1:8119/api/health' -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200){ exit 0 } }catch{}; exit 1"
+if not errorlevel 1 goto :ready
+
+echo ºó¶ËÎ´ÔËĞĞ£¬ÕıÔÚºóÌ¨Æô¶¯£¨ÎŞ´°¿Ú£¬¹Ø±Õ±¾´°¿Ú²»Ó°Ïì·şÎñ£©...
+start "" wscript.exe "%~dp0backend\start-backend.vbs"
+
+set /a HYT_WAIT=0
+:wait
+ping -n 2 127.0.0.1 >nul
+set /a HYT_WAIT+=1
+powershell -NoProfile -Command "try{ if((Invoke-WebRequest -Uri 'http://127.0.0.1:8119/api/health' -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200){ exit 0 } }catch{}; exit 1"
+if not errorlevel 1 goto :ready
+if %HYT_WAIT% GEQ 20 goto :failed
+goto :wait
+
+:ready
+echo ·şÎñÒÑ¾ÍĞ÷£¬ÕıÔÚ´ò¿ªºóÌ¨¹ÜÀíÒ³Ãæ...
+start "" http://localhost:8119/admin/login.html
+ping -n 3 127.0.0.1 >nul
+exit /b 0
+
+:failed
+echo.
+echo [Ê§°Ü] ºó¶Ë 20 ÃëÄÚÎ´ÏìÓ¦£¬ÇëÒÀ´Î¼ì²é£º
+echo        1. ´íÎóÈÕÖ¾£ºbackend\server.log
+echo        2. ÊÖ¶¯Ç°Ì¨ÔËĞĞ¿´±¨´í£ºnode backend\server.js
+echo        3. 8119 ¶Ë¿ÚÊÇ·ñ±»ÆäËû³ÌĞòÕ¼ÓÃ
+pause
+exit /b 1

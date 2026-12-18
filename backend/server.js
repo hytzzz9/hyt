@@ -5,7 +5,7 @@
  * 时间：2026-12-04
  * 说明：后端主入口。启动时初始化 DB（sql.js 内存模式 + hyt.db 持久化），
  *       修正演示账号密码为 bcrypt hash；同端口同时服务 frontend 前端静态目录。
- *       访问 http://localhost:3000/ 打开首页，/api/* 是接口。
+ *       访问 http://localhost:8119/ 打开首页，/api/* 是接口。
  */
 
 'use strict';
@@ -17,7 +17,7 @@ const cors = require('cors');
 const bcrypt = require('bcryptjs');
 const { init: initDb, queryOne, query, run, close } = require('./db');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 8119;
 const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 const STATIC_CHECK = path.join(FRONTEND_DIR, 'index.html');
 
@@ -67,6 +67,10 @@ async function bootstrap() {
     next();
   });
 
+  // 健康检查：启动脚本（start-backend.vbs / 启动本地服务.bat）用它判断服务是否就绪
+  app.get('/api/health', function (req, res) {
+    res.json({ code: 0, message: 'ok', data: { port: PORT, time: Date.now() } });
+  });
   app.get('/api/banner/list', function (req, res) {
     const p = path.join(FRONTEND_DIR, 'data', 'banners.json');
     if (fs.existsSync(p)) {
@@ -134,7 +138,7 @@ async function bootstrap() {
     res.status(500).json({ code: 500, message: err.message || '服务器异常', data: null });
   });
 
-  app.listen(PORT, function () {
+  const server = app.listen(PORT, function () {
     console.log('========================================');
     console.log(' 铁路 12306 后端已启动');
     console.log(' 前端目录 :', FRONTEND_DIR);
@@ -143,6 +147,17 @@ async function bootstrap() {
     console.log(' 演示账号 : hyt / 123456 (用户)');
     console.log(' 管理员   : admin / 123456');
     console.log('========================================');
+  });
+
+  // 端口被占用时（多为服务已在运行）安静退出，避免守护脚本反复弹错误
+  server.on('error', function (err) {
+    if (err && err.code === 'EADDRINUSE') {
+      console.error('[server] 端口 ' + PORT + ' 已被占用，服务可能已在运行，本次启动退出。');
+      close();
+      process.exit(0);
+    }
+    console.error('[server] 启动失败:', err);
+    process.exit(1);
   });
 
   process.on('SIGINT', function () { close(); process.exit(0); });

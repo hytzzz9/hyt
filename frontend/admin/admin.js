@@ -50,6 +50,48 @@ hytHandleResponse = function (res) {
   return res.data;
 };
 
+/* ========== 1.1 后端未连接提示 ========== */
+/* 服务没启动时页面只会是空数据，这里明确提示并给出重试入口 */
+const hytOfflineBar = (function () {
+  let bar = null;
+  return {
+    show: function () {
+      if (bar) return;
+      bar = document.createElement('div');
+      bar.className = 'hyt-admin-offline';
+      const text = document.createElement('span');
+      text.textContent = '连不上后端服务，数据无法加载。请双击项目根目录的「启动本地服务.bat」，服务会自动在后台运行。';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '重试';
+      btn.addEventListener('click', function () { location.reload(); });
+      bar.appendChild(text);
+      bar.appendChild(btn);
+      document.body.appendChild(bar);
+    },
+    hide: function () {
+      if (!bar) return;
+      bar.remove();
+      bar = null;
+    }
+  };
+})();
+
+const _hytRequestWithoutBar = hytRequest;
+hytRequest = async function (path, options) {
+  try {
+    const data = await _hytRequestWithoutBar(path, options);
+    hytOfflineBar.hide();
+    return data;
+  } catch (err) {
+    // 无 code 的错误说明请求没到服务端（网络层失败），提示服务未启动
+    if (err && typeof err.code === 'undefined') {
+      hytOfflineBar.show();
+    }
+    throw err;
+  }
+};
+
 /* ========== 2. 顶部信息 ========== */
 (function initUser() {
   const u = hytGetUser();
