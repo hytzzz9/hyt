@@ -19,24 +19,78 @@ if (-not (Test-Path -LiteralPath $hytGuardScript)) {
   throw "找不到后端守护脚本：$hytGuardScript"
 }
 
-$hytAction = New-ScheduledTaskAction -Execute $hytWscript -Argument ('"{0}"' -f $hytGuardScript)
-$hytTrigger = New-ScheduledTaskTrigger -AtLogOn -User $hytUser
-$hytPrincipal = New-ScheduledTaskPrincipal -UserId $hytUser -LogonType Interactive -RunLevel Limited
-$hytSettings = New-ScheduledTaskSettingsSet `
-  -StartWhenAvailable `
-  -ExecutionTimeLimit ([TimeSpan]::Zero) `
-  -MultipleInstances IgnoreNew `
-  -RestartCount 3 `
-  -RestartInterval (New-TimeSpan -Minutes 1)
+$hytXmlScript = [System.Security.SecurityElement]::Escape($hytGuardScript)
+$hytXmlUser = [System.Security.SecurityElement]::Escape($hytUser)
+$hytStartBoundary = (Get-Date).AddMinutes(-1).ToString('yyyy-MM-ddTHH:mm:ss')
 
-Register-ScheduledTask `
-  -TaskName $hytTaskName `
-  -Action $hytAction `
-  -Trigger $hytTrigger `
-  -Principal $hytPrincipal `
-  -Settings $hytSettings `
-  -Description '铁路 12306 后端登录系统后自动启动，进程异常退出后自动恢复。' `
-  -Force | Out-Null
+# 关键配置说明：
+#   DisallowStartIfOnBatteries / StopIfGoingOnBatteries 必须为 false，
+#   否则笔记本用电池开机时 Windows 会直接跳过任务，后台页面就打不开。
+#   Repetition 不写 Duration 表示无限重复，每 2 分钟自愈一次。
+$hytTaskXml = @"
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>铁路 12306 后端登录系统后自动启动，进程异常退出后自动恢复。</Description>
+    <URI>\$hytTaskName</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <UserId>$hytXmlUser</UserId>
+    </LogonTrigger>
+    <CalendarTrigger>
+      <StartBoundary>$hytStartBoundary</StartBoundary>
+      <Enabled>true</Enabled>
+      <Repetition>
+        <Interval>PT2M</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>$hytXmlUser</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>false</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <StopOnIdleEnd>false</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <Priority>7</Priority>
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>3</Count>
+    </RestartOnFailure>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>$hytWscript</Command>
+      <Arguments>"$hytXmlScript"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+"@
+
+Register-ScheduledTask -TaskName $hytTaskName -Xml $hytTaskXml -Force | Out-Null
 
 # 旧版本使用注册表 Run 项，迁移后删除，避免同一服务被重复启动。
 $hytRunPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
