@@ -4,51 +4,64 @@ cd /d "%~dp0"
 set "PORT=8119"
 
 echo ========================================
-echo   ÌúÂ·12306 ±¾µØ·şÎñ£¨¶Ë¿Ú 8119£©
+echo   é“è·¯12306 æœ¬åœ°æœåŠ¡ï¼ˆç«¯å£ 8119ï¼‰
 echo ========================================
 echo.
 
-rem 0) ¼ì²é Node.js ÊÇ·ñ¿ÉÓÃ
+rem 0) æ£€æŸ¥ Node.js æ˜¯å¦å¯ç”¨
 where node >nul 2>nul
 if errorlevel 1 (
-  echo [´íÎó] Î´¼ì²âµ½ Node.js£¬ÇëÏÈ°²×° Node.js ºóÖØÊÔ¡£
-  echo        ÏÂÔØµØÖ·£ºhttps://nodejs.org/
+  echo [é”™è¯¯] æœªæ£€æµ‹åˆ° Node.jsï¼Œè¯·å…ˆå®‰è£… Node.js åé‡è¯•ã€‚
+  echo        ä¸‹è½½åœ°å€ï¼šhttps://nodejs.org/
   pause
   exit /b 1
 )
 
-echo ÕıÔÚ¼ì²éºó¶Ë·şÎñÊÇ·ñÒÑÔËĞĞ...
+echo æ­£åœ¨æ³¨å†Œå¹¶æ ¡æ­£ Windows å¼€æœºä»»åŠ¡...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0backend\install-autostart.ps1"
+if errorlevel 1 (
+  echo [é”™è¯¯] æ— æ³•æ³¨å†Œå¼€æœºä»»åŠ¡ï¼Œè¯·æ£€æŸ¥ Windows ä»»åŠ¡è®¡åˆ’ç¨‹åºæ˜¯å¦å¯ç”¨ã€‚
+  pause
+  exit /b 1
+)
+
+echo æ­£åœ¨æ£€æŸ¥åç«¯æœåŠ¡æ˜¯å¦å·²è¿è¡Œ...
 powershell -NoProfile -Command "try{ if((Invoke-WebRequest -Uri 'http://127.0.0.1:8119/api/health' -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200){ exit 0 } }catch{}; exit 1"
 if not errorlevel 1 goto :ready
 
-echo ºó¶ËÎ´ÔËĞĞ£¬ÕıÔÚºóÌ¨Æô¶¯£¨ÎŞ´°¿Ú£¬¹Ø±Õ±¾´°¿Ú²»Ó°Ïì·şÎñ£©...
-start "" wscript.exe "%~dp0backend\start-backend.vbs"
+echo åç«¯æœªè¿è¡Œï¼Œæ­£åœ¨é€šè¿‡ Windows ä»»åŠ¡è®¡åˆ’åå°å¯åŠ¨...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0backend\install-autostart.ps1" -Start
+if errorlevel 1 (
+  echo [é”™è¯¯] å¼€æœºä»»åŠ¡å¯åŠ¨å¤±è´¥ï¼Œè¯·æ£€æŸ¥ backend\server.logã€‚
+  pause
+  exit /b 1
+)
 
 set /a HYT_WAIT=0
-echo ÕıÔÚµÈ´ı·şÎñ¾ÍĞ÷£¨×î¶àÔ¼ 60 Ãë£©...
+echo æ­£åœ¨ç­‰å¾…æœåŠ¡å°±ç»ªï¼ˆæœ€å¤šçº¦ 60 ç§’ï¼‰...
 :wait
 ping -n 2 127.0.0.1 >nul
 set /a HYT_WAIT+=1
 powershell -NoProfile -Command "try{ if((Invoke-WebRequest -Uri 'http://127.0.0.1:8119/api/health' -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200){ exit 0 } }catch{}; exit 1"
 if not errorlevel 1 goto :ready
-if %HYT_WAIT% EQU 20 echo   ·şÎñÈÔÔÚÆô¶¯ÖĞ£¬ÇëÉÔºò...
+if %HYT_WAIT% EQU 20 echo   æœåŠ¡ä»åœ¨å¯åŠ¨ä¸­ï¼Œè¯·ç¨å€™...
 if %HYT_WAIT% GEQ 60 goto :failed
 goto :wait
 
 :ready
-echo ·şÎñÒÑ¾ÍĞ÷£¬ÕıÔÚ´ò¿ªºóÌ¨¹ÜÀíÒ³Ãæ...
+echo æœåŠ¡å·²å°±ç»ªï¼Œæ­£åœ¨æ‰“å¼€åå°ç®¡ç†é¡µé¢...
 start "" http://localhost:8119/admin/login.html
 ping -n 3 127.0.0.1 >nul
 exit /b 0
 
 :failed
 echo.
-echo [Ê§°Ü] ºó¶ËÔ¼ 60 ÃëÄÚÎ´ÏìÓ¦£¬ÇëÒÀ´Î¼ì²é£º
-echo        1. ´íÎóÈÕÖ¾£ºbackend\server.log
-echo        2. ÊÖ¶¯Ç°Ì¨ÔËĞĞ¿´±¨´í£ºnode backend\server.js
-echo        3. 8119 ¶Ë¿ÚÊÇ·ñ±»ÆäËû³ÌĞòÕ¼ÓÃ
+echo [å¤±è´¥] åç«¯çº¦ 60 ç§’å†…æœªå“åº”ï¼Œè¯·ä¾æ¬¡æ£€æŸ¥ï¼š
+echo        1. é”™è¯¯æ—¥å¿—ï¼šbackend\server.log
+echo        2. æ‰‹åŠ¨å‰å°è¿è¡Œçœ‹æŠ¥é”™ï¼šnode backend\server.js
+echo        3. 8119 ç«¯å£æ˜¯å¦è¢«å…¶ä»–ç¨‹åºå ç”¨
 echo.
-echo ---- backend\server.log ×îºó 20 ĞĞ ----
+echo ---- backend\server.log æœ€å 20 è¡Œ ----
 powershell -NoProfile -Command "if(Test-Path '%~dp0backend\server.log'){Get-Content '%~dp0backend\server.log' -Tail 20}"
 pause
 exit /b 1

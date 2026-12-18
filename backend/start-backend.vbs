@@ -2,8 +2,8 @@
 ' Author    : Hou Yutong 24002120119
 ' Time      : 2026-12-18
 ' Purpose   : Keep backend/server.js running with no visible window.
-'             Launched by the HKCU Run key (at logon) so the admin page works
-'             right after a reboot; if the server exits or crashes it restarts itself.
+'             Launched by the hyt-12306-backend scheduled task at logon so the
+'             admin page works after a reboot; server crashes restart automatically.
 ' How it works:
 '   1) probes http://127.0.0.1:8119/api/health
 '   2) if no answer, runs `node server.js` (hidden console) and waits for exit
@@ -20,15 +20,6 @@ Set sh = CreateObject("WScript.Shell")
 backendDir = fso.GetParentFolderName(WScript.ScriptFullName)
 sh.CurrentDirectory = backendDir
 logFile = backendDir & "\server.log"
-
-' 每次启动都按脚本真实路径修复开机自启，避免项目移动或重命名后仍指向旧目录
-On Error Resume Next
-sh.RegWrite "HKCU\Software\Microsoft\Windows\CurrentVersion\Run\hyt-12306-backend", _
-  "wscript.exe """ & WScript.ScriptFullName & """", "REG_SZ"
-If Err.Number <> 0 Then
-  Err.Clear
-End If
-On Error GoTo 0
 
 ' log and quit when node is missing (see server.log)
 If sh.Run("cmd /c where node >nul 2>&1", 0, True) <> 0 Then
