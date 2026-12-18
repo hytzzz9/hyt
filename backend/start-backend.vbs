@@ -2,7 +2,8 @@
 ' Author    : Hou Yutong 24002120119
 ' Time      : 2026-12-18
 ' Purpose   : Keep backend/server.js running with no visible window.
-'             Launched at logon by the Startup shortcut, so the admin page works
+'             Launched by the HKCU Run key (at logon)
+'             and by the Startup shortcut as a backup, so the admin page works
 '             right after a reboot; if the server exits or crashes it restarts itself.
 ' How it works:
 '   1) probes http://127.0.0.1:8119/api/health
@@ -13,17 +14,22 @@ Option Explicit
 
 Const HEALTH_URL = "http://127.0.0.1:8119/api/health"
 
-Dim fso, sh, backendDir, exitCode, failures
+Dim fso, sh, backendDir, exitCode, failures, logFile
 
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 backendDir = fso.GetParentFolderName(WScript.ScriptFullName)
 sh.CurrentDirectory = backendDir
+logFile = backendDir & "\server.log"
 
-' node must be available on PATH; if not, quit silently (the .bat prints the hint)
-If sh.Run("cmd /c node -v > """ & backendDir & "\server.log"" 2>&1", 0, True) <> 0 Then
+
+' log and quit when node is missing (see server.log)
+If sh.Run("cmd /c where node >nul 2>&1", 0, True) <> 0 Then
+  Log "node not found in PATH, install Node.js first"
   WScript.Quit 1
 End If
+
+Log "guard started"
 
 failures = 0
 Do
@@ -31,13 +37,15 @@ Do
     failures = 0
     WScript.Sleep 5000
   Else
-    exitCode = sh.Run("cmd /c node server.js >> ""server.log"" 2>&1", 0, True)
+    Log "backend not responding, launching node server.js"
+    exitCode = sh.Run("cmd /c node server.js >> """ & logFile & """ 2>&1", 0, True)
     If exitCode = 0 Then
-      ' 0 means either a clean exit or "port already in use" (server.js exits 0)
+      ' exit code 0 means clean exit or port already in use (server.js exits 0 on EADDRINUSE)
       failures = 0
       WScript.Sleep 2000
     Else
       failures = failures + 1
+      Log "node exited with code " & exitCode & ", failures=" & failures
       If failures >= 3 Then
         WScript.Sleep 30000
         failures = 0
@@ -47,6 +55,15 @@ Do
     End If
   End If
 Loop
+
+Sub Log(msg)
+  On Error Resume Next
+  Dim f
+  Set f = fso.OpenTextFile(logFile, 8, True)
+  f.WriteLine "[" & Now & "] " & msg
+  f.Close
+  On Error GoTo 0
+End Sub
 
 ' Return True when the backend answers the health check on 127.0.0.1:8119
 Function IsServing()

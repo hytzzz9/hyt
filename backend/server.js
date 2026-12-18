@@ -12,6 +12,7 @@
 
 const path = require('path');
 const fs = require('fs');
+const net = require('net');
 const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
@@ -26,7 +27,25 @@ if (!fs.existsSync(STATIC_CHECK)) {
   process.exit(1);
 }
 
+// 探测端口是否可监听（被占用说明已有实例在跑）
+function isPortFree(port) {
+  return new Promise(function (resolve) {
+    const probe = net.createServer();
+    probe.once('error', function () { resolve(false); });
+    probe.once('listening', function () {
+      probe.close(function () { resolve(true); });
+    });
+    probe.listen(port, '0.0.0.0');
+  });
+}
+
 async function bootstrap() {
+  // 端口已被占用说明服务已在运行：直接退出，避免多个实例同时初始化并写入 hyt.db
+  if (!(await isPortFree(PORT))) {
+    console.log('[server] 端口 ' + PORT + ' 已被占用，服务应在运行中，本次启动退出。');
+    process.exit(0);
+  }
+
   // 1) 初始化数据库（首次启动建表 + 种子数据）
   await initDb();
 
