@@ -21,6 +21,14 @@ backendDir = fso.GetParentFolderName(WScript.ScriptFullName)
 sh.CurrentDirectory = backendDir
 logFile = backendDir & "\server.log"
 
+' 每次启动都按脚本真实路径修复开机自启，避免项目移动或重命名后仍指向旧目录
+On Error Resume Next
+sh.RegWrite "HKCU\Software\Microsoft\Windows\CurrentVersion\Run\hyt-12306-backend", _
+  "wscript.exe """ & WScript.ScriptFullName & """", "REG_SZ"
+If Err.Number <> 0 Then
+  Err.Clear
+End If
+On Error GoTo 0
 
 ' log and quit when node is missing (see server.log)
 If sh.Run("cmd /c where node >nul 2>&1", 0, True) <> 0 Then
