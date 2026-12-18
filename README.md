@@ -86,15 +86,16 @@ node init-db.js
 
 **推荐：双击项目根目录的 `启动本地服务.bat`**。它会检测服务状态，未运行时在后台（无窗口）启动并自动打开后台登录页；关闭该黑窗口不会停止服务。
 
-**开机自启**：注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 中的 `hyt-12306-backend` 项会在登录时立即拉起 `backend/start-backend.vbs`，Windows「启动」文件夹里的 `12306-backend.lnk` 作为第二重保险；服务在后台无窗口运行，进程异常退出 5 秒内自动重启，所以重开电脑后直接访问页面即可。日志写入 `backend/server.log`。
+**开机自启**：注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 中的 `hyt-12306-backend` 项会在登录时立即拉起 `backend/start-backend.vbs`；服务在后台无窗口运行，进程异常退出 5 秒内自动重启，所以重开电脑后直接访问页面即可。日志写入 `backend/server.log`。
+
+> 只保留注册表这一处自启入口，不再使用 Windows「启动」文件夹的快捷方式，避免同一份服务被两个入口重复拉起。
 
 > 刚登录系统时服务需要几秒启动，若此时打开页面出现"无法访问"，等几秒刷新即可，或直接双击 `启动本地服务.bat`（会等待服务就绪后再打开页面，最多等 60 秒）。
 
-如需临时关闭自启，删除注册表项和启动快捷方式即可：
+如需临时关闭自启，删除注册表项即可：
 
 ```bat
 reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v hyt-12306-backend /f
-del "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\12306-backend.lnk"
 ```
 
 也可以手动前台运行（方便看报错）：

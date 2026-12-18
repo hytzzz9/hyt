@@ -2,8 +2,7 @@
 ' Author    : Hou Yutong 24002120119
 ' Time      : 2026-12-18
 ' Purpose   : Keep backend/server.js running with no visible window.
-'             Launched by the HKCU Run key (at logon)
-'             and by the Startup shortcut as a backup, so the admin page works
+'             Launched by the HKCU Run key (at logon) so the admin page works
 '             right after a reboot; if the server exits or crashes it restarts itself.
 ' How it works:
 '   1) probes http://127.0.0.1:8119/api/health
